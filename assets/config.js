@@ -1,9 +1,8 @@
 // Kaulto site settings. Edit and commit — no rebuild needed.
 window.KAULTO = {
-  // Stripe Payment Link for Kaulto Signals (£8/month). In Stripe, turn on
-  // "Collect customers' phone numbers" so subscribers can get texts.
-  // While this is empty, the Signals page shows a waitlist form instead.
-  signalsCheckout: "",
+  // Stripe Payment Link for Kaulto Research (£8/month).
+  // While this is empty, the Research page shows a waitlist form instead.
+  researchCheckout: "",
 
   // Public contact email, shown in the footer and on the Important information page.
   email: "",

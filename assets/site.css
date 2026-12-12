@@ -128,14 +128,15 @@ figcaption a,.cap a{color:inherit}
 .band .price small{color:#bdbdbd}
 
 /* Example alert */
-.sms{margin:0;justify-self:center;width:min(100%,380px);background:#fff;color:#0b0b0b;border-radius:26px;padding:20px 18px 16px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
-.sms .from{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#0b0b0b}
-.sms .from .ex{margin-left:auto;font-weight:400;color:#6b6b6b;font-size:13px}
-.sms .k{background:#0b0b0b;color:#fff}
-.sms .bubble{margin:12px 0 0;background:#ededed;border-radius:18px 18px 18px 6px;padding:12px 14px;font:15px/1.45 var(--sans);color:#0b0b0b}
-.sms .tag{display:inline-block;font:700 12px/1.5 var(--sans);font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;background:#0a6b41;margin-right:4px}
-.sms .tag.sell{background:#b3261e}
-.sms figcaption{text-align:center;color:#6b6b6b;margin-top:12px}
+.sample{margin:0;justify-self:center;width:min(100%,380px);background:#fff;color:#0b0b0b;border-radius:26px;padding:20px 20px 22px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.sample .from{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#0b0b0b}
+.sample .from .ex{margin-left:auto;font-weight:400;color:#6b6b6b;font-size:13px}
+.sample .k{background:#0b0b0b;color:#fff}
+.sample-h{margin:18px 0 12px;font:600 23px/1.2 var(--sans);letter-spacing:-.02em;color:#0b0b0b}
+.sample dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;padding:12px 0;border-block:1px solid #e5e5e5}
+.sample dt{font-size:13px;color:#6b6b6b}
+.sample dd{margin:2px 0 0;font:600 21px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:#0b0b0b}
+.sample-b{margin:0;font:16px/1.5 var(--serif);color:#2a2a2a}
 
 /* Promos */
 .promos{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding-block:40px 0}

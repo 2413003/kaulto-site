@@ -9,7 +9,7 @@
 match /leads/{id} {
   allow create: if request.resource.data.keys().hasOnly(['type', 'page', 'createdAt', 'email', 'name', 'phone',
                      'country', 'criteria', 'amount', 'portfolio', 'message', 'source', 'consent'])
-    && request.resource.data.type in ['newsletter', 'signals', 'private', 'fund']
+    && request.resource.data.type in ['newsletter', 'research', 'private', 'fund']
     && request.resource.data.email is string
     && request.resource.data.email.size() <= 254
     && request.resource.data.email.matches('.+@.+[.].+')

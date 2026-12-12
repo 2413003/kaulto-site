@@ -51,10 +51,10 @@
     el.replaceWith(a);
   });
   $$('[data-checkout]').forEach(a => {
-    if (C.signalsCheckout) { a.href = C.signalsCheckout; a.rel = 'noopener'; }
+    if (C.researchCheckout) { a.href = C.researchCheckout; a.rel = 'noopener'; }
     else if (a.dataset.checkout) { a.textContent = a.dataset.checkout; }
   });
-  $$('[data-waitlist]').forEach(el => { el.hidden = Boolean(C.signalsCheckout); });
+  $$('[data-waitlist]').forEach(el => { el.hidden = Boolean(C.researchCheckout); });
 
   // Forms save to Firestore (collection "leads") through its REST API
   async function save(type, data) {
@@ -93,7 +93,7 @@
     const data = {};
     for (const [k, v] of fd) if (k !== 'company') data[k] = String(v).trim();
     if (form.dataset.lead === 'fund' && data.criteria === 'neither') {
-      status.textContent = 'The Kaulto Fund is only open to investors who meet one of these tests. Kaulto Signals may suit you instead.';
+      status.textContent = 'The Kaulto Fund is only open to investors who meet one of these tests. Kaulto Research may suit you instead.';
       return;
     }
     button.disabled = true;

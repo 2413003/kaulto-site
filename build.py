@@ -24,7 +24,7 @@ TAGLINE = "Market and company news, analysis and investing."
 SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
 NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
        ("news/economy.html", "Economy"), None, ("newsletter.html", "Newsletter"),
-       ("signals.html", "Signals"), ("private.html", "Private"), ("fund.html", "Fund")]
+       ("research.html", "Research"), ("private.html", "Private"), ("fund.html", "Fund")]
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
@@ -196,10 +196,10 @@ def header(active, p):
         cur = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
     return f"""<header class="mast">
-<div class="wrap bar"><a href="#" data-portal hidden>Investor sign in</a><a class="pill sm" href="{p}signals.html">Subscribe</a></div>
+<div class="wrap bar"><a href="#" data-portal hidden>Investor sign in</a><a class="pill sm" href="{p}research.html">Subscribe</a></div>
 <div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a>
 <nav class="nav" id="nav" aria-label="Main">{"".join(links)}<a class="nav-portal" href="#" data-portal hidden>Investor sign in</a></nav>
-<div class="mob"><a class="pill sm" href="{p}signals.html">Subscribe</a><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mob"><a class="pill sm" href="{p}research.html">Subscribe</a><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 </header>"""
 
@@ -210,7 +210,7 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}signals.html">Signals</a><a href="{p}private.html">Private</a><a href="{p}fund.html">Fund</a></div>
+<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}research.html">Research</a><a href="{p}private.html">Private</a><a href="{p}fund.html">Fund</a></div>
 <div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
@@ -283,18 +283,20 @@ def brief_box(p, ident):
 </section>"""
 
 
-SIGNALS_BAND = """<section class="band" aria-labelledby="sig-h"><div class="wrap">
-<div><a class="kick" href="{p}signals.html">Kaulto Signals</a>
-<h2 id="sig-h">See our trades before we make them.</h2>
-<p class="sub">An email and a text before we buy or sell: the company, our price and why.</p>
+RESEARCH_BAND = """<section class="band" aria-labelledby="res-h"><div class="wrap">
+<div><a class="kick" href="{p}research.html">Kaulto Research</a>
+<h2 id="res-h">The research behind our trades.</h2>
+<p class="sub">A note on every company we buy or sell: our price, our valuation and why.</p>
 <p class="price">£8 <small>a month</small></p>
-<div class="ctas"><a class="pill lg" href="{p}signals.html">Get Kaulto Signals</a></div></div>
-{sms}
+<div class="ctas"><a class="pill lg" href="{p}research.html">Get Kaulto Research</a></div></div>
+{note}
 </div></section>"""
 
-SMS = """<figure class="sms" aria-label="Example alert">
-<div class="from"><span class="k sm" aria-hidden="true">K</span>Kaulto Signals<span class="ex">Example</span></div>
-<p class="bubble"><span class="tag">BUY</span> Acme Industries (ACME) up to $42.50. The market is pricing in a slump its order book doesn't show.</p>
+NOTE = """<figure class="sample" aria-label="Example research note">
+<div class="from"><span class="k sm" aria-hidden="true">K</span>Kaulto Research<span class="ex">Example</span></div>
+<p class="sample-h">Acme Industries</p>
+<dl><div><dt>We bought at</dt><dd>$41.80</dd></div><div><dt>Our valuation</dt><dd>$58.00</dd></div></dl>
+<p class="sample-b">The market is pricing in a slump its order book doesn't show.</p>
 </figure>"""
 
 PROMOS = """<div class="wrap promos">
@@ -344,10 +346,10 @@ def build_home(arts, diary, markets):
 <div class="wrap more">
 <section class="cards" aria-label="Top stories">{"".join(card(a, p) for a in top)}</section>
 </div>
-{SIGNALS_BAND.format(p=p, sms=SMS)}
+{RESEARCH_BAND.format(p=p, note=NOTE)}
 {PROMOS.format(p=p)}"""
     return layout("index.html", "Kaulto: market news, analysis and investing",
-                  "Market and company news and analysis from Kaulto, plus free email briefings, trade signals and hedge fund management.",
+                  "Market and company news and analysis from Kaulto, plus free email briefings, company research and hedge fund management.",
                   body)
 
 
@@ -376,7 +378,7 @@ def build_article(a, arts):
 <div class="body">
 {a["html"]}
 </div>
-<aside class="art-rail" aria-label="Kaulto Signals"><div class="mini"><a class="kick" href="{p}signals.html">Kaulto Signals · £8 a month</a><p class="mini-h">See our trades before we make them.</p><a class="pill" href="{p}signals.html">Get Kaulto Signals</a></div></aside>
+<aside class="art-rail" aria-label="Kaulto Research"><div class="mini"><a class="kick" href="{p}research.html">Kaulto Research · £8 a month</a><p class="mini-h">The research behind our trades.</p><a class="pill" href="{p}research.html">Get Kaulto Research</a></div></aside>
 </div>
 </article>
 <div class="wrap after">
@@ -398,7 +400,7 @@ def build_section(path, title, arts, desc):
 def build_page(pg, arts):
     recent = "".join(f'<li class="story"><h3><a href="{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in arts[:4])
     credits = "".join(f'<li>{esc(a.get("caption") or a["title"])}. {photo_credit(a)}</li>' for a in arts if a.get("image"))
-    body = (pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>').replace("{{sms}}", SMS)
+    body = (pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>').replace("{{note}}", NOTE)
             .replace("{{photo_credits}}", f"<ul>{credits}</ul>"))
     return layout(pg["path"], pg["title"], pg["description"], body, active=pg.get("active") or pg["path"])
 
