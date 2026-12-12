@@ -1,7 +1,7 @@
 // Kaulto site settings. Edit and commit — no rebuild needed.
 window.KAULTO = {
   // Stripe Payment Link for Kaulto Research (£8/month).
-  // While this is empty, the Research page shows a waitlist form instead.
+  // The Subscribe buttons on the Research page go nowhere until this is set.
   researchCheckout: "",
 
   // Public contact email, shown in the footer and on the Important information page.

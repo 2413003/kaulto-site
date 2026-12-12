@@ -282,12 +282,6 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 .rx-offer h1{font-size:clamp(40px,6vw,66px);line-height:1.02;letter-spacing:-.045em;margin:0 0 14px}
 .rx-sub{font:20px/1.45 var(--serif);color:#cfcfcf;margin:0 0 18px}
 .rx-price{font-size:17px;font-weight:600;margin:0 0 22px}
-.rx-form,#join{scroll-margin-top:90px}
-.rx-form{display:grid;gap:10px}
-@media (min-width:760px){.rx-form{grid-template-columns:1fr auto;max-width:540px;margin-inline:auto}.rx-form .status{grid-column:1/-1}}
-.rx-form input{min-height:52px;background:#fff;color:#0b0b0b;border-color:#fff}
-.rx-form .status{color:#cfcfcf}
-.rx-dark .done{background:#1c1c1c;color:#fff}
 .rx-buy{width:100%}
 @media (min-width:760px){.rx-buy{width:auto;min-width:280px}}
 .rx-show{padding-block:8px 80px}
@@ -306,13 +300,7 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 .rx-note svg text{font-family:var(--sans)}
 .rx-note h4{font-size:15px;margin:20px 0 6px}
 .rx-note p{font:17px/1.6 var(--serif);color:#2a2a2a;margin:0}
-.rx-other{padding-block:64px 8px}
-.rx-eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--mut);margin:0 0 18px}
-.rx-plan{max-width:520px;margin:0 auto;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center;display:grid;gap:10px}
-.rx-plan h3{font-size:20px;letter-spacing:-.02em;margin:0}
-.rx-plan-price{font-size:22px;font-weight:700;margin:0}
-.rx-plan-desc{color:var(--mut);margin:0 0 6px}
-.rx-plan form{display:grid;gap:10px}
+.rx-again{text-align:center;margin-top:36px}
 .sub-faq{max-width:860px;padding-block:56px 24px}
 
 /* Legal */
