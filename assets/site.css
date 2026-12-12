@@ -64,10 +64,11 @@ p{text-wrap:pretty}
 .pill.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .pill[disabled]{opacity:.5;cursor:default}
 
-/* Live prices (TradingView) */
-.tape{border-bottom:1px solid var(--line);min-height:46px}
-.tape:has([data-failed]),.mkts:has([data-failed]){display:none}
-.tv-credit{font-size:13px;color:var(--mut);margin:8px 0 0}
+/* FTSE 100 and S&P 500 (TradingView) */
+.idx{border-bottom:1px solid var(--line)}
+.idx:has([data-failed]){display:none}
+.idx .tradingview-widget-copyright{font-size:13px;line-height:1.4;padding-bottom:8px;text-align:left}
+.idx .tradingview-widget-copyright a,.idx .tradingview-widget-copyright .blue-text{color:var(--mut)!important;text-decoration:none}
 
 /* Shared story pieces */
 .kick{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink);text-decoration:none}
@@ -94,9 +95,7 @@ figcaption a,.cap a{color:inherit}
 .brief{background:var(--soft);border-radius:16px;padding:22px}
 .brief h2{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}
 .brief p{margin:0 0 14px;color:var(--mut);font-size:15px}
-.tv-box{height:430px}
 .more{display:grid;gap:28px;padding-block:28px 8px}
-@media (min-width:960px){.more{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}}
 .cards{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-content:start}
 .card h3{font-size:19px;line-height:1.22;letter-spacing:-.015em;margin:0}
 .card p{font:16px/1.45 var(--serif);color:var(--mut);margin:0}

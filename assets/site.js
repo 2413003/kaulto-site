@@ -102,35 +102,14 @@
     }
   }));
 
-  // Live prices from TradingView
+  // FTSE 100 and S&P 500 from TradingView (its standard credit must stay with the widget)
   const TV = {
-    tape: ['ticker-tape', {
+    indices: ['tickers', {
       symbols: [
-        { proName: 'FOREXCOM:SPXUSD', title: 'S&P 500' },
-        { proName: 'FOREXCOM:NSXUSD', title: 'Nasdaq 100' },
-        { proName: 'FOREXCOM:DJI', title: 'Dow' },
         { proName: 'FOREXCOM:UKXGBP', title: 'FTSE 100' },
-        { proName: 'FX_IDC:GBPUSD', title: 'GBP/USD' },
-        { proName: 'TVC:US10Y', title: 'US 10Y' },
-        { proName: 'TVC:UKOIL', title: 'Brent' },
-        { proName: 'OANDA:XAUUSD', title: 'Gold' }
+        { proName: 'FOREXCOM:SPXUSD', title: 'S&P 500' }
       ],
-      showSymbolLogo: false, isTransparent: true, displayMode: 'adaptive', locale: 'en'
-    }],
-    overview: ['market-overview', {
-      dateRange: '1D', showChart: true, locale: 'en', width: '100%', height: '100%',
-      isTransparent: true, showSymbolLogo: false, showFloatingTooltip: false,
-      tabs: [
-        { title: 'Indices', symbols: [
-          { s: 'FOREXCOM:SPXUSD', d: 'S&P 500' }, { s: 'FOREXCOM:NSXUSD', d: 'Nasdaq 100' },
-          { s: 'FOREXCOM:DJI', d: 'Dow 30' }, { s: 'FOREXCOM:UKXGBP', d: 'FTSE 100' }] },
-        { title: 'Rates & FX', symbols: [
-          { s: 'TVC:US10Y', d: 'US 10-year yield' }, { s: 'TVC:GB10Y', d: 'UK 10-year yield' },
-          { s: 'FX_IDC:GBPUSD', d: 'GBP/USD' }, { s: 'FX_IDC:EURUSD', d: 'EUR/USD' }] },
-        { title: 'Commodities', symbols: [
-          { s: 'TVC:UKOIL', d: 'Brent crude' }, { s: 'OANDA:XAUUSD', d: 'Gold' },
-          { s: 'BITSTAMP:BTCUSD', d: 'Bitcoin' }] }
-      ]
+      isTransparent: true, showSymbolLogo: false, locale: 'en'
     }]
   };
   $$('[data-tv]').forEach(el => {
@@ -138,7 +117,8 @@
     if (!spec) return;
     const [kind, cfg] = spec;
     el.classList.add('tradingview-widget-container');
-    el.innerHTML = '<div class="tradingview-widget-container__widget"></div>';
+    el.innerHTML = '<div class="tradingview-widget-container__widget"></div>' +
+      '<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>';
     const s = document.createElement('script');
     s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${kind}.js`;
     s.async = true;

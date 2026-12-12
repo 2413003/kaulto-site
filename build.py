@@ -212,12 +212,12 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Invest with Kaulto</h2><a href="{p}newsletter.html">The Kaulto Brief</a><a href="{p}signals.html">Kaulto Signals</a><a href="{p}private.html">Kaulto Private</a><a href="{p}fund.html">Kaulto Fund</a></div>
+<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}signals.html">Signals</a><a href="{p}private.html">Private</a><a href="{p}fund.html">Fund</a></div>
 <div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
 <p class="risk">{RISK}</p>
-<p class="copy">© {NOW.year} Kaulto · Milton Keynes, UK</p>
+<p class="copy">© {NOW.year} Kaulto</p>
 </div></footer>"""
 
 
@@ -320,22 +320,19 @@ def build_home(arts, diary):
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
                    for d in diary)
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
-<section class="tape" aria-label="Live market prices"><div class="wrap" data-tv="tape"></div></section>
+<section class="idx" aria-label="FTSE 100 and S&amp;P 500"><div class="wrap" data-tv="indices"></div></section>
 <div class="wrap front">
 <article class="story lead">{photo(lead, "wide", "(min-width: 960px) 780px, 100vw", eager=True)}
 <h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
 <p class="sf">{esc(lead["standfirst"])}</p></article>
-<aside class="rail" aria-label="Newsletter and markets">
+<aside class="rail" aria-label="Newsletter, latest and week ahead">
 {brief_box(p, "home")}
-<section class="mkts" aria-labelledby="mk-h"><h2 class="h" id="mk-h">Markets</h2><div class="tv-box" data-tv="overview"></div><p class="tv-credit">Live prices by <a href="https://www.tradingview.com/" rel="noopener nofollow">TradingView</a></p></section>
+{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h">Latest</h2><ul class="list">{"".join(list_item(a, p) for a in latest)}</ul></section>' if latest else ""}
+<section class="diary" aria-labelledby="wa-h"><h2 class="h" id="wa-h">Week ahead</h2><ul>{days}</ul></section>
 </aside>
 </div>
 <div class="wrap more">
 <section class="cards" aria-label="Top stories">{"".join(card(a, p) for a in top)}</section>
-<aside class="side">
-{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h">Latest</h2><ul class="list">{"".join(list_item(a, p) for a in latest)}</ul></section>' if latest else ""}
-<section class="diary" aria-labelledby="wa-h"><h2 class="h" id="wa-h">Week ahead</h2><ul>{days}</ul></section>
-</aside>
 </div>
 {SIGNALS_BAND.format(p=p, sms=SMS)}
 {PROMOS.format(p=p)}"""
