@@ -48,6 +48,8 @@ $35.4bn | Revenue in the quarter, up 97%
 
 The week-ahead diary on the front page is `content/diary.json`; past dates hide themselves.
 
+The FTSE 100 and S&P 500 moves under the header come from `content/markets.json` (% change at the last close, with its date). A scheduled task updates it every weekday evening after the US close.
+
 ## Files
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary

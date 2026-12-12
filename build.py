@@ -310,8 +310,21 @@ PROMOS = """<div class="wrap promos">
 </div>"""
 
 
+def index_strip(markets):
+    """FTSE 100 and S&P 500 % change at the last close, from content/markets.json."""
+    items, dates = [], {m["date"] for m in markets["indices"]}
+    for m in markets["indices"]:
+        cls = "up" if m["change"] >= 0 else "dn"
+        val = f'{"+" if m["change"] >= 0 else "−"}{abs(m["change"]):.2f}%'
+        own = "" if len(dates) == 1 else f' <span class="d">{short_date(dt.date.fromisoformat(m["date"]))[4:]}</span>'
+        items.append(f'<span><b>{esc(m["name"])}</b> <span class="{cls}">{val}</span>{own}</span>')
+    last = max(dates)
+    stamp = f'<time datetime="{last}">Close {short_date(dt.date.fromisoformat(last))[4:]}</time>' if len(dates) == 1 else ""
+    return f'<section class="idx" aria-label="Index moves at the last close"><div class="wrap idx-row">{"".join(items)}{stamp}</div></section>'
+
+
 # ---------- pages ----------
-def build_home(arts, diary):
+def build_home(arts, diary, markets):
     p = ""
     lead = next((a for a in arts if a.get("lead") == "true"), arts[0])
     rest = [a for a in arts if a is not lead]
@@ -320,6 +333,7 @@ def build_home(arts, diary):
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
                    for d in diary)
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
+{index_strip(markets)}
 <div class="wrap front">
 <article class="story lead">{photo(lead, "wide", "(min-width: 960px) 780px, 100vw", eager=True)}
 <h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
@@ -422,7 +436,8 @@ def build_sitemap(paths):
 def main():
     arts = load_articles()
     diary = json.loads((ROOT / "content" / "diary.json").read_text(encoding="utf-8"))
-    out = {"index.html": build_home(arts, diary)}
+    markets = json.loads((ROOT / "content" / "markets.json").read_text(encoding="utf-8"))
+    out = {"index.html": build_home(arts, diary, markets)}
     for a in arts:
         out[a["path"]] = build_article(a, arts)
     out["news/index.html"] = build_section("news/index.html", "Latest", arts, "The latest market and company news and analysis from Kaulto.")
