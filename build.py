@@ -14,7 +14,6 @@ import email.utils
 import hashlib
 import html
 import json
-import math
 import pathlib
 import re
 import urllib.parse
@@ -33,10 +32,8 @@ LICENCES = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
             "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
             "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
             "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/"}
-RISK = ("Capital at risk. Everything on this site, and in Kaulto’s emails and texts, is for information "
-        "only and is not personal financial advice: it does not take your circumstances into account. "
-        "Share prices can fall as well as rise and you may get back less than you invest. Past performance "
-        "is not a reliable indicator of future results. Kaulto may hold positions in companies it writes about.")
+RISK = ("Capital at risk. Kaulto’s content is for information only and is not personal financial advice. "
+        "Kaulto may hold positions in companies it covers.")
 
 esc = html.escape
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -136,8 +133,15 @@ def commons(name, width):
     return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}"
 
 
-def photo(a, cls="wide", sizes="100vw", eager=False, full=True):
-    """A story photo with its credit. Wikimedia Commons licences require the credit wherever it shows."""
+def photo_credit(a):
+    """Credit required by the photo's Wikimedia Commons licence."""
+    page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(a["image"].replace(" ", "_"))
+    lic = a.get("license", "")
+    lic_html = f'<a href="{LICENCES[lic]}" rel="license noopener">{esc(lic)}</a>' if lic in LICENCES else esc(lic)
+    return f'Photo: <a href="{page}" rel="noopener">{esc(a.get("credit", ""))}</a> / Wikimedia Commons, {lic_html}'
+
+
+def photo(a, cls="wide", sizes="100vw", eager=False):
     if not a.get("image"):
         return ""
     w, h = (int(x) for x in a["image_size"].split("x"))
@@ -145,12 +149,7 @@ def photo(a, cls="wide", sizes="100vw", eager=False, full=True):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     img = (f'<img src="{commons(a["image"], 960 if w >= 960 else 500)}" srcset="{srcset}" sizes="{sizes}" '
            f'width="1280" height="{round(1280 * h / w)}" alt="{esc(a.get("image_alt", ""))}" {load} decoding="async">')
-    page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(a["image"].replace(" ", "_"))
-    lic = a.get("license", "")
-    lic_html = f'<a href="{LICENCES[lic]}" rel="license noopener">{esc(lic)}</a>' if lic in LICENCES else esc(lic)
-    credit = f'Photo: <a href="{page}" rel="noopener">{esc(a.get("credit", ""))}</a> / Wikimedia Commons, {lic_html}'
-    cap = f'{esc(a["caption"])}. {credit}' if full and a.get("caption") else credit
-    return f'<figure class="fig"><div class="ph {cls}">{img}</div><figcaption>{cap}</figcaption></figure>'
+    return f'<div class="ph {cls}">{img}</div>'
 
 
 # ---------- content ----------
@@ -164,9 +163,15 @@ def load_articles():
         meta["section"] = meta["section"].lower()
         if meta["section"] not in SECTIONS:
             raise SystemExit(f"{f.name}: section must be one of {', '.join(SECTIONS)}")
-        meta["html"] = markdown(body)
-        words = len(re.sub(r"<[^>]+>", " ", meta["html"]).split())
-        meta["mins"] = max(1, math.ceil(words / 230))
+        html_body = markdown(body)
+        if meta.get("image"):  # the photo credit goes at the end of the sources
+            credit = f"<li>{photo_credit(meta)}</li>"
+            if "</ul></aside>" in html_body:
+                i = html_body.rindex("</ul></aside>")
+                html_body = html_body[:i] + credit + html_body[i:]
+            else:
+                html_body += f'\n<aside class="srcs"><ul>{credit}</ul></aside>'
+        meta["html"] = html_body
         arts.append(meta)
     arts.sort(key=lambda a: a["dt"], reverse=True)
     return arts
@@ -204,15 +209,15 @@ def header(active, p):
 def footer(p):
     social = "".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOCIAL)
     return f"""<footer class="foot"><div class="wrap">
-<div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a><p>{TAGLINE} Milton Keynes, UK.</p></div>
+<div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
 <div><h2>Invest with Kaulto</h2><a href="{p}newsletter.html">The Kaulto Brief</a><a href="{p}signals.html">Kaulto Signals</a><a href="{p}private.html">Kaulto Private</a><a href="{p}fund.html">Kaulto Fund</a></div>
-<div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><a href="{p}feed.xml">RSS feed</a><span data-email hidden></span></div>
+<div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
 <p class="risk">{RISK}</p>
-<p class="copy">© {NOW.year} Kaulto</p>
+<p class="copy">© {NOW.year} Kaulto · Milton Keynes, UK</p>
 </div></footer>"""
 
 
@@ -260,21 +265,13 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
 
 
 # ---------- pieces ----------
-def kicker(a, p):
-    return f'<a class="kick" href="{p}news/{a["section"]}.html">{SECTIONS[a["section"]]}</a>'
-
-
-def meta_line(a):
-    return f'<p class="meta"><time datetime="{a["dt"].isoformat()}">{long_date(a["dt"])}</time> · {a["mins"]} min read</p>'
-
-
 def card(a, p):
-    return f"""<article class="story card">{photo(a, "std", "(min-width: 960px) 260px, 100vw", full=False)}
-{kicker(a, p)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3><p>{esc(a["standfirst"])}</p>{meta_line(a)}</article>"""
+    return f"""<article class="story card">{photo(a, "std", "(min-width: 960px) 260px, 100vw")}
+<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></article>"""
 
 
 def list_item(a, p):
-    return f'<li class="story">{kicker(a, p)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3>{meta_line(a)}</li>'
+    return f'<li class="story"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>'
 
 
 def brief_box(p, ident):
@@ -286,28 +283,26 @@ def brief_box(p, ident):
 <button class="pill" type="submit">Sign up</button>
 <p class="status" role="status" aria-live="polite"></p>
 </form>
-<p class="note" style="margin-top:10px">Unsubscribe any time. <a href="{p}legal.html#privacy">Privacy</a></p>
 </section>"""
 
 
 SIGNALS_BAND = """<section class="band" aria-labelledby="sig-h"><div class="wrap">
 <div><a class="kick" href="{p}signals.html">Kaulto Signals</a>
 <h2 id="sig-h">See our trades before we make them.</h2>
-<p class="sub">An email and a text before Kaulto buys or sells: the company, our price, and why we think the market has it wrong.</p>
-<p class="price">£8 <small>a month · cancel any time</small></p>
-<div class="ctas"><a class="pill lg" href="{p}signals.html">Get Kaulto Signals</a><a class="pill lg ghost" href="{p}signals.html#how">How it works</a></div></div>
+<p class="sub">An email and a text before we buy or sell: the company, our price and why.</p>
+<p class="price">£8 <small>a month</small></p>
+<div class="ctas"><a class="pill lg" href="{p}signals.html">Get Kaulto Signals</a></div></div>
 {sms}
 </div></section>"""
 
 SMS = """<figure class="sms" aria-label="Example alert">
-<div class="from"><span class="k sm" aria-hidden="true">K</span>Kaulto Signals<time>now</time></div>
-<p class="bubble"><span class="tag">BUY</span> Acme Industries (ACME) up to $42.50. The market is pricing in a slump its order book doesn't show. Full note on kaulto.com</p>
-<figcaption>Illustrative example, not a recommendation</figcaption>
+<div class="from"><span class="k sm" aria-hidden="true">K</span>Kaulto Signals<span class="ex">Example</span></div>
+<p class="bubble"><span class="tag">BUY</span> Acme Industries (ACME) up to $42.50. The market is pricing in a slump its order book doesn't show.</p>
 </figure>"""
 
 PROMOS = """<div class="wrap promos">
 <section class="promo"><a class="kick" href="{p}private.html">Kaulto Private · by invitation</a><h2>Invest alongside us, one to one.</h2>
-<p>We text you about each position. You pay a share of the profit on the trades you copy, and nothing if they don't make money.</p>
+<p>A text before every trade. You pay only from the profit.</p>
 <a class="pill" href="{p}private.html#apply">Request an invitation</a></section>
 <section class="promo"><a class="kick" href="{p}fund.html">Kaulto Fund</a><h2>Hedge fund management.</h2>
 <p>For investors with a net worth over $1m or income over $200k a year.</p>
@@ -328,11 +323,11 @@ def build_home(arts, diary):
 <section class="tape" aria-label="Live market prices"><div class="wrap" data-tv="tape"></div></section>
 <div class="wrap front">
 <article class="story lead">{photo(lead, "wide", "(min-width: 960px) 780px, 100vw", eager=True)}
-{kicker(lead, p)}<h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
-<p class="sf">{esc(lead["standfirst"])}</p>{meta_line(lead)}</article>
+<h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
+<p class="sf">{esc(lead["standfirst"])}</p></article>
 <aside class="rail" aria-label="Newsletter and markets">
 {brief_box(p, "home")}
-<section aria-labelledby="mk-h"><h2 class="h" id="mk-h">Markets</h2><div class="tv-box" data-tv="overview"></div><p class="tv-credit">Live prices by <a href="https://www.tradingview.com/" rel="noopener nofollow">TradingView</a></p></section>
+<section class="mkts" aria-labelledby="mk-h"><h2 class="h" id="mk-h">Markets</h2><div class="tv-box" data-tv="overview"></div><p class="tv-credit">Live prices by <a href="https://www.tradingview.com/" rel="noopener nofollow">TradingView</a></p></section>
 </aside>
 </div>
 <div class="wrap more">
@@ -365,19 +360,17 @@ def build_article(a, arts):
         ld["image"] = [img]
     head = '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>\n"
     body = f"""<article class="wrap art">
-{kicker(a, p)}
 <h1>{esc(a["title"])}</h1>
 <p class="sf">{esc(a["standfirst"])}</p>
-<div class="byline"><b>Kaulto Research</b><span><time datetime="{a["dt"].isoformat()}">{long_date(a["dt"])}</time> · {a["mins"]} min read</span>
+<div class="byline"><time datetime="{a["dt"].isoformat()}">{long_date(a["dt"])}</time>
 <span class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url={share}" rel="noopener">LinkedIn</a><a href="https://x.com/intent/post?url={share}&amp;text={urllib.parse.quote(a["title"])}" rel="noopener">X</a><button type="button" data-copy>Copy link</button></span></div>
 {photo(a, "wide", "(min-width: 1040px) 1000px, 100vw", eager=True)}
 <div class="art-grid">
 <div class="body">
 {a["html"]}
 </div>
-<aside class="art-rail" aria-label="Kaulto Signals"><div class="mini"><a class="kick" href="{p}signals.html">Kaulto Signals</a><p class="mini-h">See our trades before we make them.</p><p>An email and a text with the company, our price and why. £8 a month.</p><a class="pill" href="{p}signals.html">Find out more</a></div></aside>
+<aside class="art-rail" aria-label="Kaulto Signals"><div class="mini"><a class="kick" href="{p}signals.html">Kaulto Signals · £8 a month</a><p class="mini-h">See our trades before we make them.</p><a class="pill" href="{p}signals.html">Get Kaulto Signals</a></div></aside>
 </div>
-<p class="disc">This article is for information only and is not investment advice. Kaulto may hold positions in companies mentioned. <a href="{p}legal.html">Important information</a></p>
 </article>
 <div class="wrap after">
 {brief_box(p, "art")}
@@ -387,18 +380,19 @@ def build_article(a, arts):
                   active=f"news/{a['section']}.html", head=head, image=img, kind="article")
 
 
-def build_section(path, title, arts, desc, tape=False):
+def build_section(path, title, arts, desc):
     p = "../"
-    rows = "".join(f"""<li class="story"><div>{kicker(a, p) if path == "news/index.html" else ""}<h2><a href="{p}{a["path"]}">{esc(a["title"])}</a></h2><p>{esc(a["standfirst"])}</p>{meta_line(a)}</div>{photo(a, "std", "260px", full=False)}</li>"""
+    rows = "".join(f"""<li class="story"><div><h2><a href="{p}{a["path"]}">{esc(a["title"])}</a></h2><p>{esc(a["standfirst"])}</p></div>{photo(a, "std", "260px")}</li>"""
                    for a in arts) or "<li><p>No stories yet.</p></li>"
-    tv = '<section class="tape" aria-label="Live market prices"><div class="wrap" data-tv="tape"></div></section>' if tape else ""
-    body = f'{tv}<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
+    body = f'<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
     return layout(path, f"{title} | Kaulto", desc, body, active=path)
 
 
 def build_page(pg, arts):
-    recent = "".join(f'<li class="story">{kicker(a, "")}<h3><a href="{a["path"]}">{esc(a["title"])}</a></h3>{meta_line(a)}</li>' for a in arts[:4])
-    body = pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>').replace("{{sms}}", SMS)
+    recent = "".join(f'<li class="story"><h3><a href="{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in arts[:4])
+    credits = "".join(f'<li>{esc(a.get("caption") or a["title"])}. {photo_credit(a)}</li>' for a in arts if a.get("image"))
+    body = (pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>').replace("{{sms}}", SMS)
+            .replace("{{photo_credits}}", f"<ul>{credits}</ul>"))
     return layout(pg["path"], pg["title"], pg["description"], body, active=pg.get("active") or pg["path"])
 
 
@@ -438,7 +432,7 @@ def main():
     out["news/index.html"] = build_section("news/index.html", "Latest", arts, "The latest market and company news and analysis from Kaulto.")
     for key, name in SECTIONS.items():
         out[f"news/{key}.html"] = build_section(f"news/{key}.html", name, [a for a in arts if a["section"] == key],
-                                                f"{name} news and analysis from Kaulto.", tape=key == "markets")
+                                                f"{name} news and analysis from Kaulto.")
     for pg in load_pages():
         out[pg["path"]] = build_page(pg, arts)
     out["404.html"] = build_404()
