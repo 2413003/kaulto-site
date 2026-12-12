@@ -1,4 +1,4 @@
-// Kaulto: dates, settings from config.js, forms, live prices, sharing.
+// Kaulto: menu, index strip, dates, settings from config.js, forms, sharing.
 {
   const C = window.KAULTO || {};
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -18,6 +18,16 @@
     });
     document.addEventListener('click', e => { if (!mast.contains(e.target)) setMenu(false); });
     matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  }
+
+  // Index strip: tapping the figures shows which close they are from
+  const idxBtn = document.querySelector('.idx-btn');
+  const idxNote = document.getElementById('idx-note');
+  if (idxBtn && idxNote) {
+    const setNote = open => { idxNote.hidden = !open; idxBtn.setAttribute('aria-expanded', String(open)); };
+    idxBtn.addEventListener('click', () => setNote(idxNote.hidden));
+    document.addEventListener('click', e => { if (!idxBtn.contains(e.target) && !idxNote.contains(e.target)) setNote(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !idxNote.hidden) { setNote(false); idxBtn.focus(); } });
   }
 
   // Week ahead: drop events that have passed

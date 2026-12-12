@@ -66,13 +66,13 @@ p{text-wrap:pretty}
 
 /* FTSE 100 and S&P 500 at the last close */
 .idx{border-bottom:1px solid var(--line)}
-.idx-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding-block:10px;font-size:14px}
+.idx-row{position:relative;padding-block:10px;font-size:14px}
+.idx-btn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .idx b{font-weight:600}
 .idx .up,.idx .dn{font-weight:600;font-variant-numeric:tabular-nums}
 .idx .up{color:var(--up)}.idx .dn{color:var(--down)}
-.idx time,.idx .d{color:var(--mut);font-size:13px}
-.idx time{margin-left:auto}
-@media (max-width:420px){.idx-row{gap:4px 14px;font-size:13px}.idx time{font-size:13px}}
+.idx-note{position:absolute;z-index:20;top:calc(100% + 1px);left:20px;max-width:calc(100% - 40px);margin:0;padding:8px 12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgb(0 0 0 / .08)}
+@media (max-width:420px){.idx-row{font-size:13px}.idx-btn{gap:4px 14px}}
 
 /* Shared story pieces */
 .kick{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink);text-decoration:none}

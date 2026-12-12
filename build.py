@@ -311,16 +311,18 @@ PROMOS = """<div class="wrap promos">
 
 
 def index_strip(markets):
-    """FTSE 100 and S&P 500 % change at the last close, from content/markets.json."""
-    items, dates = [], {m["date"] for m in markets["indices"]}
-    for m in markets["indices"]:
+    """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
+    The figures are a button: tapping them shows which close they are from."""
+    idx, items = markets["indices"], []
+    for m in idx:
         cls = "up" if m["change"] >= 0 else "dn"
         val = f'{"+" if m["change"] >= 0 else "−"}{abs(m["change"]):.2f}%'
-        own = "" if len(dates) == 1 else f' <span class="d">{short_date(dt.date.fromisoformat(m["date"]))[4:]}</span>'
-        items.append(f'<span><b>{esc(m["name"])}</b> <span class="{cls}">{val}</span>{own}</span>')
-    last = max(dates)
-    stamp = f'<time datetime="{last}">Close {short_date(dt.date.fromisoformat(last))[4:]}</time>' if len(dates) == 1 else ""
-    return f'<section class="idx" aria-label="Index moves at the last close"><div class="wrap idx-row">{"".join(items)}{stamp}</div></section>'
+        items.append(f'<span><b>{esc(m["name"])}</b> <span class="{cls}">{val}</span></span>')
+    days = [short_date(dt.date.fromisoformat(m["date"]))[4:] for m in idx]
+    when = days[0] if len(set(days)) == 1 else " and ".join(f'{d} ({esc(m["name"])})' for d, m in zip(days, idx))
+    return (f'<section class="idx" aria-label="FTSE 100 and S&amp;P 500"><div class="wrap idx-row">'
+            f'<button class="idx-btn" type="button" aria-expanded="false" aria-controls="idx-note" aria-describedby="idx-note">{"".join(items)}</button>'
+            f'<p class="idx-note" id="idx-note" hidden>Closing moves on {when}, updated once a day.</p></div></section>')
 
 
 # ---------- pages ----------
