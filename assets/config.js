@@ -6,7 +6,7 @@ window.KAULTO = {
 
   // Stripe customer portal login link, where subscribers cancel or update their card.
   // The "How do I cancel?" answer appears once this is set.
-  researchManage: "",
+  researchManage: "https://billing.stripe.com/p/login/6oU3cu9i0dVWcux7m67AI00",
 
   // Public contact email, shown in the footer and on the Important information page.
   email: "",
