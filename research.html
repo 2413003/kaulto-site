@@ -21,76 +21,96 @@
 <link rel="alternate" type="application/rss+xml" title="Kaulto" href="feed.xml">
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=e6292e92">
+<link rel="stylesheet" href="assets/site.css?v=a095b37a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
 <div class="wrap bar"><a href="#" data-portal hidden>Investor sign in</a><a class="pill sm" href="research.html">Subscribe</a></div>
 <div class="wrap brandrow"><a class="logo" href="index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a>
-<nav class="nav" id="nav" aria-label="Main"><a href="news/markets.html">Markets</a><a href="news/companies.html">Companies</a><a href="news/economy.html">Economy</a><span class="sep" aria-hidden="true"></span><a href="newsletter.html">Newsletter</a><a href="research.html" aria-current="page">Research</a><a href="private.html">Private</a><a href="fund.html">Fund</a><a class="nav-portal" href="#" data-portal hidden>Investor sign in</a></nav>
+<nav class="nav" id="nav" aria-label="Main"><a href="news/markets.html">Markets</a><a href="news/companies.html">Companies</a><a href="news/economy.html">Economy</a><span class="sep" aria-hidden="true"></span><a href="newsletter.html">Newsletter</a><a href="research.html" aria-current="page">Research</a><a href="fund.html">Fund</a><a class="nav-portal" href="#" data-portal hidden>Investor sign in</a></nav>
 <div class="mob"><a class="pill sm" href="research.html">Subscribe</a><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 </header>
 <main id="main">
-<div class="wrap hero">
-<div>
+<section class="sub-hero">
+<div class="wrap">
 <p class="kick">Kaulto Research</p>
 <h1>The research behind our trades.</h1>
 <p class="lede">A note on every company we buy or sell: our price, our valuation and why.</p>
-<p class="price">£8 <small>a month · cancel any time</small></p>
-<div class="ctas"><a class="pill lg" href="#join" data-checkout="Join the waitlist">Subscribe for £8 a month</a></div>
 </div>
-<figure class="sample" aria-label="Example research note">
-<div class="from"><span class="k sm" aria-hidden="true">K</span>Kaulto Research<span class="ex">Example</span></div>
-<p class="sample-h">Acme Industries</p>
-<dl><div><dt>We bought at</dt><dd>$41.80</dd></div><div><dt>Our valuation</dt><dd>$58.00</dd></div></dl>
-<p class="sample-b">The market is pricing in a slump its order book doesn't show.</p>
-</figure>
-</div>
-<div class="wrap blocks" id="how">
-<section><h2>What you get</h2>
+</section>
+<div class="wrap plans" id="join">
+<section class="plan" aria-labelledby="plan-free">
+<h2 id="plan-free">The Kaulto Brief</h2>
+<p class="plan-price">Free</p>
 <ul class="ticks">
-<li>A note on every company we buy or sell</li>
-<li>Our price, our valuation and the risks</li>
-<li>By email, as soon as it's published</li>
-</ul></section>
-<section><h2>What you don't</h2>
-<ul class="ticks no">
-<li>Alerts before we trade</li>
-<li>Personal advice</li>
-</ul></section>
-</div>
-<div class="wrap formgrid">
-<section id="join" data-waitlist aria-labelledby="join-h">
-<form class="form" data-lead="research" data-done="You're on the list. We'll email you as soon as Kaulto Research opens.">
-<h2 id="join-h">Join the waitlist</h2>
-<label>Email <input type="email" name="email" autocomplete="email" required></label>
+<li>Our market analysis, by email</li>
+</ul>
+<form class="plan-form" data-lead="newsletter" data-done="You're subscribed. Look out for the next Kaulto Brief.">
+<label class="sr" for="free-email">Email address</label><input id="free-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
 <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div><button class="pill" type="submit">Join the waitlist</button></div>
+<button class="pill ghost" type="submit">Sign up free</button>
 <p class="status" role="status" aria-live="polite"></p>
 </form>
 </section>
-<section class="faq" aria-labelledby="faq-h">
+<section class="plan plan-main" aria-labelledby="plan-paid">
+<h2 id="plan-paid">Kaulto Research</h2>
+<p class="plan-price">£8 <small>a month</small></p>
+<ul class="ticks">
+<li>Everything in The Kaulto Brief</li>
+<li>A note on every company we buy or sell</li>
+<li>Our price, our valuation and the risks</li>
+<li>Cancel any time</li>
+</ul>
+<a class="pill" href="#" data-checkout data-if-checkout hidden>Subscribe</a>
+<form class="plan-form" data-waitlist data-lead="research" data-done="You're on the list. We'll email you as soon as Kaulto Research opens.">
+<label class="sr" for="paid-email">Email address</label><input id="paid-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="pill" type="submit">Join the waitlist</button>
+<p class="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+</div>
+<section class="wrap inside" aria-labelledby="inside-h">
+<div>
+<h2 id="inside-h">Inside every note</h2>
+<ul class="feats">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Why we bought or sold</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg>The price we paid and our valuation</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>What would prove us wrong</li>
+</ul>
+</div>
+<figure class="phone" aria-label="Example research note">
+<div class="screen">
+<div class="mail-top"><span class="k sm" aria-hidden="true">K</span><div><b>Kaulto Research</b><span>Example</span></div></div>
+<p class="mail-subj">Acme Industries: why we bought</p>
+<dl class="mail-figs"><div><dt>We bought at</dt><dd>$41.80</dd></div><div><dt>Our valuation</dt><dd>$58.00</dd></div><div><dt>Upside</dt><dd class="up">+39%</dd></div></dl>
+<p>The market is pricing in a slump that Acme's order book doesn't show. Orders rose 12% last quarter, and its new plant opens in March.</p>
+<p class="mail-h">What would prove us wrong</p>
+<p>A delay to the plant would push profits back a year.</p>
+</div>
+</figure>
+</section>
+<section class="wrap faq sub-faq" aria-labelledby="faq-h">
 <h2 class="block-h" id="faq-h">Questions</h2>
 <details><summary>When are notes published?</summary><p>After we've traded. Each note says what we did and at what price.</p></details>
 <details><summary>Is this financial advice?</summary><p>No. Notes explain what Kaulto has done and why, not what suits you.</p></details>
 <details><summary>Will I make money?</summary><p>Not necessarily. Our views can be wrong and prices can fall. Only invest what you can afford to lose.</p></details>
 </section>
-</div>
 
 </main>
 <footer class="foot"><div class="wrap">
 <div class="foot-top"><a class="logo" href="index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="news/index.html">Latest</a><a href="news/markets.html">Markets</a><a href="news/companies.html">Companies</a><a href="news/economy.html">Economy</a></div>
-<div><h2>Invest</h2><a href="newsletter.html">Newsletter</a><a href="research.html">Research</a><a href="private.html">Private</a><a href="fund.html">Fund</a></div>
+<div><h2>Invest</h2><a href="newsletter.html">Newsletter</a><a href="research.html">Research</a><a href="fund.html">Fund</a></div>
 <div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="legal.html">Important information</a><a href="legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2><a href="https://www.linkedin.com/company/kaulto/" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@kaulto-1" rel="noopener">YouTube</a><a href="https://www.facebook.com/kaultomedia/" rel="noopener">Facebook</a></div>
 </div>
 <p class="copy">© 2026 Kaulto</p>
 </div></footer>
-<script src="assets/config.js?v=e6292e92"></script>
-<script src="assets/site.js?v=e6292e92"></script>
+<script src="assets/config.js?v=a095b37a"></script>
+<script src="assets/site.js?v=a095b37a"></script>
 </body>
 </html>

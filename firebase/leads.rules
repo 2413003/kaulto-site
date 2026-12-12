@@ -8,13 +8,12 @@
 // delete leads except admins listed in the portal's `admins` collection.
 match /leads/{id} {
   allow create: if request.resource.data.keys().hasOnly(['type', 'page', 'createdAt', 'email', 'name', 'phone',
-                     'country', 'criteria', 'amount', 'portfolio', 'message', 'source', 'consent'])
-    && request.resource.data.type in ['newsletter', 'research', 'private', 'fund']
+                     'country', 'criteria', 'amount', 'consent'])
+    && request.resource.data.type in ['newsletter', 'research', 'fund']
     && request.resource.data.email is string
     && request.resource.data.email.size() <= 254
     && request.resource.data.email.matches('.+@.+[.].+')
-    && request.resource.data.createdAt == request.time
-    && (!('message' in request.resource.data) || request.resource.data.message.size() <= 2000);
+    && request.resource.data.createdAt == request.time;
   allow read, update, delete: if request.auth != null
     && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
 }

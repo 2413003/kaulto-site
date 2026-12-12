@@ -55,6 +55,7 @@
     else if (a.dataset.checkout) { a.textContent = a.dataset.checkout; }
   });
   $$('[data-waitlist]').forEach(el => { el.hidden = Boolean(C.researchCheckout); });
+  $$('[data-if-checkout]').forEach(el => { el.hidden = !C.researchCheckout; });
 
   // Forms save to Firestore (collection "leads") through its REST API
   async function save(type, data) {

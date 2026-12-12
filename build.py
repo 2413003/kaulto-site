@@ -24,7 +24,7 @@ TAGLINE = "Market and company news, analysis and investing."
 SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
 NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
        ("news/economy.html", "Economy"), None, ("newsletter.html", "Newsletter"),
-       ("research.html", "Research"), ("private.html", "Private"), ("fund.html", "Fund")]
+       ("research.html", "Research"), ("fund.html", "Fund")]
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
@@ -210,7 +210,7 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}research.html">Research</a><a href="{p}private.html">Private</a><a href="{p}fund.html">Fund</a></div>
+<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}research.html">Research</a><a href="{p}fund.html">Fund</a></div>
 <div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
@@ -300,11 +300,8 @@ NOTE = """<figure class="sample" aria-label="Example research note">
 </figure>"""
 
 PROMOS = """<div class="wrap promos">
-<section class="promo"><a class="kick" href="{p}private.html">Kaulto Private · by invitation</a><h2>Invest alongside us, one to one.</h2>
-<p>A text before every trade. You pay only from the profit.</p>
-<a class="pill" href="{p}private.html#apply">Request an invitation</a></section>
-<section class="promo"><a class="kick" href="{p}fund.html">Kaulto Fund</a><h2>Hedge fund management.</h2>
-<p>For investors with a net worth over $1m or income over $200k a year.</p>
+<section class="promo wide"><div><a class="kick" href="{p}fund.html">Kaulto Fund</a><h2>Hedge fund management.</h2>
+<p>For investors with a net worth over $1m or income over $200k a year.</p></div>
 <a class="pill" href="{p}fund.html#apply">Apply to invest</a></section>
 </div>"""
 

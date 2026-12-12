@@ -1,12 +1,12 @@
 # kaulto.com
 
-Kaulto's website: market and company news on the front page, plus The Kaulto Brief (free newsletter), Kaulto Research (£8/month), Kaulto Private (invite only) and the Kaulto Fund (apply).
+Kaulto's website: market and company news on the front page, plus The Kaulto Brief (free newsletter), Kaulto Research (£8/month) and the Kaulto Fund (apply).
 
 Plain HTML, CSS and JavaScript, built by `build.py` (Python standard library only). The built pages are committed, so GitHub Pages serves the repo as it is.
 
 ## Go live
 
-1. **Forms.** Paste `firebase/leads.rules` into the Firestore rules of the `kaulto-investor-dashboard` Firebase project and publish. Every form (newsletter, Research waitlist, Private invitations, Fund applications) then saves to the `leads` collection, with a `type` field saying which. If the project's API key is restricted to certain websites, add `kaulto.com`.
+1. **Forms.** Paste `firebase/leads.rules` into the Firestore rules of the `kaulto-investor-dashboard` Firebase project and publish. Every form (newsletter, Research waitlist, Fund applications) then saves to the `leads` collection, with a `type` field saying which. If the project's API key is restricted to certain websites, add `kaulto.com`.
 2. **Research checkout.** Create a £8/month Stripe Payment Link and paste it into `researchCheckout` in `assets/config.js`. Until then the Research page shows a waitlist form. Check whether charging for research needs FCA authorisation before you add the link.
 3. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Important information page).
 4. **Hosting.** Settings → Pages → Deploy from a branch → `main`, `/ (root)`. Set the custom domain to `kaulto.com` and point the domain's DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)). This replaces the Carrd site.
