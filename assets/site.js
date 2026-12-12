@@ -6,13 +6,25 @@
   const isDark = () => root.dataset.theme === 'dark' ||
     (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
 
-  // Today's date in the header
-  const now = new Date();
-  $$('[data-today]').forEach(el => {
-    el.textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  });
+  // Mobile menu
+  const mast = document.querySelector('.mast');
+  const burger = document.querySelector('.burger');
+  if (mast && burger) {
+    const setMenu = open => {
+      mast.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    };
+    burger.addEventListener('click', () => setMenu(!mast.classList.contains('open')));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mast.classList.contains('open')) { setMenu(false); burger.focus(); }
+    });
+    document.addEventListener('click', e => { if (!mast.contains(e.target)) setMenu(false); });
+    matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  }
 
   // Week ahead: drop events that have passed
+  const now = new Date();
   const pad = n => String(n).padStart(2, '0');
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   $$('[data-date]').forEach(li => { if (li.dataset.date < today) li.remove(); });

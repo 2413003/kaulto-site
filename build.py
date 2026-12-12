@@ -183,7 +183,7 @@ def load_pages():
 
 
 # ---------- layout ----------
-def header(active, p, today):
+def header(active, p):
     links = []
     for item in NAV:
         if item is None:
@@ -193,9 +193,11 @@ def header(active, p, today):
         cur = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
     return f"""<header class="mast">
-<div class="wrap bar"><span data-today>{today}</span><span class="bar-r"><a href="#" data-portal hidden>Investor sign in</a><a class="pill sm" href="{p}signals.html">Subscribe</a></span></div>
+<div class="wrap bar"><a href="#" data-portal hidden>Investor sign in</a><a class="pill sm" href="{p}signals.html">Subscribe</a></div>
 <div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a>
-<nav class="nav" aria-label="Main">{"".join(links)}</nav></div>
+<nav class="nav" id="nav" aria-label="Main">{"".join(links)}<a class="nav-portal" href="#" data-portal hidden>Investor sign in</a></nav>
+<div class="mob"><a class="pill sm" href="{p}signals.html">Subscribe</a><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+</div>
 </header>"""
 
 
@@ -245,7 +247,7 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
 {head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{header(active, p, f"{NOW:%A} {long_date(NOW)}")}
+{header(active, p)}
 <main id="main">
 {body}
 </main>
