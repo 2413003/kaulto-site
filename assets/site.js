@@ -2,10 +2,7 @@
 {
   const C = window.KAULTO || {};
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement;
-  const isDark = () => root.dataset.theme === 'dark' ||
-    (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-
+  
   // Mobile menu
   const mast = document.querySelector('.mast');
   const burger = document.querySelector('.burger');
@@ -101,32 +98,6 @@
       button.disabled = false;
     }
   }));
-
-  // FTSE 100 and S&P 500 from TradingView (its standard credit must stay with the widget)
-  const TV = {
-    indices: ['tickers', {
-      symbols: [
-        { proName: 'FOREXCOM:UKXGBP', title: 'FTSE 100' },
-        { proName: 'FOREXCOM:SPXUSD', title: 'S&P 500' }
-      ],
-      isTransparent: true, showSymbolLogo: false, locale: 'en'
-    }]
-  };
-  $$('[data-tv]').forEach(el => {
-    const spec = TV[el.dataset.tv];
-    if (!spec) return;
-    const [kind, cfg] = spec;
-    el.classList.add('tradingview-widget-container');
-    el.innerHTML = '<div class="tradingview-widget-container__widget"></div>' +
-      '<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>';
-    const s = document.createElement('script');
-    s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${kind}.js`;
-    s.async = true;
-    s.textContent = JSON.stringify({ ...cfg, colorTheme: isDark() ? 'dark' : 'light' });
-    s.onerror = () => { el.dataset.failed = ''; };
-    el.appendChild(s);
-    setTimeout(() => { if (!el.querySelector('iframe')) el.dataset.failed = ''; }, 8000);
-  });
 
   // Copy article link
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {

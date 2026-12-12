@@ -55,4 +55,4 @@ The week-ahead diary on the front page is `content/diary.json`; past dates hide 
 - `build.py` writes `index.html`, `news/`, the product pages, `feed.xml`, `sitemap.xml` and `robots.txt`
 - `firebase/leads.rules` the Firestore rule for the forms
 
-Live prices come from TradingView widgets; news photos are hot-linked from Wikimedia Commons with their credits.
+News photos are hot-linked from Wikimedia Commons; their credits sit in each article's sources and on the Important information page.

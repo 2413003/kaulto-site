@@ -320,7 +320,6 @@ def build_home(arts, diary):
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
                    for d in diary)
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
-<section class="idx" aria-label="FTSE 100 and S&amp;P 500"><div class="wrap" data-tv="indices"></div></section>
 <div class="wrap front">
 <article class="story lead">{photo(lead, "wide", "(min-width: 960px) 780px, 100vw", eager=True)}
 <h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
