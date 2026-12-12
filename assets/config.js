@@ -4,6 +4,10 @@ window.KAULTO = {
   // The Subscribe buttons on the Research page go nowhere until this is set.
   researchCheckout: "https://buy.stripe.com/aFa4gy0Luf00cux9ue7AI03",
 
+  // Stripe customer portal login link, where subscribers cancel or update their card.
+  // The "How do I cancel?" answer appears once this is set.
+  researchManage: "",
+
   // Public contact email, shown in the footer and on the Important information page.
   email: "",
 

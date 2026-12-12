@@ -53,6 +53,8 @@
   $$('[data-checkout]').forEach(a => {
     if (C.researchCheckout) { a.href = C.researchCheckout; a.rel = 'noopener'; }
   });
+  $$('[data-manage]').forEach(a => { if (C.researchManage) { a.href = C.researchManage; a.rel = 'noopener'; } });
+  $$('[data-if-manage]').forEach(el => { el.hidden = !C.researchManage; });
 
   // Forms save to Firestore (collection "leads") through its REST API
   async function save(type, data) {
