@@ -32,8 +32,6 @@ LICENCES = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
             "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
             "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
             "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/"}
-RISK = ("Capital at risk. Kaulto’s content is for information only and is not personal financial advice. "
-        "Kaulto may hold positions in companies it covers.")
 
 esc = html.escape
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -216,7 +214,6 @@ def footer(p):
 <div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
-<p class="risk">{RISK}</p>
 <p class="copy">© {NOW.year} Kaulto</p>
 </div></footer>"""
 
