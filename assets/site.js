@@ -20,7 +20,7 @@
     matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
   }
 
-  // Index strip: tapping the figures shows which close they are from
+  // Index strip: tapping the figures shows how often they update
   const idxBtn = document.querySelector('.idx-btn');
   const idxNote = document.getElementById('idx-note');
   if (idxBtn && idxNote) {
