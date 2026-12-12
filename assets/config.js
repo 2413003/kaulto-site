@@ -2,7 +2,7 @@
 window.KAULTO = {
   // Stripe Payment Link for Kaulto Research (£8/month).
   // The Subscribe buttons on the Research page go nowhere until this is set.
-  researchCheckout: "",
+  researchCheckout: "https://buy.stripe.com/aFa4gy0Luf00cux9ue7AI03",
 
   // Public contact email, shown in the footer and on the Important information page.
   email: "",
