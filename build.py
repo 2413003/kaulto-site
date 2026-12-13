@@ -23,8 +23,7 @@ SITE_URL = "https://kaulto.com"
 TAGLINE = "Market and company news, analysis and investing."
 SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
 NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
-       ("news/economy.html", "Economy"), None, ("newsletter.html", "Newsletter"),
-       ("research.html", "Research")]
+       ("news/economy.html", "Economy")]
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
@@ -195,12 +194,10 @@ def header(active, p):
         href, label = item
         cur = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
-    sub = "" if active == "research.html" else f'<a class="pill sm" href="{p}research.html">Subscribe</a>'
     return f"""<header class="mast">
-<div class="wrap bar">{sub}</div>
 <div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a>
 <nav class="nav" id="nav" aria-label="Main">{"".join(links)}</nav>
-<div class="mob">{sub}<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mob"><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 </header>"""
 
@@ -211,7 +208,6 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}research.html">Research</a></div>
 <div><h2>Kaulto</h2><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
@@ -272,18 +268,6 @@ def list_item(a, p):
     return f'<li class="story"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>'
 
 
-def brief_box(p, ident):
-    return f"""<section class="brief" aria-labelledby="{ident}-h"><h2 id="{ident}-h">The Kaulto Brief</h2>
-<p>Free market analysis, by email.</p>
-<form class="inline" data-lead="newsletter" data-done="You're subscribed. Look out for the next Kaulto Brief.">
-<label class="sr" for="{ident}-email">Email address</label><input id="{ident}-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="pill" type="submit">Sign up</button>
-<p class="status" role="status" aria-live="polite"></p>
-</form>
-</section>"""
-
-
 def index_strip(markets):
     """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
     The figures are a button: tapping them shows how often they update."""
@@ -312,8 +296,7 @@ def build_home(arts, diary, markets):
 <article class="story lead">{photo(lead, "wide", "(min-width: 960px) 780px, 100vw", eager=True)}
 <h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
 <p class="sf">{esc(lead["standfirst"])}</p></article>
-<aside class="rail" aria-label="Newsletter, latest and week ahead">
-{brief_box(p, "home")}
+<aside class="rail" aria-label="Latest and week ahead">
 {f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h">Latest</h2><ul class="list">{"".join(list_item(a, p) for a in latest)}</ul></section>' if latest else ""}
 <section class="diary" aria-labelledby="wa-h"><h2 class="h" id="wa-h">Week ahead</h2><ul>{days}</ul></section>
 </aside>
@@ -323,7 +306,7 @@ def build_home(arts, diary, markets):
 </div>
 """
     return layout("index.html", "Kaulto: market news, analysis and investing",
-                  "Market and company news and analysis from Kaulto, plus free email briefings and company research.",
+                  "Market and company news and analysis from Kaulto.",
                   body)
 
 
@@ -335,7 +318,7 @@ def build_article(a, arts):
     img = commons(a["image"], 1280) if a.get("image") else None
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
           "description": a["standfirst"], "datePublished": a["dt"].isoformat(), "dateModified": a["dt"].isoformat(),
-          "author": {"@type": "Organization", "name": "Kaulto Research", "url": SITE_URL},
+          "author": {"@type": "Organization", "name": "Kaulto", "url": SITE_URL},
           "publisher": {"@type": "Organization", "name": "Kaulto",
                         "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/favicon-192.png"}},
           "mainEntityOfPage": canon}
@@ -352,11 +335,9 @@ def build_article(a, arts):
 <div class="body">
 {a["html"]}
 </div>
-<aside class="art-rail" aria-label="Kaulto Research"><div class="mini"><p class="kick">Kaulto Research</p><p class="mini-h">Our full analysis of every company we invest in.</p><a class="mini-link" href="{p}research.html">£8 a month</a></div></aside>
 </div>
 </article>
 <div class="wrap after">
-{brief_box(p, "art")}
 <section aria-labelledby="mo-h"><h2 class="h" id="mo-h">More from Kaulto</h2><div class="cards">{"".join(card(x, p) for x in others)}</div></section>
 </div>"""
     return layout(a["path"], f"{a['title']} | Kaulto", a["standfirst"], body,

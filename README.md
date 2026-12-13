@@ -1,15 +1,15 @@
 # kaulto.com
 
-Kaulto's website: market and company news on the front page, plus The Kaulto Brief (free newsletter) and Kaulto Research (£8/month).
+Kaulto's website: market and company news.
+
+The newsletter and Kaulto Research (£8/month) are switched off for now. They were removed in one commit, "Switch off the newsletter and Kaulto Research for now", so reverting that commit brings them back. The Stripe product, payment link and customer portal still exist, and `firebase/leads.rules` is the Firestore rule for their forms.
 
 Plain HTML, CSS and JavaScript, built by `build.py` (Python standard library only). The built pages are committed, so GitHub Pages serves the repo as it is.
 
 ## Go live
 
-1. **Forms.** Paste `firebase/leads.rules` into the Firestore rules of the `kaulto-investor-dashboard` Firebase project and publish. Newsletter sign-ups then save to the `leads` collection, with a `type` field saying which. If the project's API key is restricted to certain websites, add `kaulto.com`.
-2. **Research checkout.** Create a £8/month Stripe Payment Link and paste it into `researchCheckout` in `assets/config.js`. Until then the Subscribe buttons on the Research page go nowhere. Check whether charging for research needs FCA authorisation before you add the link.
-3. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Important information page).
-4. **Hosting.** Settings → Pages → Deploy from a branch → `main`, `/ (root)`. Set the custom domain to `kaulto.com` and point the domain's DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)). This replaces the Carrd site.
+1. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Important information page).
+2. **Hosting.** Settings → Pages → Deploy from a branch → `main`, `/ (root)`. Set the custom domain to `kaulto.com` and point the domain's DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)). This replaces the Carrd site.
 
 Settings in `assets/config.js` take effect when committed; no rebuild needed.
 
@@ -54,7 +54,6 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
 - `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4) and icons
-- `build.py` writes `index.html`, `news/`, the product pages, `feed.xml`, `sitemap.xml` and `robots.txt`
-- `firebase/leads.rules` the Firestore rule for the forms
+- `build.py` writes `index.html`, `news/`, the Important information page, `feed.xml`, `sitemap.xml` and `robots.txt`
 
 News photos are hot-linked from Wikimedia Commons; their credits sit in each article's sources and on the Important information page.
