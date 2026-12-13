@@ -27,7 +27,9 @@ NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
-LICENCES = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+LICENCES = {"CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+            "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
             "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
             "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
             "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/"}
