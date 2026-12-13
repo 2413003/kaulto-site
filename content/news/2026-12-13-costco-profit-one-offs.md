@@ -3,12 +3,12 @@ title: Costco's profit jumps 26%, but nearly half the gain came from one-offs
 standfirst: Tariff refunds and two tax benefits added 73 cents a share. Without them, earnings matched forecasts, and the shares barely moved.
 section: companies
 date: 2026-12-13T09:00:00+00:00
-image: Inside Costco Wholesale Sun Prairie - panoramio.jpg
-image_size: 4000x3000
-image_alt: Inside the Costco warehouse in Sun Prairie, Wisconsin
-caption: Inside the Costco warehouse in Sun Prairie, Wisconsin
-credit: Corey Coyle
-license: CC BY 3.0
+image: Food Court of Costco Wholesale (30503545035).jpg
+image_size: 5760x3840
+image_alt: A Costco food court
+caption: A Costco food court
+credit: GoToVan
+license: CC BY 2.0
 ---
 ::: figures
 $2.51bn | Net income in the 12 weeks to 22 November, up 26%

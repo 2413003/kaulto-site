@@ -3,12 +3,12 @@ title: Oil falls 6% to a four-month low after a House vote on Iran and Netanyahu
 standfirst: Brent settled at $84.77 a barrel on Friday as traders cut the war premium in prices. Airline shares jumped and Chevron fell 5.5%.
 section: markets
 date: 2026-12-13T09:10:00+00:00
-image: Crude Oil Tanker in Port Arthur, Texas.jpg
-image_size: 8064x5858
-image_alt: The crude oil tanker Eagle Kinabalu passing a new LNG plant in Port Arthur, Texas
-caption: The crude oil tanker Eagle Kinabalu in Port Arthur, Texas
-credit: Quintin Soloviev
-license: CC0
+image: USNS Leroy Grumman (T-AO 195) transits the Strait of Hormuz 6470743.jpg
+image_size: 5472x3398
+image_alt: A US Navy oiler sailing through the Strait of Hormuz
+caption: The US Navy oiler USNS Leroy Grumman in the Strait of Hormuz, December 2020
+credit: Indra Beaufort, US Navy
+license: Public domain
 ---
 ::: figures
 $84.77 | Brent at Friday's settlement, its lowest since August
