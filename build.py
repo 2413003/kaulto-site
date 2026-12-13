@@ -284,22 +284,6 @@ def brief_box(p, ident):
 </section>"""
 
 
-RESEARCH_BAND = """<section class="band" aria-labelledby="res-h"><div class="wrap">
-<div><a class="kick" href="{p}research.html">Kaulto Research</a>
-<h2 id="res-h">The research behind our trades.</h2>
-<p class="sub">A note on every company we buy or sell: our price, our valuation and why.</p>
-<p class="price">£8 <small>a month</small></p>
-<div class="ctas"><a class="pill lg" href="{p}research.html">Get Kaulto Research</a></div></div>
-{note}
-</div></section>"""
-
-NOTE = """<figure class="sample" aria-label="Example research note">
-<div class="from"><span class="k sm" aria-hidden="true">K</span>Kaulto Research<span class="ex">Example</span></div>
-<p class="sample-h">Acme Industries</p>
-<dl><div><dt>We bought at</dt><dd>$41.80</dd></div><div><dt>Our valuation</dt><dd>$58.00</dd></div></dl>
-<p class="sample-b">The market is pricing in a slump its order book doesn't show.</p>
-</figure>"""
-
 def index_strip(markets):
     """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
     The figures are a button: tapping them shows how often they update."""
@@ -337,7 +321,6 @@ def build_home(arts, diary, markets):
 <div class="wrap more">
 <section class="cards" aria-label="Top stories">{"".join(card(a, p) for a in top)}</section>
 </div>
-{RESEARCH_BAND.format(p=p, note=NOTE)}
 """
     return layout("index.html", "Kaulto: market news, analysis and investing",
                   "Market and company news and analysis from Kaulto, plus free email briefings and company research.",
@@ -369,7 +352,7 @@ def build_article(a, arts):
 <div class="body">
 {a["html"]}
 </div>
-<aside class="art-rail" aria-label="Kaulto Research"><div class="mini"><a class="kick" href="{p}research.html">Kaulto Research · £8 a month</a><p class="mini-h">The research behind our trades.</p><a class="pill" href="{p}research.html">Get Kaulto Research</a></div></aside>
+<aside class="art-rail" aria-label="Kaulto Research"><div class="mini"><p class="kick">Kaulto Research</p><p class="mini-h">Our full analysis of every company we invest in.</p><a class="mini-link" href="{p}research.html">£8 a month</a></div></aside>
 </div>
 </article>
 <div class="wrap after">
@@ -391,7 +374,7 @@ def build_section(path, title, arts, desc):
 def build_page(pg, arts):
     recent = "".join(f'<li class="story"><h3><a href="{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in arts[:4])
     credits = "".join(f'<li>{esc(a.get("caption") or a["title"])}. {photo_credit(a)}</li>' for a in arts if a.get("image"))
-    body = (pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>').replace("{{note}}", NOTE)
+    body = (pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>')
             .replace("{{photo_credits}}", f"<ul>{credits}</ul>"))
     return layout(pg["path"], pg["title"], pg["description"], body, active=pg.get("active") or pg["path"])
 
