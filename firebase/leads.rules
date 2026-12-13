@@ -7,9 +7,8 @@
 // Anyone can create a lead from the website, but nobody can read, change or
 // delete leads except admins listed in the portal's `admins` collection.
 match /leads/{id} {
-  allow create: if request.resource.data.keys().hasOnly(['type', 'page', 'createdAt', 'email', 'name', 'phone',
-                     'country', 'criteria', 'amount', 'consent'])
-    && request.resource.data.type in ['newsletter', 'fund']
+  allow create: if request.resource.data.keys().hasOnly(['type', 'page', 'createdAt', 'email'])
+    && request.resource.data.type in ['newsletter']
     && request.resource.data.email is string
     && request.resource.data.email.size() <= 254
     && request.resource.data.email.matches('.+@.+[.].+')

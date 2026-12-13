@@ -24,7 +24,7 @@ TAGLINE = "Market and company news, analysis and investing."
 SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
 NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
        ("news/economy.html", "Economy"), None, ("newsletter.html", "Newsletter"),
-       ("research.html", "Research"), ("fund.html", "Fund")]
+       ("research.html", "Research")]
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
@@ -197,9 +197,9 @@ def header(active, p):
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
     sub = "" if active == "research.html" else f'<a class="pill sm" href="{p}research.html">Subscribe</a>'
     return f"""<header class="mast">
-<div class="wrap bar"><a href="#" data-portal hidden>Investor sign in</a>{sub}</div>
+<div class="wrap bar">{sub}</div>
 <div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a>
-<nav class="nav" id="nav" aria-label="Main">{"".join(links)}<a class="nav-portal" href="#" data-portal hidden>Investor sign in</a></nav>
+<nav class="nav" id="nav" aria-label="Main">{"".join(links)}</nav>
 <div class="mob">{sub}<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 </header>"""
@@ -211,8 +211,8 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}research.html">Research</a><a href="{p}fund.html">Fund</a></div>
-<div><h2>Kaulto</h2><a href="#" data-portal hidden>Investor sign in</a><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
+<div><h2>Invest</h2><a href="{p}newsletter.html">Newsletter</a><a href="{p}research.html">Research</a></div>
+<div><h2>Kaulto</h2><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
 <p class="copy">© {NOW.year} Kaulto</p>
@@ -300,13 +300,6 @@ NOTE = """<figure class="sample" aria-label="Example research note">
 <p class="sample-b">The market is pricing in a slump its order book doesn't show.</p>
 </figure>"""
 
-PROMOS = """<div class="wrap promos">
-<section class="promo wide"><div><a class="kick" href="{p}fund.html">Kaulto Fund</a><h2>Hedge fund management.</h2>
-<p>For investors with a net worth over $1m or income over $200k a year.</p></div>
-<a class="pill" href="{p}fund.html#apply">Apply to invest</a></section>
-</div>"""
-
-
 def index_strip(markets):
     """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
     The figures are a button: tapping them shows how often they update."""
@@ -345,9 +338,9 @@ def build_home(arts, diary, markets):
 <section class="cards" aria-label="Top stories">{"".join(card(a, p) for a in top)}</section>
 </div>
 {RESEARCH_BAND.format(p=p, note=NOTE)}
-{PROMOS.format(p=p)}"""
+"""
     return layout("index.html", "Kaulto: market news, analysis and investing",
-                  "Market and company news and analysis from Kaulto, plus free email briefings, company research and hedge fund management.",
+                  "Market and company news and analysis from Kaulto, plus free email briefings and company research.",
                   body)
 
 

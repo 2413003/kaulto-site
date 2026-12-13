@@ -27,6 +27,7 @@ p{text-wrap:pretty}
 
 /* Header */
 .bar{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding-block:10px;font-size:13px;color:var(--mut)}
+.bar:empty{display:none}
 .bar a:not(.pill){text-decoration:none}.bar a:not(.pill):hover{color:var(--ink);text-decoration:underline}
 .mast{border-bottom:1px solid var(--ink)}
 .brandrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:28px}

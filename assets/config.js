@@ -11,9 +11,6 @@ window.KAULTO = {
   // Public contact email, shown in the footer and on the Important information page.
   email: "",
 
-  // Investor portal sign-in.
-  portal: "https://2413003.github.io/kaulto-investor-portal/",
-
   // Every form saves to the "leads" collection of this Firebase project.
   // Add the rule in firebase/leads.rules to the project's Firestore rules first.
   firebase: {

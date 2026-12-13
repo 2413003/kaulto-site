@@ -41,7 +41,6 @@
   });
 
   // Links and text that come from config.js
-  $$('[data-portal]').forEach(a => { if (C.portal) { a.href = C.portal; a.hidden = false; } });
   $$('[data-if-email]').forEach(el => { el.hidden = !C.email; });
   $$('[data-email]').forEach(el => {
     if (!C.email) return;
@@ -92,10 +91,6 @@
     if (fd.get('company')) { done(form); return; } // spam trap
     const data = {};
     for (const [k, v] of fd) if (k !== 'company') data[k] = String(v).trim();
-    if (form.dataset.lead === 'fund' && data.criteria === 'neither') {
-      status.textContent = 'The Kaulto Fund is only open to investors who meet one of these tests. Kaulto Research may suit you instead.';
-      return;
-    }
     button.disabled = true;
     status.textContent = 'Sending…';
     try {
