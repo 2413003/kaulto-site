@@ -195,7 +195,7 @@ def header(active, p):
         cur = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
     return f"""<header class="mast">
-<div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a>
+<div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a>
 <nav class="nav" id="nav" aria-label="Main">{"".join(links)}</nav>
 <div class="mob"><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
@@ -205,7 +205,7 @@ def header(active, p):
 def footer(p):
     social = "".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOCIAL)
     return f"""<footer class="foot"><div class="wrap">
-<div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="k" aria-hidden="true">K</span><span class="wm">Kaulto</span></a></div>
+<div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
 <div><h2>Kaulto</h2><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
