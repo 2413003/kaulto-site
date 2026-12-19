@@ -3,6 +3,8 @@ title: US inflation holds at 3.7% as cheaper petrol masks firmer core prices
 standfirst: Consumer prices fell 0.1% in November, but prices outside food and energy rose 0.2%, keeping the Fed on course for more increases.
 section: economy
 date: 2026-12-12T19:20:00+00:00
+format: data
+sector: US economy
 ---
 ::: figures
 3.7% | Annual inflation in November

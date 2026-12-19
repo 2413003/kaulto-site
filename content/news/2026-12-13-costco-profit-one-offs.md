@@ -3,6 +3,8 @@ title: Costco's profit jumps 26%, but nearly half the gain came from one-offs
 standfirst: Tariff refunds and two tax benefits added 73 cents a share. Without them, earnings matched forecasts, and the shares barely moved.
 section: companies
 date: 2026-12-13T09:00:00+00:00
+format: results
+sector: retail
 image: Food Court of Costco Wholesale (30503545035).jpg
 image_size: 5760x3840
 image_alt: A Costco food court

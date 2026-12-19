@@ -3,6 +3,8 @@ title: UK growth stalls in October as the Bank of England weighs a second rise
 standfirst: Output was flat on the month but up 0.6% over three months, leaving policymakers facing inflation of 3.6% before Thursday's decision.
 section: economy
 date: 2026-12-12T19:10:00+00:00
+format: data
+sector: UK economy
 image: London.bankofengland.arp.jpg
 image_size: 2288x1712
 image_alt: The Bank of England building on Threadneedle Street, London

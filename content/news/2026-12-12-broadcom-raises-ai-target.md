@@ -3,6 +3,8 @@ title: Broadcom raises its AI revenue target to $125bn after a 245% jump in chip
 standfirst: The chipmaker beat forecasts and guided above them, one of the few bright spots in a week when investors sold technology shares.
 section: companies
 date: 2026-12-12T19:50:00+00:00
+format: results
+sector: AI and chips
 image: Silicon chip from a computer laser mouse under a microscope 50х.jpg
 image_size: 5384x3580
 image_alt: A silicon chip photographed through a microscope

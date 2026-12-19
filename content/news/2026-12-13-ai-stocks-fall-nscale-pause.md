@@ -3,6 +3,8 @@ title: AI stocks lead a 2.9% fall on Wall Street after Nscale pauses its Anthrop
 standfirst: The British company has paused work on its West Virginia campus until it secures financing. Nvidia fell 5.5% and Caterpillar, whose generators were ordered for the site, 7.8%.
 section: markets
 date: 2026-12-13T09:20:00+00:00
+format: markets
+sector: AI and chips
 image: Frontier Supercomputer (1).jpg
 image_size: 3000x1992
 image_alt: Rows of computing cabinets of the Frontier supercomputer at Oak Ridge National Laboratory
