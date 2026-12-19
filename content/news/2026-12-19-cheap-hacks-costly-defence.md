@@ -1,6 +1,6 @@
 ---
-title: The $1,500 hack and the $44bn defence
-standfirst: AI has made breaking into companies cheap and fast. Insurers are swamped with claims, and the firms that sell protection are growing quickly and buying each other in the industry's biggest deals.
+title: Cyber security groups cash in as AI-powered hacks swamp insurers
+standfirst: Breaking into ten companies now costs a hacker as little as $700. Insurers are flooded with claims, while the firms that sell protection grow fast and merge in the industry's biggest deals.
 section: companies
 date: 2026-12-19T09:00:00+00:00
 format: theme

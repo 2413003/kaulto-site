@@ -25,6 +25,8 @@ A scheduled task ("Kaulto daily company story") adds a company story every eveni
 
 Stories are about companies and business, not the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
 
+Headlines read like FT or Bloomberg headlines: one plain declarative sentence with a subject and an active verb, saying who is doing what and why. No labels, riddles or clever contrasts.
+
 Stories must not be repetitive. Each one is about a broader theme, not only the day's event, and consecutive stories differ in format, sector, headline shape, structure and photo. `format`, `sector`, `theme` and `stocks` record what has been done, so check them across recent stories before writing a new one.
 
 Front matter:
