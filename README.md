@@ -19,6 +19,8 @@ Google Analytics runs through the Google tag whose ID is `analyticsId` in `asset
 
 Because the tag loads only after a visitor accepts, Google's "Test installation" button can't see it; check the Realtime report instead. The tag has Google's automatic detection of user-provided data (emails typed into forms) switched on by default. The site has no forms now; review that setting and the privacy text before adding any.
 
+When checking the live site, by hand or in an automated run, leave the cookie question unanswered or choose Decline, so that checks aren't counted as visits. MK Chess has its own stream (`G-0M2KYCHMVW`); never put that ID here, or the two sites' numbers would mix.
+
 ## Add a story
 
 1. Copy a file in `content/news/` to `content/news/YYYY-MM-DD-short-slug.md` and edit it.
