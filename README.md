@@ -43,6 +43,8 @@ Headlines read like FT or Bloomberg headlines: one plain declarative sentence wi
 
 Stories must not be repetitive. Each one is about a broader theme, not only the day's event, and consecutive stories differ in format, sector, headline shape, structure and photo. `format`, `sector`, `theme` and `stocks` record what has been done, so check them across recent stories before writing a new one.
 
+Every story has a photo (Galen's rule, 19 December 2026). Never publish a story without one, and never remove the photo fields to get a story out. A photo is chosen only after looking at it. If no photo can be fetched and checked, the story waits.
+
 Front matter:
 
 | Field | Example |
@@ -55,7 +57,7 @@ Front matter:
 | `sector` | The industry, e.g. `retail`, `AI and chips` (not shown on the site) |
 | `theme` | The bigger idea the story is about, in a few words (not shown on the site) |
 | `stocks` | `yes` if the story mentions share prices or the stock market at all, otherwise `no` (not shown on the site) |
-| `image` | A Wikimedia Commons file name, e.g. `Adobe HQ.jpg` (optional) |
+| `image` | A Wikimedia Commons file name, e.g. `Adobe HQ.jpg` (required for every new story) |
 | `image_size` | Original size, e.g. `3072x2154` |
 | `image_alt`, `caption`, `credit` | Alt text, caption, photographer |
 | `license` | `CC0`, `Public domain`, `CC BY` or `CC BY-SA` with its version (2.0, 2.5, 3.0 or 4.0), e.g. `CC BY-SA 4.0` |
