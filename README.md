@@ -15,7 +15,9 @@ Settings in `assets/config.js` take effect when committed; no rebuild needed.
 
 ## Analytics
 
-Google Analytics is off until `analyticsId` in `assets/config.js` holds a GA4 Measurement ID (`G-…`). After setting it, run `python3 build.py` so every page loads the new settings. Visitors are asked first: Analytics loads only if they accept, and the footer's "Cookie settings" link lets them change their choice. The Privacy text on the Important information page switches to the analytics wording by itself.
+Google Analytics runs through the Google tag whose ID is `analyticsId` in `assets/config.js` (`GTM-K4NC923T`, the Kaulto web stream's tag, Measurement ID `G-L3DJXR09S2`). Emptying it switches analytics off. After changing it, run `python3 build.py` so every page loads the new settings. Visitors are asked first: the tag loads only if they accept, and the footer's "Cookie settings" link lets them change their choice. The Privacy text on the Important information page switches to the analytics wording by itself.
+
+Because the tag loads only after a visitor accepts, Google's "Test installation" button can't see it; check the Realtime report instead. The tag has Google's automatic detection of user-provided data (emails typed into forms) switched on by default. The site has no forms now; review that setting and the privacy text before adding any.
 
 ## Add a story
 

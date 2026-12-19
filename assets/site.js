@@ -113,29 +113,36 @@
     const write = v => { try { localStorage.setItem(KEY, v); } catch (err) { /* private mode */ } };
     const privacy = (document.querySelector('.foot a[href*="legal.html"]') || {}).href || 'legal.html';
 
+    // Loads the Google tag exactly as Google Analytics' "Install manually" snippet does.
+    // A GTM-… ID is the tag's own container (it already knows where to send data);
+    // a G-… ID is a Measurement ID and needs a config call.
+    const container = /^GTM-/i.test(gaId);
+    let loaded = false;
     const start = () => {
-      window['ga-disable-' + gaId] = false;
-      if (window.gtag) return;
+      if (loaded) return;
+      loaded = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', {
         analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
       });
       window.gtag('js', new Date());
-      window.gtag('config', gaId);
+      if (!container) window.gtag('config', gaId);
       const s = document.createElement('script');
       s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      s.src = 'https://www.googletagmanager.com/' + (container ? 'gtm.js' : 'gtag/js') + '?id=' + encodeURIComponent(gaId);
       document.head.append(s);
     };
 
+    // Withdraws consent: removes the Analytics cookies and, if the tag is running, reloads without it.
     const stop = () => {
-      window['ga-disable-' + gaId] = true;
+      if (loaded) window.gtag('consent', 'update', { analytics_storage: 'denied' });
       const names = document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n));
       const host = location.hostname.replace(/^www\./, '');
       names.forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(d => {
         document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
       }));
+      if (loaded) location.reload();
     };
 
     const ask = () => {

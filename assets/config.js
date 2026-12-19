@@ -11,9 +11,10 @@ window.KAULTO = {
   // Public contact email, shown in the footer and on the Important information page.
   email: "",
 
-  // Google Analytics 4 Measurement ID, e.g. "G-XXXXXXXXXX" (in Google Analytics: Admin > Data streams).
-  // Empty switches analytics off. When set, visitors are asked first and Analytics loads only if they accept.
-  analyticsId: "",
+  // Google tag ID from Google Analytics (Admin > Data streams > the web stream > tag instructions).
+  // GTM-K4NC923T is the Kaulto stream's tag; it sends to Measurement ID G-L3DJXR09S2.
+  // Empty switches analytics off. Visitors are asked first and the tag loads only if they accept.
+  analyticsId: "GTM-K4NC923T",
 
   // Every form saves to the "leads" collection of this Firebase project.
   // Add the rule in firebase/leads.rules to the project's Firestore rules first.
