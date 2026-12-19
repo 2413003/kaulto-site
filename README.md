@@ -13,6 +13,10 @@ Plain HTML, CSS and JavaScript, built by `build.py` (Python standard library onl
 
 Settings in `assets/config.js` take effect when committed; no rebuild needed.
 
+## Analytics
+
+Google Analytics is off until `analyticsId` in `assets/config.js` holds a GA4 Measurement ID (`G-…`). After setting it, run `python3 build.py` so every page loads the new settings. Visitors are asked first: Analytics loads only if they accept, and the footer's "Cookie settings" link lets them change their choice. The Privacy text on the Important information page switches to the analytics wording by itself.
+
 ## Add a story
 
 1. Copy a file in `content/news/` to `content/news/YYYY-MM-DD-short-slug.md` and edit it.

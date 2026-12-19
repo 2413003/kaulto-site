@@ -214,7 +214,7 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Kaulto</h2><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
+<div><h2>Kaulto</h2><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><a href="{p}legal.html#privacy" data-cookies hidden>Cookie settings</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
 <p class="copy">© {NOW.year} Kaulto</p>

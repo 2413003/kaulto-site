@@ -104,6 +104,78 @@
     }
   }));
 
+  // Google Analytics. Nothing loads until the visitor accepts; the choice is kept on their device
+  // and can be changed from the "Cookie settings" link in the footer.
+  const gaId = C.analyticsId;
+  if (gaId) {
+    const KEY = 'kaulto-analytics';
+    const read = () => { try { return localStorage.getItem(KEY); } catch (err) { return null; } };
+    const write = v => { try { localStorage.setItem(KEY, v); } catch (err) { /* private mode */ } };
+    const privacy = (document.querySelector('.foot a[href*="legal.html"]') || {}).href || 'legal.html';
+
+    const start = () => {
+      window['ga-disable-' + gaId] = false;
+      if (window.gtag) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.append(s);
+    };
+
+    const stop = () => {
+      window['ga-disable-' + gaId] = true;
+      const names = document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n));
+      const host = location.hostname.replace(/^www\./, '');
+      names.forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(d => {
+        document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+      }));
+    };
+
+    const ask = () => {
+      if (document.querySelector('.ck')) return;
+      const bar = document.createElement('section');
+      bar.className = 'ck';
+      bar.setAttribute('aria-label', 'Cookies');
+      const p = document.createElement('p');
+      p.append('Can we use Google Analytics cookies to count visits and see which stories are read? ');
+      const more = document.createElement('a');
+      more.href = privacy.split('#')[0] + '#privacy';
+      more.textContent = 'How it works';
+      p.append(more);
+      const row = document.createElement('div');
+      [['Accept', 'yes'], ['Decline', 'no']].forEach(([label, value]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          write(value);
+          if (value === 'yes') start(); else stop();
+          bar.remove();
+        });
+        row.append(b);
+      });
+      bar.append(p, row);
+      document.body.append(bar);
+    };
+
+    const choice = read();
+    if (choice === 'yes') start(); else if (choice !== 'no') ask();
+
+    $$('[data-cookies]').forEach(el => {
+      el.hidden = false;
+      el.addEventListener('click', e => { e.preventDefault(); ask(); });
+    });
+    $$('[data-analytics]').forEach(el => { el.hidden = false; });
+    $$('[data-no-analytics]').forEach(el => { el.hidden = true; });
+  }
+
   // Copy article link
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     try {

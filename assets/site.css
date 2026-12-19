@@ -284,6 +284,12 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 .cols a{display:block;padding:5px 0;text-decoration:none}.cols a:hover{text-decoration:underline}
 .copy{color:var(--mut);font-size:13px;margin:20px 0 0}
 
+/* Cookie question (shown only when analytics is switched on in config.js) */
+.ck{position:fixed;z-index:50;left:12px;right:12px;bottom:12px;max-width:520px;margin-inline:auto;padding:16px 18px 18px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:16px;box-shadow:0 18px 40px rgb(0 0 0 / .18);font:14px/1.45 var(--sans)}
+.ck p{margin:0 0 12px}
+.ck div{display:flex;gap:8px}
+.ck button{flex:1;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 var(--sans);cursor:pointer}
+
 /* 404 */
 .nf{padding-block:80px;max-width:640px}
 .nf h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.04em;margin:0 0 12px}
