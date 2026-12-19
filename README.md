@@ -15,11 +15,17 @@ Settings in `assets/config.js` take effect when committed; no rebuild needed.
 
 ## Analytics
 
-Google Analytics runs through the Google tag whose ID is `analyticsId` in `assets/config.js` (`GTM-K4NC923T`, the Kaulto web stream's tag, Measurement ID `G-L3DJXR09S2`). Emptying it switches analytics off. After changing it, run `python3 build.py` so every page loads the new settings. Visitors are asked first: the tag loads only if they accept, and the footer's "Cookie settings" link lets them change their choice. The Privacy text on the Important information page switches to the analytics wording by itself.
+Google Analytics runs through the Google tag whose ID is `analyticsId` in `assets/config.js` (`GTM-K4NC923T`, the Kaulto web stream's tag, Measurement ID `G-L3DJXR09S2`). Emptying it switches analytics off. After changing it, run `python3 build.py` so every page loads the new settings.
 
-Because the tag loads only after a visitor accepts, Google's "Test installation" button can't see it; check the Realtime report instead. The tag has Google's automatic detection of user-provided data (emails typed into forms) switched on by default. The site has no forms now; review that setting and the privacy text before adding any.
+There is no cookie question (Galen's decision, 19 December 2026): the tag loads for every visitor. Don't add a cookie banner or pop-up back. Visitors can switch analytics off, and on again, with the "Turn off analytics" link in the footer and in the Privacy section of the Important information page, whose text switches to the analytics wording by itself. Analytics stays off for visitors who switched it off, for browsers that send a Global Privacy Control signal and for automated browsers (`navigator.webdriver`), unless the visitor switches it on.
 
-When checking the live site, by hand or in an automated run, leave the cookie question unanswered or choose Decline, so that checks aren't counted as visits. MK Chess has its own stream (`G-0M2KYCHMVW`); never put that ID here, or the two sites' numbers would mix.
+UK rules (PECR Schedule A1, in force since 5 February 2026) allow analytics cookies without consent only for statistics used to improve the site, when visitors are told and can object easily, and when the provider uses the data only on the site's behalf. Whether Google Analytics fits this exception is disputed. To stay as close to it as possible: keep the Privacy text and the off link in place, keep every data sharing setting off in the Google Analytics account (Admin > Account settings), and never switch on Google signals or advertising features.
+
+Automated checks of the live site must not be counted as visits: open `https://kaulto.com/?analytics=off` before any other page. It switches analytics off in that browser.
+
+The tag is added by script, so Google's "Test installation" button may not see it; check the Realtime report instead. The tag has Google's automatic detection of user-provided data (emails typed into forms) switched on by default. The site has no forms now; review that setting and the privacy text before adding any.
+
+MK Chess has its own stream (`G-0M2KYCHMVW`); never put that ID here, or the two sites' numbers would mix.
 
 ## Add a story
 

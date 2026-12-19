@@ -104,14 +104,17 @@
     }
   }));
 
-  // Google Analytics. Nothing loads until the visitor accepts; the choice is kept on their device
-  // and can be changed from the "Cookie settings" link in the footer.
+  // Google Analytics. It runs without a cookie question. Visitors can switch it off, and on again,
+  // with the link in the footer and in the Privacy section; the choice is kept on their device.
   const gaId = C.analyticsId;
   if (gaId) {
     const KEY = 'kaulto-analytics';
     const read = () => { try { return localStorage.getItem(KEY); } catch (err) { return null; } };
-    const write = v => { try { localStorage.setItem(KEY, v); } catch (err) { /* private mode */ } };
-    const privacy = (document.querySelector('.foot a[href*="legal.html"]') || {}).href || 'legal.html';
+    const write = v => { try { localStorage.setItem(KEY, v); return true; } catch (err) { return false; } };
+
+    // Opening any page with ?analytics=off switches it off in that browser.
+    // Automated checks of the live site do this first, so they aren't counted as visits.
+    if (/[?&]analytics=off(&|$)/.test(location.search)) write('no');
 
     // Loads the Google tag exactly as Google Analytics' "Install manually" snippet does.
     // A GTM-… ID is the tag's own container (it already knows where to send data);
@@ -134,51 +137,39 @@
       document.head.append(s);
     };
 
-    // Withdraws consent: removes the Analytics cookies and, if the tag is running, reloads without it.
-    const stop = () => {
-      if (loaded) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+    const clearCookies = () => {
       const names = document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n));
       const host = location.hostname.replace(/^www\./, '');
       names.forEach(n => ['', '; domain=' + host, '; domain=.' + host].forEach(d => {
         document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
       }));
-      if (loaded) location.reload();
     };
 
-    const ask = () => {
-      if (document.querySelector('.ck')) return;
-      const bar = document.createElement('section');
-      bar.className = 'ck';
-      bar.setAttribute('aria-label', 'Cookies');
-      const p = document.createElement('p');
-      p.append('Can we use Google Analytics cookies to count visits and see which stories are read? ');
-      const more = document.createElement('a');
-      more.href = privacy.split('#')[0] + '#privacy';
-      more.textContent = 'How it works';
-      p.append(more);
-      const row = document.createElement('div');
-      [['Accept', 'yes'], ['Decline', 'no']].forEach(([label, value]) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = label;
-        b.addEventListener('click', () => {
-          write(value);
-          if (value === 'yes') start(); else stop();
-          bar.remove();
-        });
-        row.append(b);
-      });
-      bar.append(p, row);
-      document.body.append(bar);
-    };
-
+    // Off for visitors who switched it off, for browsers that send a Global Privacy Control signal
+    // and for automated browsers (tests, crawlers), unless the visitor has switched it on.
     const choice = read();
-    if (choice === 'yes') start(); else if (choice !== 'no') ask();
+    const quiet = navigator.globalPrivacyControl === true || navigator.webdriver === true;
+    let on = choice === 'yes' || (choice !== 'no' && !quiet);
+    if (on) start();
 
-    $$('[data-cookies]').forEach(el => {
-      el.hidden = false;
-      el.addEventListener('click', e => { e.preventDefault(); ask(); });
+    const links = $$('[data-cookies]');
+    const paint = () => links.forEach(el => {
+      el.textContent = on ? 'Turn off analytics' : 'Turn on analytics';
     });
+    links.forEach(el => {
+      el.hidden = false;
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        on = !on;
+        const saved = write(on ? 'yes' : 'no');
+        if (on) { start(); paint(); return; }
+        if (loaded) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearCookies();
+        // A fresh page is the only way to unload Google's script.
+        if (loaded && saved) location.reload(); else paint();
+      });
+    });
+    paint();
     $$('[data-analytics]').forEach(el => { el.hidden = false; });
     $$('[data-no-analytics]').forEach(el => { el.hidden = true; });
   }

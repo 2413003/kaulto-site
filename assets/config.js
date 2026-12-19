@@ -13,7 +13,8 @@ window.KAULTO = {
 
   // Google tag ID from Google Analytics (Admin > Data streams > the web stream > tag instructions).
   // GTM-K4NC923T is the Kaulto stream's tag; it sends to Measurement ID G-L3DJXR09S2.
-  // Empty switches analytics off. Visitors are asked first and the tag loads only if they accept.
+  // Empty switches analytics off. It runs without a cookie question; visitors can switch it off
+  // with the link in the footer.
   analyticsId: "GTM-K4NC923T",
 
   // Every form saves to the "leads" collection of this Firebase project.
