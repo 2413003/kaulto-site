@@ -146,9 +146,11 @@
     };
 
     // Off for visitors who switched it off, for browsers that send a Global Privacy Control signal
-    // and for automated browsers (tests, crawlers), unless the visitor has switched it on.
+    // and for automated browsers (tests, crawlers, Claude's own checks of the site), unless
+    // someone has switched it on in that browser.
     const choice = read();
-    const quiet = navigator.globalPrivacyControl === true || navigator.webdriver === true;
+    const robot = navigator.webdriver === true || /HeadlessChrome|Claude-Agent/.test(navigator.userAgent);
+    const quiet = robot || navigator.globalPrivacyControl === true;
     let on = choice === 'yes' || (choice !== 'no' && !quiet);
     if (on) start();
 
