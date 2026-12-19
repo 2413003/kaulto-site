@@ -21,6 +21,8 @@ Settings in `assets/config.js` take effect when committed; no rebuild needed.
 
 The newest story leads the front page; add `lead: true` to pin a different one.
 
+A scheduled task ("Kaulto daily company story") adds the day's biggest company story every evening, following these steps.
+
 Front matter:
 
 | Field | Example |
@@ -32,7 +34,7 @@ Front matter:
 | `image` | A Wikimedia Commons file name, e.g. `Adobe HQ.jpg` (optional) |
 | `image_size` | Original size, e.g. `3072x2154` |
 | `image_alt`, `caption`, `credit` | Alt text, caption, photographer |
-| `license` | `CC BY 2.0`, `CC BY-SA 3.0`, `CC BY-SA 4.0` or `Public domain` |
+| `license` | `CC0`, `Public domain`, `CC BY` or `CC BY-SA` with its version (2.0, 2.5, 3.0 or 4.0), e.g. `CC BY-SA 4.0` |
 
 Body: paragraphs, `## Headings`, `- lists`, `**bold**`, `*italic*`, `[links](https://…)`, plus two blocks:
 
