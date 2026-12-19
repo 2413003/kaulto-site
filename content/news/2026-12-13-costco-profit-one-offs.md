@@ -5,6 +5,7 @@ section: companies
 date: 2026-12-13T09:00:00+00:00
 format: results
 sector: retail
+stocks: yes
 image: Food Court of Costco Wholesale (30503545035).jpg
 image_size: 5760x3840
 image_alt: A Costco food court

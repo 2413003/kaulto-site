@@ -5,6 +5,7 @@ section: companies
 date: 2026-12-12T19:30:00+00:00
 format: preview
 sector: software and cloud
+stocks: yes
 image: Oracle Headquarters Redwood Shores.jpg
 image_size: 5616x3744
 image_alt: Oracle's glass office towers beside a lake at Redwood Shores, California

@@ -5,6 +5,7 @@ section: companies
 date: 2026-12-12T19:50:00+00:00
 format: results
 sector: AI and chips
+stocks: yes
 image: Silicon chip from a computer laser mouse under a microscope 50х.jpg
 image_size: 5384x3580
 image_alt: A silicon chip photographed through a microscope

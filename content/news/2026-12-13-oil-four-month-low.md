@@ -5,6 +5,7 @@ section: markets
 date: 2026-12-13T09:10:00+00:00
 format: markets
 sector: energy
+stocks: yes
 image: USNS Leroy Grumman (T-AO 195) transits the Strait of Hormuz 6470743.jpg
 image_size: 5472x3398
 image_alt: A US Navy oiler sailing through the Strait of Hormuz

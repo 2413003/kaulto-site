@@ -5,6 +5,7 @@ section: economy
 date: 2026-12-12T19:10:00+00:00
 format: data
 sector: UK economy
+stocks: no
 image: London.bankofengland.arp.jpg
 image_size: 2288x1712
 image_alt: The Bank of England building on Threadneedle Street, London

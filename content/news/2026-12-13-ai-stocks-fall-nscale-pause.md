@@ -5,6 +5,7 @@ section: markets
 date: 2026-12-13T09:20:00+00:00
 format: markets
 sector: AI and chips
+stocks: yes
 image: Frontier Supercomputer (1).jpg
 image_size: 3000x1992
 image_alt: Rows of computing cabinets of the Frontier supercomputer at Oak Ridge National Laboratory

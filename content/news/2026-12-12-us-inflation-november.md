@@ -5,6 +5,7 @@ section: economy
 date: 2026-12-12T19:20:00+00:00
 format: data
 sector: US economy
+stocks: yes
 ---
 ::: figures
 3.7% | Annual inflation in November

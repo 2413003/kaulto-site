@@ -5,6 +5,7 @@ section: companies
 date: 2026-12-19T08:30:00+00:00
 format: results
 sector: AI and chips
+stocks: yes
 image: Micron Fab in Taichung, Taiwan.jpeg
 image_size: 4032x3024
 image_alt: A Micron chip factory in Taichung, Taiwan, with the company's logo on the building

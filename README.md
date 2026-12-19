@@ -23,7 +23,9 @@ The newest story leads the front page; add `lead: true` to pin a different one.
 
 A scheduled task ("Kaulto daily company story") adds a company story every evening, following these steps.
 
-Stories must not be repetitive. Each one is about a broader theme, not only the day's event, and consecutive stories differ in format, sector, headline shape, structure and photo. `format`, `sector` and `theme` record what has been done, so check them across recent stories before writing a new one.
+Stories are about companies and business, not the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
+
+Stories must not be repetitive. Each one is about a broader theme, not only the day's event, and consecutive stories differ in format, sector, headline shape, structure and photo. `format`, `sector`, `theme` and `stocks` record what has been done, so check them across recent stories before writing a new one.
 
 Front matter:
 
@@ -36,6 +38,7 @@ Front matter:
 | `format` | The kind of story: `theme`, `deal`, `explainer`, `profile`, `numbers`, `sector`, `crisis`, `ruling`, `results` (not shown on the site) |
 | `sector` | The industry, e.g. `retail`, `AI and chips` (not shown on the site) |
 | `theme` | The bigger idea the story is about, in a few words (not shown on the site) |
+| `stocks` | `yes` if the story mentions share prices or the stock market at all, otherwise `no` (not shown on the site) |
 | `image` | A Wikimedia Commons file name, e.g. `Adobe HQ.jpg` (optional) |
 | `image_size` | Original size, e.g. `3072x2154` |
 | `image_alt`, `caption`, `credit` | Alt text, caption, photographer |

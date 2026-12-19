@@ -5,6 +5,7 @@ section: markets
 date: 2026-12-12T20:00:00+00:00
 format: policy
 sector: central banks
+stocks: yes
 image: Marriner S. Eccles Federal Reserve Board Building.jpg
 image_size: 2978x1652
 image_alt: The Eccles Building, headquarters of the Federal Reserve, in Washington
