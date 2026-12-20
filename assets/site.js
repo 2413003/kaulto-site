@@ -30,6 +30,22 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !idxNote.hidden) { setNote(false); idxBtn.focus(); } });
   }
 
+  // Animated story pictures: a pause button, shown on hover and keyboard focus (and on touch screens, in the article)
+  $$('.ph video').forEach(v => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pause';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M8 5l11 7-11 7z"/></svg>';
+    let off = false;
+    const show = () => {
+      b.classList.toggle('off', off);
+      b.setAttribute('aria-label', off ? 'Play animation' : 'Pause animation');
+    };
+    b.addEventListener('click', () => { off = !off; if (off) v.pause(); else v.play().catch(() => {}); show(); });
+    show();
+    v.after(b);
+  });
+
   // Week ahead: drop events that have passed
   const now = new Date();
   const pad = n => String(n).padStart(2, '0');

@@ -140,25 +140,52 @@ def commons(name, width):
     return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}"
 
 
+def licence_link(lic):
+    return f'<a href="{LICENCES[lic]}" rel="license noopener">{esc(lic)}</a>' if lic in LICENCES else esc(lic)
+
+
 def photo_credit(a):
-    """Credit required by the photo's Wikimedia Commons licence."""
-    page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(a["image"].replace(" ", "_"))
-    lic = a.get("license", "")
-    lic_html = f'<a href="{LICENCES[lic]}" rel="license noopener">{esc(lic)}</a>' if lic in LICENCES else esc(lic)
-    return f'Photo: <a href="{page}" rel="noopener">{esc(a.get("credit", ""))}</a> / Wikimedia Commons, {lic_html}'
+    """Credit required by the licences of the Wikimedia Commons photos a story uses."""
+    photos = [(a["image"], a.get("credit", ""), a.get("license", ""))]
+    if a.get("animation"):
+        photos += [tuple(x.strip() for x in p.split("|")) for p in a.get("animation_photos", "").split(";;") if p.strip()]
+    credits = []
+    for name, who, lic in photos:
+        page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name.replace(" ", "_"))
+        credits.append(f'<a href="{page}" rel="noopener">{esc(who)}</a> / Wikimedia Commons, {licence_link(lic)}')
+    if not a.get("animation"):
+        return f"Photo: {credits[0]}"
+    share = any(lic.startswith("CC BY-SA") for _, _, lic in photos)  # the licence asks that altered versions carry it too
+    return (f'Photo illustration: Kaulto, from photos by {"; ".join(credits)}'
+            + (f'. The illustration is shared under {licence_link("CC BY-SA 4.0")}' if share else ""))
+
+
+def animation(a):
+    """Address of an animated story's files, without the ending. See tools/ANIMATIONS.md."""
+    return f"/assets/animations/{a['animation']}"
 
 
 def photo(a, cls="wide", sizes="100vw", eager=False, widths=(500, 960, 1280)):
     """widths: the sizes offered to the browser. Keep to ones Wikimedia serves: 250, 330, 500, 960, 1280."""
     if not a.get("image"):
         return ""
-    w, h = (int(x) for x in a["image_size"].split("x"))
-    fit = [n for n in widths if n <= w]
-    srcset = ", ".join(f"{commons(a['image'], n)} {n}w" for n in fit)
+    film = ""
+    if a.get("animation"):  # the loop lies over its own still; the small pictures beside headlines stay still
+        w, h = 1280, 720
+        src = animation(a) + ".jpg"
+        srcset = f"{animation(a)}-500.jpg 500w, {src} 1280w"
+        if max(widths) > 500:
+            film = (f'<video src="{animation(a)}.mp4" autoplay muted loop playsinline disablepictureinpicture '
+                    f'disableremoteplayback aria-hidden="true" tabindex="-1"></video>')
+    else:
+        w, h = (int(x) for x in a["image_size"].split("x"))
+        fit = [n for n in widths if n <= w]
+        src = commons(a["image"], 960 if 960 in fit else max(fit, default=500))
+        srcset = ", ".join(f"{commons(a['image'], n)} {n}w" for n in fit)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    img = (f'<img src="{commons(a["image"], 960 if 960 in fit else max(fit, default=500))}" srcset="{srcset}" sizes="{sizes}" '
+    img = (f'<img src="{src}" srcset="{srcset}" sizes="{sizes}" '
            f'width="1280" height="{round(1280 * h / w)}" alt="{esc(a.get("image_alt", ""))}" {load} decoding="async">')
-    return f'<div class="ph {cls}">{img}</div>'
+    return f'<div class="ph {cls}">{img}{film}</div>'
 
 
 # ---------- content ----------
@@ -172,6 +199,10 @@ def load_articles():
         meta["section"] = meta["section"].lower()
         if meta["section"] not in SECTIONS:
             raise SystemExit(f"{f.name}: section must be one of {', '.join(SECTIONS)}")
+        if meta.get("animation"):
+            lost = [n for n in (".mp4", ".jpg", "-500.jpg") if not (ROOT / (animation(meta)[1:] + n)).exists()]
+            if lost or not meta.get("image"):
+                raise SystemExit(f"{f.name}: an animated story needs its photo fields and its files in assets/animations/ (missing: {', '.join(lost) or 'image'})")
         html_body = markdown(body)
         if meta.get("image"):  # the photo credit goes at the end of the sources
             credit = f"<li>{photo_credit(meta)}</li>"
@@ -353,7 +384,8 @@ def build_article(a, arts):
     canon = f"{SITE_URL}/{a['path']}"
     others = [x for x in arts if x is not a][:3]
     share = urllib.parse.quote(canon, safe="")
-    img = commons(a["image"], 1280) if a.get("image") else None
+    img = (SITE_URL + animation(a) + ".jpg" if a.get("animation") else commons(a["image"], 1280)) if a.get("image") else None
+    label = '\n<p class="cap">Photo illustration: Kaulto</p>' if a.get("animation") else ""
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
           "description": a["standfirst"], "datePublished": a["dt"].isoformat(), "dateModified": a["dt"].isoformat(),
           "author": {"@type": "Organization", "name": "Kaulto", "url": SITE_URL},
@@ -369,7 +401,7 @@ def build_article(a, arts):
 <p class="sf">{esc(a["standfirst"])}</p>
 <div class="byline"><time datetime="{a["dt"].isoformat()}">{long_date(a["dt"])}</time>
 <span class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url={share}" rel="noopener">LinkedIn</a><a href="https://x.com/intent/post?url={share}&amp;text={urllib.parse.quote(a["title"])}" rel="noopener">X</a><button type="button" data-copy>Copy link</button></span></div>
-{photo(a, "wide", "(min-width: 1040px) 1000px, 100vw", eager=True)}
+{photo(a, "wide", "(min-width: 1040px) 1000px, 100vw", eager=True)}{label}
 <div class="art-grid">
 <div class="body">
 {a["html"]}

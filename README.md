@@ -55,6 +55,8 @@ Stories must not be repetitive. Each one is about a broader theme, not only the 
 
 Every story has a photo (Galen's rule, 19 December 2026). Never publish a story without one, and never remove the photo fields to get a story out. A photo is chosen only after looking at it. If no photo can be fetched and checked, the story waits.
 
+About one story in ten has an animated picture in the style of ft.com and bloomberg.com (Galen's rule, 20 December 2026). `tools/ANIMATIONS.md` says when, how they should look and how to make one with `tools/animate.py`. The photo fields are still filled in, so the story falls back to its photo if the `animation` line is taken out.
+
 Front matter:
 
 | Field | Example |
@@ -71,6 +73,8 @@ Front matter:
 | `image_size` | Original size, e.g. `3072x2154` |
 | `image_alt`, `caption`, `credit` | Alt text, caption, photographer |
 | `license` | `CC0`, `Public domain`, `CC BY` or `CC BY-SA` with its version (2.0, 2.5, 3.0 or 4.0), e.g. `CC BY-SA 4.0` |
+| `animation` | For an animated story, the name of its files in `assets/animations/` |
+| `animation_photos` | Other photos used in the animation: `File name.jpg \| Author \| CC BY 2.0 ;; Next file.jpg \| Author \| CC0` |
 
 Body: paragraphs, `## Headings`, `- lists`, `**bold**`, `*italic*`, `[links](https://…)`, plus two blocks:
 
@@ -91,8 +95,9 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 ## Files
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
-- `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4) and icons
+- `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4), icons and animated pictures
 - `build.py` writes `index.html`, `news/`, the Newsletter and Important information pages, `feed.xml`, `sitemap.xml` and `robots.txt`
+- `tools/` how animated pictures are made
 - `firebase/leads.rules` the Firestore rule for newsletter sign-ups
 
-News photos are hot-linked from Wikimedia Commons; their credits sit in each article's sources and on the Important information page.
+News photos are hot-linked from Wikimedia Commons (animated pictures are made from them and kept in `assets/animations/`); their credits sit in each article's sources and on the Important information page.
