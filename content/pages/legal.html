@@ -11,16 +11,18 @@ active: none
 <p>Investing puts your capital at risk. Share prices can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable indicator of future results. Only invest money you can afford to lose.</p>
 
 <h2 id="advice">Not personal advice</h2>
-<p>Kaulto's articles are for information only. They describe markets, companies and what Kaulto is doing, and they do not take your objectives, finances or circumstances into account. If you're unsure whether an investment suits you, speak to a regulated financial adviser.</p>
+<p>Kaulto's articles{{#newsletter}} and emails{{/newsletter}} are for information only. They describe markets, companies and what Kaulto is doing, and they do not take your objectives, finances or circumstances into account. If you're unsure whether an investment suits you, speak to a regulated financial adviser.</p>
 
 <h2 id="conflicts">Conflicts of interest</h2>
 <p>Kaulto and the people who work for it may hold, buy or sell investments in companies that appear on this site.</p>
 
 <h2 id="privacy">Privacy</h2>
-<p data-no-analytics>This site doesn't collect your personal details and sets no cookies.</p>
+{{#newsletter}}<p>If you sign up for the newsletter, we collect the email address you give us and use it only to send you the newsletter. We do this with your consent, which you can withdraw at any time by unsubscribing with the link in any email. We don't sell your data. Sign-ups are stored with Google Firebase.</p>
+<p>We keep your address while you're a subscriber, and afterwards only for as long as the law requires. You can ask to see, correct or delete your data at any time by replying to any email we send you.<span data-if-email hidden> Or write to <span data-email></span>.</span> You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner's Office</a>.</p>
+{{/newsletter}}<p data-no-analytics>{{^newsletter}}This site doesn't collect your personal details and sets no cookies.{{/newsletter}}{{#newsletter}}This site sets no cookies.{{/newsletter}}</p>
 <div data-analytics hidden>
-<p>This site uses Google Analytics to count visits and see which pages are read, so that we can improve it. Google Analytics stores cookies on your device (their names begin with _ga) for up to two years. They tell visitors apart without naming them. The pages you view, how far you scroll, the links to other sites you click, the kind of device and browser you use and your approximate location are sent to Google, which provides the service. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses this information</a>.</p>
-<p>We don't use this for advertising. You can switch it off, or back on, at any time: <a href="#privacy" data-cookies>Analytics cookies</a>. The same link is at the foot of every page. Analytics also stays off if your browser sends a Global Privacy Control signal. Apart from that, this site doesn't collect your personal details.</p>
+<p>This site uses Google Analytics to count visits and see which pages are read, so that we can improve it. Google Analytics stores cookies on your device (their names begin with _ga) for up to two years. They tell visitors apart without naming them. The pages you view, how far you scroll, the links to other sites you click, {{#newsletter}}whether you use the sign-up form (never what you type in it), {{/newsletter}}the kind of device and browser you use and your approximate location are sent to Google, which provides the service. <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses this information</a>.</p>
+<p>We don't use this for advertising. You can switch it off, or back on, at any time: <a href="#privacy" data-cookies>Analytics cookies</a>. The same link is at the foot of every page. Analytics also stays off if your browser sends a Global Privacy Control signal. Apart from that{{#newsletter}} and newsletter sign-ups{{/newsletter}}, this site doesn't collect your personal details.</p>
 </div>
 
 <h2 id="credits">Photos</h2>

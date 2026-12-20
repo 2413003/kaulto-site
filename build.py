@@ -24,6 +24,9 @@ TAGLINE = "Market and company news, analysis and investing."
 SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
 NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
        ("news/economy.html", "Economy")]
+NEWSLETTER = True  # the sign-up boxes, the Newsletter page and its links; see "Newsletter" in the README
+if NEWSLETTER:
+    NAV += [None, ("newsletter.html", "Newsletter")]
 HOME_MAX = 60  # stories on the front page; older ones stay on the Latest and section pages
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
@@ -217,7 +220,7 @@ def footer(p):
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a></div>
 <div class="cols">
 <div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
-<div><h2>Kaulto</h2><a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><a href="{p}legal.html#privacy" data-cookies hidden>Analytics cookies</a><span data-email hidden></span></div>
+<div><h2>Kaulto</h2>{f'<a href="{p}newsletter.html">Newsletter</a>' if NEWSLETTER else ""}<a href="{p}legal.html">Important information</a><a href="{p}legal.html#privacy">Privacy</a><a href="{p}legal.html#privacy" data-cookies hidden>Analytics cookies</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
 <p class="copy">© {NOW.year} Kaulto</p>
@@ -278,6 +281,19 @@ def row(a, p):
     return f'<li class="story"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3>{photo(a, "std", "104px", widths=(250, 330, 500))}</li>'
 
 
+def brief_box(p, ident):
+    """The newsletter sign-up box. site.js saves the form (form[data-lead]) to Firestore."""
+    return f"""<section class="brief" aria-labelledby="{ident}-h"><div><h2 id="{ident}-h">The Kaulto Brief</h2>
+<p>Free market analysis, by email.</p></div>
+<form class="inline" data-lead="newsletter" data-done="You're signed up.">
+<label class="sr" for="{ident}-email">Email address</label><input id="{ident}-email" type="email" name="email" placeholder="Your email" autocomplete="email" maxlength="254" required>
+<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="pill" type="submit">Sign up</button>
+<p class="status" role="status" aria-live="polite"></p>
+</form>
+</section>"""
+
+
 def index_strip(markets):
     """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
     The figures are a button: tapping them shows how often they update."""
@@ -311,6 +327,7 @@ def build_home(arts, diary, markets):
         all_link = '<p class="all"><a href="news/index.html">All stories</a></p>' if len(rest) > len(shown) else ""
         lower += (f'<section aria-labelledby="ms-h"><h2 class="h" id="ms-h">More stories</h2>'
                   f'<ul class="list multi">{"".join(row(a, p) for a in more)}</ul>{all_link}</section>\n')
+    box = f'<div class="wrap">{brief_box(p, "home")}</div>\n' if NEWSLETTER else ""
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
                    for d in diary)
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
@@ -324,7 +341,7 @@ def build_home(arts, diary, markets):
 <section class="diary" aria-labelledby="wa-h"><h2 class="h" id="wa-h">Week ahead</h2><ul>{days}</ul></section>
 </aside>
 </div>
-{f'<div class="wrap more">{chr(10)}{lower}</div>' if lower else ""}
+{box}{f'<div class="wrap more">{chr(10)}{lower}</div>' if lower else ""}
 """
     return layout("index.html", "Kaulto: market news, analysis and investing",
                   "Market and company news and analysis from Kaulto.",
@@ -345,6 +362,7 @@ def build_article(a, arts):
           "mainEntityOfPage": canon}
     if img:
         ld["image"] = [img]
+    box = brief_box(p, "art") + "\n" if NEWSLETTER else ""
     head = '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>\n"
     body = f"""<article class="wrap art">
 <h1>{esc(a["title"])}</h1>
@@ -359,7 +377,7 @@ def build_article(a, arts):
 </div>
 </article>
 <div class="wrap after">
-<section aria-labelledby="mo-h"><h2 class="h" id="mo-h">More from Kaulto</h2><div class="cards">{"".join(card(x, p) for x in others)}</div></section>
+{box}<section aria-labelledby="mo-h"><h2 class="h" id="mo-h">More from Kaulto</h2><div class="cards">{"".join(card(x, p) for x in others)}</div></section>
 </div>"""
     return layout(a["path"], f"{a['title']} | Kaulto", a["standfirst"], body,
                   active=f"news/{a['section']}.html", head=head, image=img, kind="article")
@@ -373,10 +391,16 @@ def build_section(path, title, arts, desc):
     return layout(path, f"{title} | Kaulto", desc, body, active=path)
 
 
+def switch(body, name, on):
+    """In a page body, keep {{#name}}…{{/name}} when the switch is on and {{^name}}…{{/name}} when it is off."""
+    body = re.sub(r"\{\{#%s\}\}(.*?)\{\{/%s\}\}" % (name, name), lambda m: m.group(1) if on else "", body, flags=re.S)
+    return re.sub(r"\{\{\^%s\}\}(.*?)\{\{/%s\}\}" % (name, name), lambda m: "" if on else m.group(1), body, flags=re.S)
+
+
 def build_page(pg, arts):
     recent = "".join(f'<li class="story"><h3><a href="{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in arts[:4])
     credits = "".join(f'<li>{esc(a.get("caption") or a["title"])}. {photo_credit(a)}</li>' for a in arts if a.get("image"))
-    body = (pg["body"].replace("{{recent}}", f'<ul class="list">{recent}</ul>')
+    body = (switch(pg["body"], "newsletter", NEWSLETTER).replace("{{recent}}", f'<ul class="list">{recent}</ul>')
             .replace("{{photo_credits}}", f"<ul>{credits}</ul>"))
     return layout(pg["path"], pg["title"], pg["description"], body, active=pg.get("active") or pg["path"])
 
@@ -420,6 +444,9 @@ def main():
         out[f"news/{key}.html"] = build_section(f"news/{key}.html", name, [a for a in arts if a["section"] == key],
                                                 f"{name} news and analysis from Kaulto.")
     for pg in load_pages():
+        if pg["path"] == "newsletter.html" and not NEWSLETTER:
+            (ROOT / pg["path"]).unlink(missing_ok=True)  # switched off: take the page down
+            continue
         out[pg["path"]] = build_page(pg, arts)
     out["404.html"] = build_404()
     out["feed.xml"] = build_feed(arts)

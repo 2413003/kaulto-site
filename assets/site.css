@@ -100,9 +100,13 @@ figcaption a,.cap a{color:inherit}
 .lead h2{font-size:clamp(28px,3.7vw,46px);line-height:1.07;letter-spacing:-.03em;margin:4px 0 12px}
 .lead .sf{font:20px/1.45 var(--serif);color:var(--mut);margin:0;max-width:60ch}
 .rail{display:grid;gap:28px;align-content:start}
-.brief{background:var(--soft);border-radius:16px;padding:22px}
+.brief{display:grid;gap:14px;background:var(--soft);border-radius:16px;padding:22px}
 .brief h2{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}
-.brief p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.brief p{margin:0;color:var(--mut);font-size:15px}
+.brief .status,.brief .done{color:var(--ink)}
+.brief .done{padding:0;background:none}
+@media (min-width:760px){.brief{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:center;gap:32px;padding:24px 28px}}
+.front+.wrap>.brief{margin-top:28px}
 .more{display:grid;gap:28px;padding-block:28px 8px}
 .cards{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-content:start}
 @media (min-width:520px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -250,10 +254,12 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 .opt input,.check input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--ink)}
 .check{display:flex;align-items:flex-start;gap:12px;font-weight:400;font-size:14px;color:var(--mut)}
 .inline{display:flex;flex-wrap:wrap;gap:8px}
-.inline input{flex:1 1 200px}
+.inline input{flex:1 1 120px}
 .inline .pill{flex:none}
-.status{font-size:14px;margin:0;min-height:1px}
+.status{flex:1 0 100%;font-size:14px;margin:0}
+.status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .done{font-weight:600;background:var(--soft);border-radius:14px;padding:18px;margin:0}
+.done:focus{outline:none}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
 
 /* Subscribe page */

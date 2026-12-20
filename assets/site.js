@@ -79,8 +79,10 @@
     const p = document.createElement('p');
     p.className = 'done';
     p.setAttribute('role', 'status');
+    p.tabIndex = -1;
     p.textContent = form.dataset.done || 'Thank you.';
     form.replaceWith(p);
+    p.focus({ preventScroll: true });
   }
 
   $$('form[data-lead]').forEach(form => form.addEventListener('submit', async e => {
@@ -91,6 +93,11 @@
     if (fd.get('company')) { done(form); return; } // spam trap
     const data = {};
     for (const [k, v] of fd) if (k !== 'company') data[k] = String(v).trim();
+    if ('email' in data && !/@.+\./.test(data.email)) {
+      status.textContent = 'Please check your email address.';
+      form.querySelector('[name=email]').focus();
+      return;
+    }
     button.disabled = true;
     status.textContent = 'Sending…';
     try {

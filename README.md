@@ -2,13 +2,13 @@
 
 Kaulto's website: market and company news.
 
-The newsletter and Kaulto Research (£8/month) are switched off for now. They were removed in one commit, "Switch off the newsletter and Kaulto Research for now", so reverting that commit brings them back. The Stripe product, payment link and customer portal still exist, and `firebase/leads.rules` is the Firestore rule for their forms.
+Kaulto Research (£8/month) is switched off for now. It came off with the newsletter in the commit "Switch off the newsletter and Kaulto Research for now"; the newsletter is back (see Newsletter below), so restore only that commit's Research parts. The Stripe product, payment link and customer portal still exist.
 
 Plain HTML, CSS and JavaScript, built by `build.py` (Python standard library only). The built pages are committed, so GitHub Pages serves the repo as it is.
 
 ## Go live
 
-1. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Important information page).
+1. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Important information page). The privacy text needs one now that the site collects email addresses.
 2. **Hosting.** Settings → Pages → Deploy from a branch → `main`, `/ (root)`. Set the custom domain to `kaulto.com` and point the domain's DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)). This replaces the Carrd site.
 
 Settings in `assets/config.js` take effect when committed; no rebuild needed.
@@ -23,9 +23,17 @@ UK rules (PECR Schedule A1, in force since 5 February 2026) allow analytics cook
 
 Checks of the live site must not be counted as visits. Automated browsers are left out by themselves: the site skips the tag when `navigator.webdriver` is set or the user agent contains `HeadlessChrome` or `Claude-Agent` (Claude's cloud browser). For any other browser that shouldn't be counted, open `https://kaulto.com/?analytics=off` once; it switches analytics off in that browser. Never click "Turn on analytics" during a check.
 
-The tag is added by script, so Google's "Test installation" button may not see it; check the Realtime report instead. The tag has Google's automatic detection of user-provided data (emails typed into forms) switched on by default. The site has no forms now; review that setting and the privacy text before adding any.
+The tag is added by script, so Google's "Test installation" button may not see it; check the Realtime report instead. The newsletter sign-up is the site's only form. Analytics records that it was used (a `form_start` event) but never the address: site.js denies `ad_user_data`, and User-provided data collection (Admin > Data collection) must stay off. A check on 20 December 2026 found neither the address nor a hash of it in anything the tag sends. Review this and the privacy text before adding any other form.
 
 MK Chess has its own stream (`G-0M2KYCHMVW`); never put that ID here, or the two sites' numbers would mix.
+
+## Newsletter
+
+The Kaulto Brief sign-up is a band on the front page under the top stories, a box after every article and its own page (`newsletter.html`), with Newsletter in the menu and footer. `NEWSLETTER` in `build.py` switches all of it off and on again; run `python3 build.py` after changing it. The newsletter parts of the privacy text follow the same switch (`{{#newsletter}}…{{/newsletter}}` in `content/pages/legal.html`).
+
+Sign-ups save to the `leads` collection of the `kaulto-investor-dashboard` Firebase project: one document each, with `type` (`newsletter`), `email`, `page` (where they signed up) and `createdAt`. This needs the rule in `firebase/leads.rules` published in that project (Firebase console > Firestore Database > Rules: paste the block inside `match /databases/{database}/documents { … }`, then Publish); without it every sign-up shows "Sorry, that didn't send". If the project's API key is restricted to certain websites, add `kaulto.com`. Only admins in the portal's `admins` collection can read the list; it's under Firestore Database > Data > leads.
+
+Every newsletter email needs an unsubscribe link: the privacy text promises one, and UK rules require it.
 
 ## Add a story
 
@@ -84,6 +92,7 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
 - `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4) and icons
-- `build.py` writes `index.html`, `news/`, the Important information page, `feed.xml`, `sitemap.xml` and `robots.txt`
+- `build.py` writes `index.html`, `news/`, the Newsletter and Important information pages, `feed.xml`, `sitemap.xml` and `robots.txt`
+- `firebase/leads.rules` the Firestore rule for newsletter sign-ups
 
 News photos are hot-linked from Wikimedia Commons; their credits sit in each article's sources and on the Important information page.
