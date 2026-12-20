@@ -24,6 +24,7 @@ TAGLINE = "Market and company news, analysis and investing."
 SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
 NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
        ("news/economy.html", "Economy")]
+HOME_MAX = 60  # stories on the front page; older ones stay on the Latest and section pages
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
@@ -144,13 +145,15 @@ def photo_credit(a):
     return f'Photo: <a href="{page}" rel="noopener">{esc(a.get("credit", ""))}</a> / Wikimedia Commons, {lic_html}'
 
 
-def photo(a, cls="wide", sizes="100vw", eager=False):
+def photo(a, cls="wide", sizes="100vw", eager=False, widths=(500, 960, 1280)):
+    """widths: the sizes offered to the browser. Keep to ones Wikimedia serves: 250, 330, 500, 960, 1280."""
     if not a.get("image"):
         return ""
     w, h = (int(x) for x in a["image_size"].split("x"))
-    srcset = ", ".join(f"{commons(a['image'], n)} {n}w" for n in (500, 960, 1280) if n <= w)
+    fit = [n for n in widths if n <= w]
+    srcset = ", ".join(f"{commons(a['image'], n)} {n}w" for n in fit)
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    img = (f'<img src="{commons(a["image"], 960 if w >= 960 else 500)}" srcset="{srcset}" sizes="{sizes}" '
+    img = (f'<img src="{commons(a["image"], 960 if 960 in fit else max(fit, default=500))}" srcset="{srcset}" sizes="{sizes}" '
            f'width="1280" height="{round(1280 * h / w)}" alt="{esc(a.get("image_alt", ""))}" {load} decoding="async">')
     return f'<div class="ph {cls}">{img}</div>'
 
@@ -265,13 +268,14 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
 
 
 # ---------- pieces ----------
-def card(a, p):
-    return f"""<article class="story card">{photo(a, "std", "(min-width: 960px) 260px, 100vw")}
+def card(a, p, sizes="(min-width: 960px) 260px, 100vw"):
+    return f"""<article class="story card">{photo(a, "std", sizes)}
 <h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></article>"""
 
 
-def list_item(a, p):
-    return f'<li class="story"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>'
+def row(a, p):
+    """A headline with a small photo beside it."""
+    return f'<li class="story"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3>{photo(a, "std", "104px", widths=(250, 330, 500))}</li>'
 
 
 def index_strip(markets):
@@ -289,11 +293,24 @@ def index_strip(markets):
 
 # ---------- pages ----------
 def build_home(arts, diary, markets):
+    """The front page shows the newest HOME_MAX stories, each once: the lead, the next four
+    beside it under Latest, the next four with photos as cards, and the rest under More stories."""
     p = ""
     lead = next((a for a in arts if a.get("lead") == "true"), arts[0])
     rest = [a for a in arts if a is not lead]
-    top = [a for a in rest if a.get("image")][:3]
-    latest = [a for a in rest if a not in top][:5]
+    shown = rest[:HOME_MAX - 1]
+    latest = shown[:4]
+    top = [a for a in shown[4:] if a.get("image")][:4]
+    more = [a for a in shown[4:] if a not in top]
+    lower = ""
+    if top:
+        cards = "".join(card(a, p, "(min-width: 1000px) 282px, (min-width: 520px) 50vw, 100vw") for a in top)
+        lower += f'<section class="cards{" four" if len(top) == 4 else ""}" aria-label="Top stories">{cards}</section>\n'
+    if more:
+        # the link shows only once there are more stories than the front page carries
+        all_link = '<p class="all"><a href="news/index.html">All stories</a></p>' if len(rest) > len(shown) else ""
+        lower += (f'<section aria-labelledby="ms-h"><h2 class="h" id="ms-h">More stories</h2>'
+                  f'<ul class="list multi">{"".join(row(a, p) for a in more)}</ul>{all_link}</section>\n')
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
                    for d in diary)
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
@@ -303,13 +320,11 @@ def build_home(arts, diary, markets):
 <h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
 <p class="sf">{esc(lead["standfirst"])}</p></article>
 <aside class="rail" aria-label="Latest and week ahead">
-{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h">Latest</h2><ul class="list">{"".join(list_item(a, p) for a in latest)}</ul></section>' if latest else ""}
+{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h">Latest</h2><ul class="list">{"".join(row(a, p) for a in latest)}</ul></section>' if latest else ""}
 <section class="diary" aria-labelledby="wa-h"><h2 class="h" id="wa-h">Week ahead</h2><ul>{days}</ul></section>
 </aside>
 </div>
-<div class="wrap more">
-<section class="cards" aria-label="Top stories">{"".join(card(a, p) for a in top)}</section>
-</div>
+{f'<div class="wrap more">{chr(10)}{lower}</div>' if lower else ""}
 """
     return layout("index.html", "Kaulto: market news, analysis and investing",
                   "Market and company news and analysis from Kaulto.",

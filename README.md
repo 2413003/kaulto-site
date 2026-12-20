@@ -35,6 +35,8 @@ MK Chess has its own stream (`G-0M2KYCHMVW`); never put that ID here, or the two
 
 The newest story leads the front page; add `lead: true` to pin a different one.
 
+The front page shows every story, newest first, up to the newest 60 (`HOME_MAX` in `build.py`), each one once: the lead, the next four beside it under Latest, the next four with photos as cards, and the rest under More stories. Galen wants the front page to carry many stories, as ft.com and bloomberg.com do (20 December 2026), so don't cut that number or hide stories from it. Past 60, an "All stories" link leads to the Latest page, which lists everything.
+
 A scheduled task ("Kaulto daily company story") adds a company story every evening, following these steps.
 
 Stories are about companies and business, not the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
