@@ -7,6 +7,12 @@ format: deal
 sector: tobacco
 theme: As smoking declines, tobacco groups buy growth by carving up rivals' markets
 stocks: no
+image: Golden Virginia UK duty free 2025.jpg
+image_size: 4032x3024
+image_alt: A green and gold pouch of Golden Virginia rolling tobacco with a large Smoking kills warning label
+caption: A 50g pack of Golden Virginia rolling tobacco, an Imperial Brands product, from UK duty free in 2025
+credit: ImprovedWikiImprovment
+license: CC0
 ---
 Imperial Brands turned down a takeover proposal for the third time in five days on Thursday. The board of the Bristol-based maker of JPS and Golden Virginia unanimously rejected a non-binding cash approach from Altria, which makes Marlboro in the United States, and Japan Tobacco (JT). Imperial said the proposal valued it at about £28.8bn, which was much too low, and declared its confidence in its own strategy.
 
