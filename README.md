@@ -53,6 +53,16 @@ Headlines read like FT or Bloomberg headlines: one plain declarative sentence wi
 
 Headlines are as short as theirs: about 60 characters and 8 to 11 words, and never more than 65 characters (Galen's rule, 21 December 2026, after he called Kaulto's titles, then 70 to 87 characters, too long). Bloomberg's news headlines measured that day had a median of 62 characters. A headline has one main clause and at most one short qualifier; second causes, dates and extra figures go in the standfirst. Count the characters before publishing.
 
+Stories are shaped like FT and Bloomberg news stories (Galen's rule, 21 December 2026, after a comparison with Bloomberg's own story on the same news):
+
+- The standfirst is one line: a single sentence of 12 to 20 words.
+- No subheadings and no figures box. The story is continuous prose.
+- Paragraphs are short: one to three sentences, and no more than about 60 words.
+- Two to four short quotations from named people, each under 25 words, taken word for word from a primary source.
+- Sources are named in the sentences that rely on them, with a few inline links to primary documents. There is no source list at the end. The addresses a story used are kept in its `sources` front-matter line, which the site does not show.
+
+All 14 stories then on the site were reshaped this way; only that day's story had quotations added.
+
 Stories must not be repetitive. Each one is about a broader theme, not only the day's event, and consecutive stories differ in format, sector, headline shape, structure and photo. `format`, `sector`, `theme` and `stocks` record what has been done, so check them across recent stories before writing a new one.
 
 Every story has a photo (Galen's rule, 19 December 2026). Never publish a story without one, and never remove the photo fields to get a story out. A photo is chosen only after looking at it. If no photo can be fetched and checked, the story waits.
@@ -64,7 +74,7 @@ Front matter:
 | Field | Example |
 |---|---|
 | `title` | Fed lifts rates to 4–4.25% and signals… |
-| `standfirst` | One or two sentences under the headline |
+| `standfirst` | One line under the headline: a single sentence of 12 to 20 words |
 | `section` | `markets`, `companies` or `economy` |
 | `date` | `2026-12-12T20:00:00+00:00` |
 | `format` | The kind of story: `theme`, `deal`, `explainer`, `profile`, `numbers`, `sector`, `crisis`, `ruling`, `results` (not shown on the site) |
@@ -76,9 +86,10 @@ Front matter:
 | `image_alt`, `caption`, `credit` | Alt text, caption, photographer |
 | `license` | `CC0`, `Public domain`, `CC BY` or `CC BY-SA` with its version (2.0, 2.5, 3.0 or 4.0), e.g. `CC BY-SA 4.0` |
 | `animation` | For an animated story, the name of its files in `assets/animations/` |
+| `sources` | The addresses of the sources the story used, separated by spaces (not shown on the site) |
 | `animation_photos` | Other photos used in the animation: `File name.jpg \| Author \| CC BY 2.0 ;; Next file.jpg \| Author \| CC0` |
 
-Body: paragraphs, `## Headings`, `- lists`, `**bold**`, `*italic*`, `[links](https://…)`, plus two blocks:
+Body: short paragraphs, `- lists`, `**bold**`, `*italic*` and `[links](https://…)`. `build.py` also still understands `## Headings` and two blocks that stories no longer use:
 
 ```
 ::: figures
