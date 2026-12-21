@@ -8,13 +8,13 @@ window.KAULTO = {
   // The "How do I cancel?" answer appears once this is set.
   researchManage: "https://billing.stripe.com/p/login/6oU3cu9i0dVWcux7m67AI00",
 
-  // Public contact email, shown in the footer and on the Important information page.
+  // Public contact email, shown in the footer and on the Legal page.
   email: "",
 
   // Google tag ID from Google Analytics (Admin > Data streams > the web stream > tag instructions).
   // GTM-K4NC923T is the Kaulto stream's tag; it sends to Measurement ID G-L3DJXR09S2.
   // Empty switches analytics off. It runs without a cookie question; visitors can switch it off
-  // with the link in the Privacy section of the Important information page.
+  // with the link in the Privacy section of the Legal page.
   analyticsId: "GTM-K4NC923T",
 
   // Newsletter sign-ups are emailed to this address by FormSubmit (formsubmit.co), one email each.

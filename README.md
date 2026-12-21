@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript, built by `build.py` (Python standard library onl
 
 ## Go live
 
-1. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Important information page). The privacy text needs one now that the site collects email addresses.
+1. **Contact email.** Add it to `email` in `assets/config.js` (shown in the footer and on the Legal page). The privacy text needs one now that the site collects email addresses.
 2. **Hosting.** Settings → Pages → Deploy from a branch → `main`, `/ (root)`. Set the custom domain to `kaulto.com` and point the domain's DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)). This replaces the Carrd site.
 
 Settings in `assets/config.js` take effect when committed; no rebuild needed.
@@ -17,7 +17,7 @@ Settings in `assets/config.js` take effect when committed; no rebuild needed.
 
 Google Analytics runs through the Google tag whose ID is `analyticsId` in `assets/config.js` (`GTM-K4NC923T`, the Kaulto web stream's tag, Measurement ID `G-L3DJXR09S2`). Emptying it switches analytics off. After changing it, run `python3 build.py` so every page loads the new settings.
 
-There is no cookie question (Galen's decision, 19 December 2026): the tag loads for every visitor. Don't add a cookie banner or pop-up back. Visitors can switch analytics off, and on again, with the "Turn off analytics" link in the Privacy section of the Important information page, which the footer's Privacy link opens (Galen moved it out of the footer itself on 21 December 2026). That section's text switches to the analytics wording by itself. Analytics stays off for visitors who switched it off, for browsers that send a Global Privacy Control signal and for automated browsers, unless someone switches it on in that browser.
+There is no cookie question (Galen's decision, 19 December 2026): the tag loads for every visitor. Don't add a cookie banner or pop-up back. Visitors can switch analytics off, and on again, with the "Turn off analytics" link in the Privacy section of the Legal page, which the footer's Privacy link opens (Galen moved it out of the footer itself on 21 December 2026). That section's text switches to the analytics wording by itself. Analytics stays off for visitors who switched it off, for browsers that send a Global Privacy Control signal and for automated browsers, unless someone switches it on in that browser.
 
 UK rules (PECR Schedule A1, in force since 5 February 2026) allow analytics cookies without consent only for statistics used to improve the site, when visitors are told and can object easily, and when the provider uses the data only on the site's behalf. Whether Google Analytics fits this exception is disputed. To stay as close to it as possible: keep the Privacy text and the off link in place, keep every data sharing setting off in the Google Analytics account (Admin > Account settings), and never switch on Google signals or advertising features.
 
@@ -109,7 +109,7 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
 - `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4), icons and animated pictures
-- `build.py` writes `index.html`, `news/`, the Newsletter and Important information pages, `feed.xml`, `sitemap.xml` and `robots.txt`
+- `build.py` writes `index.html`, `news/`, the Newsletter and Legal pages, `feed.xml`, `sitemap.xml` and `robots.txt`
 - `tools/` how animated pictures are made
 
-News photos are hot-linked from Wikimedia Commons (animated pictures are made from them and kept in `assets/animations/`); their credits sit in each article's sources and on the Important information page.
+News photos are hot-linked from Wikimedia Commons (animated pictures are made from them and kept in `assets/animations/`); their credits sit in each article's sources and on the Legal page.
