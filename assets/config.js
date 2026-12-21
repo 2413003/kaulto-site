@@ -14,7 +14,7 @@ window.KAULTO = {
   // Google tag ID from Google Analytics (Admin > Data streams > the web stream > tag instructions).
   // GTM-K4NC923T is the Kaulto stream's tag; it sends to Measurement ID G-L3DJXR09S2.
   // Empty switches analytics off. It runs without a cookie question; visitors can switch it off
-  // with the link in the footer.
+  // with the link in the Privacy section of the Important information page.
   analyticsId: "GTM-K4NC923T",
 
   // Newsletter sign-ups are emailed to this address by FormSubmit (formsubmit.co), one email each.

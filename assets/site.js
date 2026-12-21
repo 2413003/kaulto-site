@@ -126,7 +126,7 @@
   }));
 
   // Google Analytics. It runs without a cookie question. Visitors can switch it off, and on again,
-  // with the link in the footer and in the Privacy section; the choice is kept on their device.
+  // with the link in the Privacy section of legal.html; the choice is kept on their device.
   const gaId = C.analyticsId;
   if (gaId) {
     const KEY = 'kaulto-analytics';
