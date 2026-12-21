@@ -1,5 +1,5 @@
 ---
-title: UK growth stalls in October as the Bank of England weighs a second rise
+title: UK growth stalls as Bank of England weighs second rate rise
 standfirst: Output was flat on the month but up 0.6% over three months, leaving policymakers facing inflation of 3.6% before Thursday's decision.
 section: economy
 date: 2026-12-12T19:10:00+00:00

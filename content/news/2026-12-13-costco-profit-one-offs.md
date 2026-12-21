@@ -1,5 +1,5 @@
 ---
-title: Costco's profit jumps 26%, but nearly half the gain came from one-offs
+title: One-offs supply nearly half of Costco's 26% profit rise
 standfirst: Tariff refunds and two tax benefits added 73 cents a share. Without them, earnings matched forecasts, and the shares barely moved.
 section: companies
 date: 2026-12-13T09:00:00+00:00

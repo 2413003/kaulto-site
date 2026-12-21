@@ -1,5 +1,5 @@
 ---
-title: Oil falls 6% to a four-month low after a House vote on Iran and Netanyahu's exit
+title: Oil falls 6% to four-month low after House vote on Iran war
 standfirst: Brent settled at $84.77 a barrel on Friday as traders cut the war premium in prices. Airline shares jumped and Chevron fell 5.5%.
 section: markets
 date: 2026-12-13T09:10:00+00:00

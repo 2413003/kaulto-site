@@ -1,5 +1,5 @@
 ---
-title: Fed lifts rates to 4–4.25% and signals at least two more rises in 2027
+title: Fed lifts rates to 4–4.25% and signals more rises in 2027
 standfirst: Kevin Warsh made clear that a falling stock market will not change the central bank's course. Wall Street posted its second weekly loss in a row.
 section: markets
 date: 2026-12-12T20:00:00+00:00

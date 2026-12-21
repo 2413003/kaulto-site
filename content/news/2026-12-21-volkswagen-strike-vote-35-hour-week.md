@@ -1,5 +1,5 @@
 ---
-title: Volkswagen union backs January strikes over plan to lengthen the 35-hour week
+title: Volkswagen union backs strikes over threat to 35-hour week
 standfirst: Mercedes-Benz staff have already agreed to work 2.5 more hours a week for no extra pay. Volkswagen once shortened its week to save 30,000 jobs; German carmakers now want unpaid hours as the price of keeping factories open.
 section: companies
 date: 2026-12-21T23:06:00+00:00

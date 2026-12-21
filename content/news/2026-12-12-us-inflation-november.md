@@ -1,5 +1,5 @@
 ---
-title: US inflation holds at 3.7% as cheaper petrol masks firmer core prices
+title: US inflation holds at 3.7% as cheaper petrol masks core rise
 standfirst: Consumer prices fell 0.1% in November, but prices outside food and energy rose 0.2%, keeping the Fed on course for more increases.
 section: economy
 date: 2026-12-12T19:20:00+00:00

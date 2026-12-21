@@ -51,6 +51,8 @@ Stories are about companies and business, not the stock market. Share prices, ma
 
 Headlines read like FT or Bloomberg headlines: one plain declarative sentence with a subject and an active verb, saying who is doing what and why. No labels, riddles or clever contrasts.
 
+Headlines are as short as theirs: about 60 characters and 8 to 11 words, and never more than 65 characters (Galen's rule, 21 December 2026, after he called Kaulto's titles, then 70 to 87 characters, too long). Bloomberg's news headlines measured that day had a median of 62 characters. A headline has one main clause and at most one short qualifier; second causes, dates and extra figures go in the standfirst. Count the characters before publishing.
+
 Stories must not be repetitive. Each one is about a broader theme, not only the day's event, and consecutive stories differ in format, sector, headline shape, structure and photo. `format`, `sector`, `theme` and `stocks` record what has been done, so check them across recent stories before writing a new one.
 
 Every story has a photo (Galen's rule, 19 December 2026). Never publish a story without one, and never remove the photo fields to get a story out. A photo is chosen only after looking at it. If no photo can be fetched and checked, the story waits.

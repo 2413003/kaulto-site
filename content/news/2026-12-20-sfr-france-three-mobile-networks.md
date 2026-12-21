@@ -1,5 +1,5 @@
 ---
-title: France's mobile operators agree to cut four networks to three in €20.35bn SFR deal
+title: French mobile operators sign €20.35bn deal to carve up SFR
 standfirst: The country's second-largest operator, with 25m customers, is to be divided among Orange, Bouygues Telecom and Free. Regulators built Europe's four-network mobile markets to keep competition sharp, and operators are now paying to undo them.
 section: companies
 date: 2026-12-20T23:22:00+00:00

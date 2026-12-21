@@ -1,5 +1,5 @@
 ---
-title: Imperial Brands rejects £28.8bn Altria and Japan Tobacco bid to split its markets
+title: Imperial Brands rejects £28.8bn Altria and Japan Tobacco bid
 standfirst: The bidders say a takeover would save little money. With fewer cigarettes sold every year, they want territory instead: Imperial's American business for Japan Tobacco, and for Altria its first cigarette sales abroad since 2008.
 section: companies
 date: 2026-12-19T22:58:00+00:00

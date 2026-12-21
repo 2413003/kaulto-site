@@ -1,5 +1,5 @@
 ---
-title: Oracle's results on Monday will test how long investors will fund the AI build-out
+title: Oracle results to test investors' appetite for AI spending
 standfirst: The software group has $664bn of contracted work, but it is spending faster than it generates cash, and this week markets were asking who pays.
 section: companies
 date: 2026-12-12T19:30:00+00:00

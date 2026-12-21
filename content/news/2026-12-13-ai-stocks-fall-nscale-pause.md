@@ -1,5 +1,5 @@
 ---
-title: AI stocks lead a 2.9% fall on Wall Street after Nscale pauses its Anthropic data centre
+title: AI stocks lead Wall Street fall after Nscale pauses data centre
 standfirst: The British company has paused work on its West Virginia campus until it secures financing. Nvidia fell 5.5% and Caterpillar, whose generators were ordered for the site, 7.8%.
 section: markets
 date: 2026-12-13T09:20:00+00:00

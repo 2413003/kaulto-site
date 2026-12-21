@@ -1,5 +1,5 @@
 ---
-title: Broadcom raises its AI revenue target to $125bn after a 245% jump in chip sales
+title: Broadcom lifts AI revenue target to $125bn as chip sales surge
 standfirst: The chipmaker beat forecasts and guided above them, one of the few bright spots in a week when investors sold technology shares.
 section: companies
 date: 2026-12-12T19:50:00+00:00
