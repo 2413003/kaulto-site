@@ -6,7 +6,7 @@
 Reads content/news/*.md (stories), content/pages/*.html (page bodies) and
 content/diary.json (week ahead), and writes the finished site into this folder:
 index.html, news/*.html, the product pages, feed.xml and sitemap.xml.
-Standard library only. Runtime settings (Stripe link, email, Firebase) live in
+Standard library only. Runtime settings (Stripe link, email, sign-ups) live in
 assets/config.js and need no rebuild.
 """
 import datetime as dt
@@ -313,7 +313,7 @@ def row(a, p):
 
 
 def brief_box(p, ident):
-    """The newsletter sign-up box. site.js saves the form (form[data-lead]) to Firestore."""
+    """The newsletter sign-up box. site.js sends the form (form[data-lead]) to the address in config.js."""
     return f"""<section class="brief" aria-labelledby="{ident}-h"><div><h2 id="{ident}-h">The Kaulto Brief</h2>
 <p>Free market analysis, by email.</p></div>
 <form class="inline" data-lead="newsletter" data-done="You're signed up.">

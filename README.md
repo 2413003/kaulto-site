@@ -31,7 +31,7 @@ MK Chess has its own stream (`G-0M2KYCHMVW`); never put that ID here, or the two
 
 The Kaulto Brief sign-up is a band on the front page under the top stories, a box after every article and its own page (`newsletter.html`), with Newsletter in the menu and footer. `NEWSLETTER` in `build.py` switches all of it off and on again; run `python3 build.py` after changing it. The newsletter parts of the privacy text follow the same switch (`{{#newsletter}}…{{/newsletter}}` in `content/pages/legal.html`).
 
-Sign-ups save to the `leads` collection of the `kaulto-investor-dashboard` Firebase project: one document each, with `type` (`newsletter`), `email`, `page` (where they signed up) and `createdAt`. This needs the rule in `firebase/leads.rules` published in that project (Firebase console > Firestore Database > Rules: paste the block inside `match /databases/{database}/documents { … }`, then Publish); without it every sign-up shows "Sorry, that didn't send". If the project's API key is restricted to certain websites, add `kaulto.com`. Only admins in the portal's `admins` collection can read the list; it's under Firestore Database > Data > leads.
+Each sign-up is emailed to the address in `signups` in `assets/config.js` by FormSubmit (formsubmit.co): the subscriber's address and the page they signed up on. Galen asked for email instead of Firebase on 21 December 2026, as the easiest way to receive them, so sign-ups no longer go to Firestore. A new address has to be activated once: after the first sign-up FormSubmit emails it an "Activate Form" link, and holds sign-ups until it is clicked. The address is visible in the site's code; FormSubmit's confirmation email gives a random string that can replace it in `signups` to hide it. After changing `signups`, run `python3 build.py`. FormSubmit keeps a copy of each sign-up for 30 days, as the privacy text says; update that text if the service changes.
 
 Every newsletter email needs an unsubscribe link: the privacy text promises one, and UK rules require it.
 
@@ -98,6 +98,5 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 - `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4), icons and animated pictures
 - `build.py` writes `index.html`, `news/`, the Newsletter and Important information pages, `feed.xml`, `sitemap.xml` and `robots.txt`
 - `tools/` how animated pictures are made
-- `firebase/leads.rules` the Firestore rule for newsletter sign-ups
 
 News photos are hot-linked from Wikimedia Commons (animated pictures are made from them and kept in `assets/animations/`); their credits sit in each article's sources and on the Important information page.

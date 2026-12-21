@@ -17,10 +17,7 @@ window.KAULTO = {
   // with the link in the footer.
   analyticsId: "GTM-K4NC923T",
 
-  // Every form saves to the "leads" collection of this Firebase project.
-  // Add the rule in firebase/leads.rules to the project's Firestore rules first.
-  firebase: {
-    projectId: "kaulto-investor-dashboard",
-    apiKey: "AIzaSyAJioajokVOh_a0DH9vldeCAz2jzTTzMG8"
-  }
+  // Newsletter sign-ups are emailed to this address by FormSubmit (formsubmit.co), one email each.
+  // A new address has to be activated once: FormSubmit emails it a link after the first sign-up.
+  signups: "g@kaulto.com"
 };

@@ -71,24 +71,22 @@
   $$('[data-manage]').forEach(a => { if (C.researchManage) { a.href = C.researchManage; a.rel = 'noopener'; } });
   $$('[data-if-manage]').forEach(el => { el.hidden = !C.researchManage; });
 
-  // Forms save to Firestore (collection "leads") through its REST API
+  // Forms are emailed to the address in config.js (signups) by FormSubmit, formsubmit.co
   async function save(type, data) {
-    const f = C.firebase || {};
-    if (!f.projectId || !f.apiKey) throw new Error('Forms are not set up');
-    const db = `projects/${f.projectId}/databases/(default)/documents`;
-    const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9]/gi, '');
-    const fields = { type: { stringValue: type }, page: { stringValue: location.pathname.slice(0, 200) } };
-    for (const [k, v] of Object.entries(data)) if (v) fields[k] = { stringValue: v.slice(0, 2000) };
-    const res = await fetch(`https://firestore.googleapis.com/v1/${db}:commit?key=${encodeURIComponent(f.apiKey)}`, {
+    if (!C.signups) throw new Error('Forms are not set up');
+    const fields = { page: location.pathname.slice(0, 200), _subject: `Kaulto ${type} sign-up`, _template: 'table', _captcha: 'false' };
+    for (const [k, v] of Object.entries(data)) if (v) fields[k] = v.slice(0, 2000);
+    const res = await fetch('https://formsubmit.co/ajax/' + C.signups, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ writes: [{
-        update: { name: `${db}/leads/${id}`, fields },
-        updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
-        currentDocument: { exists: false }
-      }] })
+      referrerPolicy: 'origin', // every page sends the same referrer, so the address is activated once for the whole site
+      signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(fields)
     });
-    if (!res.ok) throw new Error('Save failed (' + res.status + ')');
+    const reply = await res.json().catch(() => ({}));
+    // Until the address is activated, FormSubmit holds sign-ups and says so; they are kept for when it is.
+    const held = /activation/i.test(reply.message || '');
+    if (!res.ok || !(String(reply.success) === 'true' || held)) throw new Error('Send failed (' + res.status + ')');
   }
 
   function done(form) {
