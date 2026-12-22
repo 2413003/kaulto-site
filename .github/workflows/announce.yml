@@ -1,0 +1,20 @@
+# Tells search engines and feed readers about each new or changed story. See tools/announce.py.
+name: Announce stories
+on:
+  push:
+    branches: [main]
+    paths: ["content/news/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/announce.py "$BASE"
+        env:
+          BASE: ${{ github.event_name == 'push' && github.event.before || '--all' }}

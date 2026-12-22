@@ -30,6 +30,8 @@ HOME_MAX = 100  # about as many as ft.com; stories on the front page; older ones
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
+INDEXNOW_KEY = "ff4f6062c06c072454322422a563199d"  # proves to search engines that kaulto.com sent the notice; public by design. See tools/announce.py
+WEBSUB_HUB = "https://pubsubhubbub.appspot.com/"  # tells feed readers at once that feed.xml has changed
 LICENCES = {"CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
             "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
             "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
@@ -263,7 +265,7 @@ def footer(p):
 </div></footer>"""
 
 
-def layout(path, title, desc, body, active=None, head="", image=None, kind="website", extra_meta=""):
+def layout(path, title, desc, body, active=None, head="", image=None, kind="website", extra_meta="", share_title=None):
     p = "../" * path.count("/")
     canon = SITE_URL + "/" + ("" if path == "index.html" else path)
     image = image or SITE_URL + "/assets/og.png"
@@ -274,12 +276,14 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>{extra_meta}
+<title>{esc(title)}</title>
+<meta name="robots" content="max-image-preview:large">{extra_meta}
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:site_name" content="Kaulto">
+<meta property="og:locale" content="en_GB">
 <meta property="og:type" content="{kind}">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(share_title or title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{esc(image)}">
@@ -482,9 +486,32 @@ def build_home(arts, diary, markets):
 <div class="wrap fp-m">
 {phone}</div>
 """
+    # tells search engines the site's name and which social pages are its own
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": "Kaulto", "url": SITE_URL + "/"},
+        {"@type": "NewsMediaOrganization", "name": "Kaulto", "url": SITE_URL + "/",
+         "logo": SITE_URL + "/assets/favicon-192.png", "sameAs": [u for _, u in SOCIAL]}]}
     return layout("index.html", "Kaulto: market news, analysis and investing",
                   "Market and company news and analysis from Kaulto.",
-                  body)
+                  body, head='<script type="application/ld+json">' + json.dumps(ld) + "</script>\n")
+
+
+def share_image(a):
+    """Address, width and height of the picture that search results, link previews and feeds show for a story."""
+    if a.get("animation"):
+        return SITE_URL + animation(a) + ".jpg", 1280, 720
+    w, h = (int(x) for x in a["image_size"].split("x"))
+    return commons(a["image"], 1280), 1280, round(1280 * h / w)
+
+
+def share_meta(a):
+    out = (f'<meta property="article:published_time" content="{a["dt"].isoformat()}">\n'
+           f'<meta property="article:section" content="{esc(SECTIONS[a["section"]])}">\n')
+    if a.get("image"):  # these describe the og:image that layout() writes, so they must come after it
+        _, w, h = share_image(a)
+        out += (f'<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">\n'
+                f'<meta property="og:image:alt" content="{esc(a.get("image_alt", ""))}">\n')
+    return out
 
 
 def build_article(a, arts):
@@ -492,7 +519,7 @@ def build_article(a, arts):
     canon = f"{SITE_URL}/{a['path']}"
     others = [x for x in arts if x is not a][:3]
     share = urllib.parse.quote(canon, safe="")
-    img = (SITE_URL + animation(a) + ".jpg" if a.get("animation") else commons(a["image"], 1280)) if a.get("image") else None
+    img = share_image(a)[0] if a.get("image") else None
     sector = label(a)
     cap = '\n<p class="cap">Photo illustration: Kaulto</p>' if a.get("animation") else ""
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
@@ -500,11 +527,12 @@ def build_article(a, arts):
           "author": {"@type": "Organization", "name": "Kaulto", "url": SITE_URL},
           "publisher": {"@type": "Organization", "name": "Kaulto",
                         "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/favicon-192.png"}},
+          "articleSection": SECTIONS[a["section"]], "isAccessibleForFree": True,
           "mainEntityOfPage": canon}
     if img:
         ld["image"] = [img]
     box = brief_box(p, "art") + "\n" if NEWSLETTER else ""
-    head = '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>\n"
+    head = share_meta(a) + '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>\n"
     body = f"""<article class="wrap art">
 <p class="kk"><span>{esc(sector)}</span></p>
 <h1>{esc(a["title"])}</h1>
@@ -522,7 +550,7 @@ def build_article(a, arts):
 {box}<section aria-labelledby="mo-h"><h2 class="h" id="mo-h">More from Kaulto</h2><div class="cards">{"".join(card(x, p) for x in others)}</div></section>
 </div>"""
     return layout(a["path"], f"{a['title']} | Kaulto", a["standfirst"], body,
-                  active=f"news/{a['section']}.html", head=head, image=img, kind="article")
+                  active=f"news/{a['section']}.html", head=head, image=img, kind="article", share_title=a["title"])
 
 
 def build_section(path, title, arts, desc):
@@ -559,19 +587,40 @@ h1{{font-size:44px;letter-spacing:-.03em;margin:24px 0 8px}}a{{color:inherit}}</
 
 
 def build_feed(arts):
-    items = "".join(f"""<item><title>{esc(a["title"])}</title><link>{SITE_URL}/{a["path"]}</link><guid isPermaLink="true">{SITE_URL}/{a["path"]}</guid><pubDate>{email.utils.format_datetime(a["dt"])}</pubDate><category>{esc(SECTIONS[a["section"]])}</category><description>{esc(a["standfirst"])}</description></item>
+    def picture(a):
+        if not a.get("image"):
+            return ""
+        url, w, h = share_image(a)
+        return f'<media:content url="{esc(url)}" medium="image" type="image/jpeg" width="{w}" height="{h}"/>'
+    items = "".join(f"""<item><title>{esc(a["title"])}</title><link>{SITE_URL}/{a["path"]}</link><guid isPermaLink="true">{SITE_URL}/{a["path"]}</guid><pubDate>{email.utils.format_datetime(a["dt"])}</pubDate><category>{esc(SECTIONS[a["section"]])}</category><description>{esc(a["standfirst"])}</description>{picture(a)}</item>
 """ for a in arts[:30])
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>
 <title>Kaulto</title><link>{SITE_URL}/</link><description>{esc(TAGLINE)}</description><language>en-gb</language>
 <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="{WEBSUB_HUB}" rel="hub"/>
 {items}</channel></rss>
 """
 
 
-def build_sitemap(paths):
-    urls = "".join(f"<url><loc>{SITE_URL}/{'' if p == 'index.html' else p}</loc><lastmod>{NOW:%Y-%m-%d}</lastmod></url>\n" for p in paths)
+def build_sitemap(paths, arts):
+    """Every page, with the date its content last changed: a story's own date, and for the front page and the
+    section pages the date of their newest story. Google ignores lastmod on a site where it isn't true."""
+    changed = {a["path"]: a["dt"] for a in arts}
+    changed["index.html"] = changed["news/index.html"] = arts[0]["dt"]
+    for a in reversed(arts):
+        changed[f"news/{a['section']}.html"] = a["dt"]
+    urls = "".join(f"<url><loc>{SITE_URL}/{'' if p == 'index.html' else p}</loc>"
+                   + (f"<lastmod>{changed[p].isoformat()}</lastmod>" if p in changed else "") + "</url>\n" for p in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+
+
+def build_news_sitemap(arts):
+    """The stories of the past two days, in the form Google News asks for."""
+    urls = "".join(f"""<url><loc>{SITE_URL}/{a["path"]}</loc><news:news><news:publication><news:name>Kaulto</news:name><news:language>en</news:language></news:publication><news:publication_date>{a["dt"].isoformat()}</news:publication_date><news:title>{esc(a["title"])}</news:title></news:news></url>
+""" for a in arts if NOW - a["dt"] < dt.timedelta(days=2))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            f'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n{urls}</urlset>\n')
 
 
 def main():
@@ -594,8 +643,10 @@ def main():
         out[pg["path"]] = build_page(pg, arts)
     out["404.html"] = build_404()
     out["feed.xml"] = build_feed(arts)
-    out["sitemap.xml"] = build_sitemap([k for k in out if k.endswith(".html") and k != "404.html"])
-    out["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
+    out["sitemap.xml"] = build_sitemap([k for k in out if k.endswith(".html") and k != "404.html"], arts)
+    out["news-sitemap.xml"] = build_news_sitemap(arts)
+    out[f"{INDEXNOW_KEY}.txt"] = INDEXNOW_KEY
+    out["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\nSitemap: {SITE_URL}/news-sitemap.xml\n"
     for path, text in out.items():
         f = ROOT / path
         f.parent.mkdir(parents=True, exist_ok=True)

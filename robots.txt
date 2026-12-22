@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://kaulto.com/sitemap.xml
+Sitemap: https://kaulto.com/news-sitemap.xml

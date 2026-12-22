@@ -35,6 +35,16 @@ Each sign-up is emailed to the address in `signups` in `assets/config.js` by For
 
 Every newsletter email needs an unsubscribe link: the privacy text promises one, and UK rules require it.
 
+## Being found
+
+Galen asked for the site to promote itself without him (22 December 2026). That day Google listed one page of kaulto.com, the Legal page, and Bing none. `build.py` and `tools/announce.py` now do what can be done from here, and nothing needs running by hand:
+
+- `sitemap.xml` gives each page the date its content last changed; `news-sitemap.xml` lists the stories of the past two days for Google News. `robots.txt` names both. Search Console is the only way to submit them to Google directly.
+- Every page allows large picture previews, which Google Discover asks for. Stories carry their headline, date, section and picture for search results and link previews, and `feed.xml` carries pictures.
+- `.github/workflows/announce.yml` runs `tools/announce.py` whenever a push changes a story. Once the story is live it sends its address to IndexNow (Bing, Yandex, Naver, Seznam and Yep, not Google) and tells feed readers that the feed has changed. The key file in the root folder proves the notice came from this site; don't delete it. To announce every page again: `python3 tools/announce.py --all`. Do that only after a change to all of them.
+
+Don't post links in Trading 212's communities by script or on a schedule. Its Community Guidelines bar unsolicited promotion and repetitive content.
+
 ## Add a story
 
 1. Copy a file in `content/news/` to `content/news/YYYY-MM-DD-short-slug.md` and edit it.
@@ -118,7 +128,7 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
 - `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4), icons and animated pictures
-- `build.py` writes `index.html`, `news/`, the Newsletter and Legal pages, `feed.xml`, `sitemap.xml` and `robots.txt`
-- `tools/` how animated pictures are made
+- `build.py` writes `index.html`, `news/`, the Newsletter and Legal pages, `feed.xml`, `sitemap.xml`, `news-sitemap.xml`, `robots.txt` and the IndexNow key file
+- `tools/` how animated pictures are made, and `announce.py`, which tells search engines about new stories
 
 News photos are hot-linked from Wikimedia Commons (animated pictures are made from them and kept in `assets/animations/`); their credits sit in each article's sources and on the Legal page.
