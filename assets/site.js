@@ -20,6 +20,13 @@
     matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
   }
 
+  // Section tabs: bring the current one into view when the row is wider than the screen
+  const tab = document.querySelector('.tabs [aria-current]');
+  if (tab) {
+    const row = tab.parentElement;
+    row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
+  }
+
   // Index strip: tapping the figures shows how often they update
   const idxBtn = document.querySelector('.idx-btn');
   const idxNote = document.getElementById('idx-note');

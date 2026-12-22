@@ -57,6 +57,10 @@ def short_date(d):
     return f"{d:%a} {d.day} {d:%b}"
 
 
+def day_month(d):
+    return f"{d.day} {d:%b}"
+
+
 def front_matter(text, name):
     m = re.match(r"\A---\n(.*?)\n---\n?(.*)\Z", text, re.S)
     if not m:
@@ -307,9 +311,59 @@ def card(a, p, sizes="(min-width: 960px) 260px, 100vw"):
 <h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></article>"""
 
 
-def row(a, p):
-    """A headline with a small photo beside it."""
-    return f'<li class="story"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3>{photo(a, "std", "104px", widths=(250, 330, 500))}</li>'
+def label(a):
+    """The topic label above a headline on the front page: the story's sector, or else its section."""
+    s = (a.get("sector") or SECTIONS[a["section"]]).strip()
+    return s[:1].upper() + s[1:]
+
+
+def kicker(a):
+    return (f'<p class="kk"><span>{esc(label(a))}</span>'
+            f'<time datetime="{a["dt"].isoformat()}">{day_month(a["dt"])}</time></p>')
+
+
+def tease(a, p, cls="", pic=None, summary=False, tag="h3", eager=False, widths=(250, 330, 500)):
+    """A story on the front page: its picture (if `pic` gives the sizes), its label and date, its headline
+    and, if asked for, its standfirst. Small pictures stay at 500px or less so that animated stories show a still."""
+    img = photo(a, "wide", pic, eager=eager, widths=widths) if pic else ""
+    sf = f'<p class="sum">{esc(a["standfirst"])}</p>' if summary else ""
+    cls = " ".join(x for x in ("story t", cls, "" if img else "np") if x)
+    return (f'<article class="{cls}">{img}{kicker(a)}'
+            f'<{tag}><a href="{p}{a["path"]}">{esc(a["title"])}</a></{tag}>{sf}</article>')
+
+
+def timed(a, p):
+    """A line of the Latest list: the date, then the headline."""
+    return (f'<li class="story"><time datetime="{a["dt"].isoformat()}">{day_month(a["dt"])}</time>'
+            f'<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>')
+
+
+def tabs(p, current):
+    """The row of section tabs under the header on phones and tablets, where the menu is folded away, as in
+    Bloomberg's phone app. It sits on the front page and the section pages."""
+    items = [("index.html", "Top stories"), ("news/index.html", "Latest"), ("news/companies.html", "Companies"),
+             ("news/markets.html", "Markets"), ("news/economy.html", "Economy")]
+    if NEWSLETTER:
+        items.append(("newsletter.html", "Newsletter"))
+    here = ' aria-current="page"'
+    links = "".join(f'<a href="{p}{h}"{here if h == current else ""}>{t}</a>' for h, t in items)
+    return f'<nav class="tabs" aria-label="Sections"><div class="wrap">{links}</div></nav>'
+
+
+GRID_SIZES = "(min-width: 1000px) 282px, (min-width: 560px) 46vw, 104px"
+
+
+def band(title, href, ident, items, p, after=""):
+    """A band of the front page: a heading and up to two rows of four stories with small pictures. So that no
+    row is left part empty, the first stories of a band whose number would leave a gap are set on their side,
+    the words beside the picture and the standfirst shown, and take two places each."""
+    n = len(items)
+    wide = n if n < 3 else -n % 4
+    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES, summary=i < wide)
+                    for i, a in enumerate(items))
+    head = f'<a href="{p}{href}">{title}</a>' if href else title
+    return (f'<section class="fp-band" aria-labelledby="b-{ident}"><h2 class="h" id="b-{ident}">{head}</h2>'
+            f'<div class="fp-grid">{cells}</div>{after}</section>\n')
 
 
 def brief_box(p, ident):
@@ -340,39 +394,54 @@ def index_strip(markets):
 
 # ---------- pages ----------
 def build_home(arts, diary, markets):
-    """The front page shows the newest HOME_MAX stories, each once: the lead, the next four
-    beside it under Latest, the next four with photos as cards, and the rest under More stories."""
+    """The front page shows the newest HOME_MAX stories, each once, laid out the way ft.com and bloomberg.com
+    lay out theirs (Galen's ruling, 22 December 2026). Three columns at the top: the lead; the next three; and
+    the next five under Latest with their dates, above the newsletter box. Then the week ahead in one line, a
+    band of up to eight for each section that still has two or more stories, and the rest under More stories.
+    Every story carries its sector as a label, and its date. On a phone: section tabs, the lead, the next two
+    headlines side by side, then lists with small pictures to the right of the words."""
     p = ""
     lead = next((a for a in arts if a.get("lead") == "true"), arts[0])
     rest = [a for a in arts if a is not lead]
     shown = rest[:HOME_MAX - 1]
-    latest = shown[:4]
-    top = [a for a in shown[4:] if a.get("image")][:4]
-    more = [a for a in shown[4:] if a not in top]
+    top, latest, pool = shown[:3], shown[3:8], shown[8:]
+    second = "".join(tease(a, p, pic="(min-width: 1160px) 290px, (min-width: 700px) 36vw, 1px" if i == 0 else None,
+                           summary=i == 0) for i, a in enumerate(top))
     lower = ""
-    if top:
-        cards = "".join(card(a, p, "(min-width: 1000px) 282px, (min-width: 520px) 50vw, 100vw") for a in top)
-        lower += f'<section class="cards{" four" if len(top) == 4 else ""}" aria-label="Top stories">{cards}</section>\n'
-    if more:
+    groups = {sec: [a for a in pool if a["section"] == sec] for sec in ("companies", "markets", "economy")}
+    # A band holds eight. A section keeps its band only while that doesn't set it above newer stories
+    # that another section's band had no room for: those go under More stories, in date order.
+    spill = max((a["dt"] for items in groups.values() for a in items[8:]), default=None)
+    for sec, items in groups.items():
+        items = items[:8]
+        if len(items) >= 2 and (spill is None or items[0]["dt"] >= spill):
+            pool = [a for a in pool if a not in items]
+            lower += band(SECTIONS[sec], f"news/{sec}.html", sec, items, p)
+    if pool:
         # the link shows only once there are more stories than the front page carries
         all_link = '<p class="all"><a href="news/index.html">All stories</a></p>' if len(rest) > len(shown) else ""
-        lower += (f'<section aria-labelledby="ms-h"><h2 class="h" id="ms-h">More stories</h2>'
-                  f'<ul class="list multi">{"".join(row(a, p) for a in more)}</ul>{all_link}</section>\n')
-    box = f'<div class="wrap">{brief_box(p, "home")}</div>\n' if NEWSLETTER else ""
+        if len(pool) <= 4:
+            lower += band("More stories", "", "more", pool, p, all_link)
+        else:
+            rows = "".join(f'<li class="story">{kicker(a)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in pool)
+            lower += (f'<section class="fp-band" aria-labelledby="b-more"><h2 class="h" id="b-more">More stories</h2>'
+                      f'<ul class="fp-more">{rows}</ul>{all_link}</section>\n')
+    # site.js drops the dates that have passed by the time the page is read, and keeps the next four
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
-                   for d in diary)
+                   for d in diary if d["date"] >= NOW.date().isoformat())
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
+{tabs(p, "index.html")}
 {index_strip(markets)}
-<div class="wrap front">
-<article class="story lead">{photo(lead, "wide", "(min-width: 960px) 780px, 100vw", eager=True)}
-<h2><a href="{lead["path"]}">{esc(lead["title"])}</a></h2>
-<p class="sf">{esc(lead["standfirst"])}</p></article>
-<aside class="rail" aria-label="Latest and week ahead">
-{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h">Latest</h2><ul class="list">{"".join(row(a, p) for a in latest)}</ul></section>' if latest else ""}
-<section class="diary" aria-labelledby="wa-h"><h2 class="h" id="wa-h">Week ahead</h2><ul>{days}</ul></section>
+<div class="wrap fp">
+{tease(lead, p, "lead", pic="(min-width: 1160px) 540px, (min-width: 700px) 60vw, 100vw", summary=True, tag="h2", eager=True, widths=(500, 960, 1280))}
+{f'<section class="fp-top" aria-label="Top stories">{second}</section>' if top else ""}
+<aside class="fp-rail" aria-label="Latest stories and newsletter">
+{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol></section>' if latest else ""}
+{brief_box(p, "home") if NEWSLETTER else ""}
 </aside>
 </div>
-{box}{f'<div class="wrap more">{chr(10)}{lower}</div>' if lower else ""}
+{f'<section class="diary" aria-labelledby="wa-h"><div class="wrap"><h2 id="wa-h">Week ahead</h2><ul>{days}</ul></div></section>' if days else ""}
+{f'<div class="wrap fp-bands">{chr(10)}{lower}</div>' if lower else ""}
 """
     return layout("index.html", "Kaulto: market news, analysis and investing",
                   "Market and company news and analysis from Kaulto.",
@@ -419,7 +488,7 @@ def build_section(path, title, arts, desc):
     p = "../"
     rows = "".join(f"""<li class="story"><div><h2><a href="{p}{a["path"]}">{esc(a["title"])}</a></h2><p>{esc(a["standfirst"])}</p></div>{photo(a, "std", "260px")}</li>"""
                    for a in arts) or "<li><p>No stories yet.</p></li>"
-    body = f'<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
+    body = f'{tabs(p, path)}\n<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
     return layout(path, f"{title} | Kaulto", desc, body, active=path)
 
 

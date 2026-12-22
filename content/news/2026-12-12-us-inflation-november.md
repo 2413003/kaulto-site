@@ -6,6 +6,12 @@ date: 2026-12-12T19:20:00+00:00
 format: data
 sector: US economy
 stocks: yes
+image: Filling Up Gas Tank - Truck Gas Station (54273679309).jpg
+image_size: 5712x4284
+image_alt: A fuel nozzle in the tank of a grey pick-up truck at a filling station
+caption: A pick-up truck being filled with petrol in Glendo, Wyoming, December 2024
+credit: Tony Webster
+license: CC BY 2.0
 sources: https://www.bls.gov/news.release/archives/cpi_12102026.pdf https://stockanalysis.com/news/cpi-inflation-november-2026/ https://www.thestandard.com.hk/finance/article/351046/US-monthly-consumer-prices-fall-in-November-inflation-still-too-high https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/
 ---
 US consumer prices fell 0.1% in November from October, the first monthly decline in five months, the Bureau of Labor Statistics said on Thursday. The main reason was petrol: the national average price dropped about 11% during the month, according to the Energy Information Administration. Annual inflation was 3.7%.

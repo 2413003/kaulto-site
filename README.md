@@ -43,7 +43,7 @@ Every newsletter email needs an unsubscribe link: the privacy text promises one,
 
 The newest story leads the front page; add `lead: true` to pin a different one.
 
-The front page shows every story, newest first, up to the newest 60 (`HOME_MAX` in `build.py`), each one once: the lead, the next four beside it under Latest, the next four with photos as cards, and the rest under More stories. Galen wants the front page to carry many stories, as ft.com and bloomberg.com do (20 December 2026), so don't cut that number or hide stories from it. Past 60, an "All stories" link leads to the Latest page, which lists everything.
+The front page shows every story, newest first, up to the newest 60 (`HOME_MAX` in `build.py`), each one once, laid out like the front pages of ft.com and bloomberg.com (Galen's ruling, 22 December 2026). At the top are three columns: the lead; the next three; and the next five under Latest with their dates, above the newsletter box. Below come the week ahead in one line, a band of up to eight stories with small pictures for each section that has two or more left, and the rest under More stories. Every story carries its `sector` as a label, and its date. A section loses its band once that would set it above newer stories that another band had no room for. On a phone the page is one column: a row of section tabs, the lead, two headlines side by side, then lists with small pictures beside the words. Galen wants the front page to carry many stories, as ft.com and bloomberg.com do (20 December 2026), so don't cut that number or hide stories from it. Past 60, an "All stories" link leads to the Latest page, which lists everything.
 
 A scheduled task ("Kaulto daily company story") adds a company story every evening, following these steps.
 
@@ -78,7 +78,7 @@ Front matter:
 | `section` | `markets`, `companies` or `economy` |
 | `date` | `2026-12-12T20:00:00+00:00` |
 | `format` | The kind of story: `theme`, `deal`, `explainer`, `profile`, `numbers`, `sector`, `crisis`, `ruling`, `results` (not shown on the site) |
-| `sector` | The industry, e.g. `retail`, `AI and chips` (not shown on the site) |
+| `sector` | The industry, e.g. `retail`, `AI and chips`. It is the label above the headline on the front page, so keep it to three words at most |
 | `theme` | The bigger idea the story is about, in a few words (not shown on the site) |
 | `stocks` | `yes` if the story mentions share prices or the stock market at all, otherwise `no` (not shown on the site) |
 | `image` | A Wikimedia Commons file name, e.g. `Adobe HQ.jpg` (required for every new story) |
