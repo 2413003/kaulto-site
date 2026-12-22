@@ -169,17 +169,18 @@ def animation(a):
     return f"/assets/animations/{a['animation']}"
 
 
-def photo(a, cls="wide", sizes="100vw", eager=False, widths=(500, 960, 1280)):
-    """widths: the sizes offered to the browser. Keep to ones Wikimedia serves: 250, 330, 500, 960, 1280."""
+def photo(a, cls="wide", sizes="100vw", eager=False, widths=(500, 960, 1280), film=True):
+    """widths: the sizes offered to the browser. Keep to ones Wikimedia serves: 250, 330, 500, 960, 1280.
+    film: whether an animated story plays here; otherwise its still shows."""
     if not a.get("image"):
         return ""
-    film = ""
+    clip = ""
     if a.get("animation"):  # the loop lies over its own still; the small pictures beside headlines stay still
         w, h = 1280, 720
         src = animation(a) + ".jpg"
         srcset = f"{animation(a)}-500.jpg 500w, {src} 1280w"
-        if max(widths) > 500:
-            film = (f'<video src="{animation(a)}.mp4" autoplay muted loop playsinline disablepictureinpicture '
+        if film and max(widths) > 500:
+            clip = (f'<video src="{animation(a)}.mp4" autoplay muted loop playsinline disablepictureinpicture '
                     f'disableremoteplayback aria-hidden="true" tabindex="-1"></video>')
     else:
         w, h = (int(x) for x in a["image_size"].split("x"))
@@ -189,7 +190,7 @@ def photo(a, cls="wide", sizes="100vw", eager=False, widths=(500, 960, 1280)):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     img = (f'<img src="{src}" srcset="{srcset}" sizes="{sizes}" '
            f'width="1280" height="{round(1280 * h / w)}" alt="{esc(a.get("image_alt", ""))}" {load} decoding="async">')
-    return f'<div class="ph {cls}">{img}{film}</div>'
+    return f'<div class="ph {cls}">{img}{clip}</div>'
 
 
 # ---------- content ----------
@@ -242,9 +243,9 @@ def header(active, p):
         cur = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
     return f"""<header class="mast">
-<div class="wrap brandrow"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a>
-<nav class="nav" id="nav" aria-label="Main">{"".join(links)}</nav>
-<div class="mob"><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="wrap brandrow"><div class="mob"><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a>
+<nav class="nav" id="nav" aria-label="Main">{"".join(links)}</nav>{f'<a class="subs" href="{p}newsletter.html">Subscribe</a>' if NEWSLETTER else ""}
 </div>
 </header>"""
 
@@ -282,6 +283,7 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000" media="(max-width: 899px)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="{p}assets/favicon-32.png">
@@ -306,7 +308,11 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
 
 
 # ---------- pieces ----------
-def card(a, p, sizes="(min-width: 960px) 260px, 100vw"):
+THUMB = "120px"  # the picture beside a headline on a phone
+BIG = (330, 500, 960)  # widths for a picture that fills a phone's screen
+
+
+def card(a, p, sizes=f"(min-width: 700px) 320px, {THUMB}"):
     return f"""<article class="story card">{photo(a, "std", sizes)}
 <h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></article>"""
 
@@ -322,10 +328,10 @@ def kicker(a):
             f'<time datetime="{a["dt"].isoformat()}">{day_month(a["dt"])}</time></p>')
 
 
-def tease(a, p, cls="", pic=None, summary=False, tag="h3", eager=False, widths=(250, 330, 500)):
+def tease(a, p, cls="", pic=None, summary=False, tag="h3", eager=False, widths=(250, 330, 500), film=False):
     """A story on the front page: its picture (if `pic` gives the sizes), its label and date, its headline
-    and, if asked for, its standfirst. Small pictures stay at 500px or less so that animated stories show a still."""
-    img = photo(a, "wide", pic, eager=eager, widths=widths) if pic else ""
+    and, if asked for, its standfirst. Only the lead plays its animation; the others show a still."""
+    img = photo(a, "wide", pic, eager=eager, widths=widths, film=film) if pic else ""
     sf = f'<p class="sum">{esc(a["standfirst"])}</p>' if summary else ""
     cls = " ".join(x for x in ("story t", cls, "" if img else "np") if x)
     return (f'<article class="{cls}">{img}{kicker(a)}'
@@ -350,16 +356,18 @@ def tabs(p, current):
     return f'<nav class="tabs" aria-label="Sections"><div class="wrap">{links}</div></nav>'
 
 
-GRID_SIZES = "(min-width: 1000px) 282px, (min-width: 560px) 46vw, 104px"
+GRID_SIZES = "(min-width: 1000px) 282px, (min-width: 560px) 46vw, "  # then the size on a phone
 
 
 def band(title, href, ident, items, p, after=""):
     """A band of the front page: a heading and up to two rows of four stories with small pictures. So that no
     row is left part empty, the first stories of a band whose number would leave a gap are set on their side,
-    the words beside the picture and the standfirst shown, and take two places each."""
+    the words beside the picture and the standfirst shown, and take two places each. On a phone the first
+    story of a band has a picture the width of the screen, and the rest have a small one to their right."""
     n = len(items)
     wide = n if n < 3 else -n % 4
-    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES, summary=i < wide)
+    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES + (THUMB if i else "100vw"),
+                          summary=i < wide, widths=(250, 330, 500) if i else BIG)
                     for i, a in enumerate(items))
     head = f'<a href="{p}{href}">{title}</a>' if href else title
     return (f'<section class="fp-band" aria-labelledby="b-{ident}"><h2 class="h" id="b-{ident}">{head}</h2>'
@@ -398,15 +406,17 @@ def build_home(arts, diary, markets):
     lay out theirs (Galen's ruling, 22 December 2026). Three columns at the top: the lead; the next three; and
     the next five under Latest with their dates, above the newsletter box. Then the week ahead in one line, a
     band of up to eight for each section that still has two or more stories, and the rest under More stories.
-    Every story carries its sector as a label, and its date. On a phone: section tabs, the lead, the next two
-    headlines side by side, then lists with small pictures to the right of the words."""
+    Every story carries its sector as a label, and its date. On a phone: section tabs, the lead with its photo
+    edge to edge, a second story with a large photo, then rows with a small photo to the right of the words;
+    each band opens with a large photo."""
     p = ""
     lead = next((a for a in arts if a.get("lead") == "true"), arts[0])
     rest = [a for a in arts if a is not lead]
     shown = rest[:HOME_MAX - 1]
     top, latest, pool = shown[:3], shown[3:8], shown[8:]
-    second = "".join(tease(a, p, pic="(min-width: 1160px) 290px, (min-width: 700px) 36vw, 1px" if i == 0 else None,
-                           summary=i == 0) for i, a in enumerate(top))
+    # the pictures of the second and third show on phones only
+    second = "".join(tease(a, p, pic=f"(min-width: 700px) 1px, {THUMB}" if i else "(min-width: 1160px) 290px, (min-width: 700px) 36vw, 100vw",
+                           summary=i == 0, widths=(250, 330, 500) if i else BIG) for i, a in enumerate(top))
     lower = ""
     groups = {sec: [a for a in pool if a["section"] == sec] for sec in ("companies", "markets", "economy")}
     # A band holds eight. A section keeps its band only while that doesn't set it above newer stories
@@ -423,7 +433,7 @@ def build_home(arts, diary, markets):
         if len(pool) <= 4:
             lower += band("More stories", "", "more", pool, p, all_link)
         else:
-            rows = "".join(f'<li class="story">{kicker(a)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in pool)
+            rows = "".join(f'<li class="story">{photo(a, "std", f"(min-width: 700px) 1px, {THUMB}", widths=(250, 330, 500))}{kicker(a)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in pool)
             lower += (f'<section class="fp-band" aria-labelledby="b-more"><h2 class="h" id="b-more">More stories</h2>'
                       f'<ul class="fp-more">{rows}</ul>{all_link}</section>\n')
     # site.js drops the dates that have passed by the time the page is read, and keeps the next four
@@ -433,7 +443,7 @@ def build_home(arts, diary, markets):
 {tabs(p, "index.html")}
 {index_strip(markets)}
 <div class="wrap fp">
-{tease(lead, p, "lead", pic="(min-width: 1160px) 540px, (min-width: 700px) 60vw, 100vw", summary=True, tag="h2", eager=True, widths=(500, 960, 1280))}
+{tease(lead, p, "lead", pic="(min-width: 1160px) 540px, (min-width: 700px) 60vw, 100vw", summary=True, tag="h2", eager=True, widths=(500, 960, 1280), film=True)}
 {f'<section class="fp-top" aria-label="Top stories">{second}</section>' if top else ""}
 <aside class="fp-rail" aria-label="Latest stories and newsletter">
 {f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol></section>' if latest else ""}
@@ -454,7 +464,8 @@ def build_article(a, arts):
     others = [x for x in arts if x is not a][:3]
     share = urllib.parse.quote(canon, safe="")
     img = (SITE_URL + animation(a) + ".jpg" if a.get("animation") else commons(a["image"], 1280)) if a.get("image") else None
-    label = '\n<p class="cap">Photo illustration: Kaulto</p>' if a.get("animation") else ""
+    sector = label(a)
+    cap = '\n<p class="cap">Photo illustration: Kaulto</p>' if a.get("animation") else ""
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
           "description": a["standfirst"], "datePublished": a["dt"].isoformat(), "dateModified": a["dt"].isoformat(),
           "author": {"@type": "Organization", "name": "Kaulto", "url": SITE_URL},
@@ -466,11 +477,12 @@ def build_article(a, arts):
     box = brief_box(p, "art") + "\n" if NEWSLETTER else ""
     head = '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>\n"
     body = f"""<article class="wrap art">
+<p class="kk"><span>{esc(sector)}</span></p>
 <h1>{esc(a["title"])}</h1>
 <p class="sf">{esc(a["standfirst"])}</p>
 <div class="byline"><time datetime="{a["dt"].isoformat()}">{long_date(a["dt"])}</time>
 <span class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url={share}" rel="noopener">LinkedIn</a><a href="https://x.com/intent/post?url={share}&amp;text={urllib.parse.quote(a["title"])}" rel="noopener">X</a><button type="button" data-copy>Copy link</button></span></div>
-{photo(a, "wide", "(min-width: 1040px) 1000px, 100vw", eager=True)}{label}
+{photo(a, "wide", "(min-width: 1040px) 1000px, 100vw", eager=True)}{cap}
 <div class="art-grid">
 <div class="body">
 {a["html"]}
@@ -486,8 +498,8 @@ def build_article(a, arts):
 
 def build_section(path, title, arts, desc):
     p = "../"
-    rows = "".join(f"""<li class="story"><div><h2><a href="{p}{a["path"]}">{esc(a["title"])}</a></h2><p>{esc(a["standfirst"])}</p></div>{photo(a, "std", "260px")}</li>"""
-                   for a in arts) or "<li><p>No stories yet.</p></li>"
+    rows = "".join(f"""<li class="story"><div>{kicker(a)}<h2><a href="{p}{a["path"]}">{esc(a["title"])}</a></h2><p>{esc(a["standfirst"])}</p></div>{photo(a, "std", "(min-width: 700px) 260px, " + (THUMB if i else "100vw"))}</li>"""
+                   for i, a in enumerate(arts)) or "<li><p>No stories yet.</p></li>"
     body = f'{tabs(p, path)}\n<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
     return layout(path, f"{title} | Kaulto", desc, body, active=path)
 
