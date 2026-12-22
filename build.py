@@ -419,16 +419,16 @@ def phone_modules(pool, p):
 
 
 def index_strip(markets):
-    """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
+    """FTSE 100 and S&P 500 % change on the day, from content/markets.json.
     The figures are a button: tapping them shows how often they update."""
     items = []
     for m in markets["indices"]:
         cls = "up" if m["change"] >= 0 else "dn"
-        val = f'{"+" if m["change"] >= 0 else "−"}{abs(m["change"]):.2f}%'
+        val = f'{"+" if m["change"] >= 0 else "−"}{abs(m["change"]):.{m.get("places", 2)}f}%'
         items.append(f'<span><b>{esc(m["name"])}</b> <span class="{cls}">{val}</span></span>')
     return (f'<section class="idx" aria-label="FTSE 100 and S&amp;P 500"><div class="wrap idx-row">'
             f'<button class="idx-btn" type="button" aria-expanded="false" aria-controls="idx-note" aria-describedby="idx-note">{"".join(items)}</button>'
-            f'<p class="idx-note" id="idx-note" hidden>Updated once a weekday.</p></div></section>')
+            f'<p class="idx-note" id="idx-note" hidden>Updated hourly while markets are open.</p></div></section>')
 
 
 # ---------- pages ----------
