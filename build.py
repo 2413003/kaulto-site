@@ -27,7 +27,7 @@ NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
 NEWSLETTER = True  # the sign-up boxes, the Newsletter page and its links; see "Newsletter" in the README
 if NEWSLETTER:
     NAV += [None, ("newsletter.html", "Newsletter")]
-HOME_MAX = 60  # stories on the front page; older ones stay on the Latest and section pages
+HOME_MAX = 100  # about as many as ft.com; stories on the front page; older ones stay on the Latest and section pages
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
           ("Facebook", "https://www.facebook.com/kaultomedia/")]
@@ -352,12 +352,10 @@ GRID_SIZES = "(min-width: 1000px) 282px, (min-width: 560px) 46vw, "  # then the 
 def band(title, href, ident, items, p, after=""):
     """A band of the front page: a heading and up to two rows of four stories with small pictures. So that no
     row is left part empty, the first stories of a band whose number would leave a gap are set on their side,
-    the words beside the picture and the standfirst shown, and take two places each. On a phone the first
-    story of a band has a picture the width of the screen and its standfirst, and the rest are headlines."""
+    the words beside the picture and the standfirst shown, and take two places each. Phones have their own bands: see phone_modules."""
     n = len(items)
     wide = n if n < 3 else -n % 4
-    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES + ("1px" if i else "100vw"),
-                          summary=i < max(wide, 1), widths=(250, 330, 500) if i else BIG)
+    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES + "1px", summary=i < wide)
                     for i, a in enumerate(items))
     head = f'<a href="{p}{href}">{title}</a>' if href else title
     return (f'<section class="fp-band" aria-labelledby="b-{ident}"><h2 class="h" id="b-{ident}">{head}</h2>'
@@ -377,12 +375,47 @@ def brief_box(p, ident):
 </section>"""
 
 
-def brief_link(p):
+def brief_link(p, ident="home"):
     """The newsletter on the front page: a line and a button to its page. No form there, as neither ft.com nor
     bloomberg.com has one on its front page (Galen's ruling, 22 December 2026)."""
-    return f"""<section class="brief go" aria-labelledby="home-h"><div><h2 id="home-h">The Kaulto Brief</h2>
+    return f"""<section class="brief go" aria-labelledby="{ident}-h"><div><h2 id="{ident}-h">The Kaulto Brief</h2>
 <p>Free market analysis, by email.</p></div>
 <a class="pill" href="{p}newsletter.html" aria-label="Subscribe to The Kaulto Brief">Subscribe</a></section>"""
+
+
+TECH = re.compile(r"\b(ai|chips?|semiconductors?|software|cloud|cyber\w*|tech\w*|internet|robot\w*|data cent\w*)\b", re.I)
+
+
+def phone_modules(pool, p):
+    """What follows the top stories on a phone, in the way of bloomberg.com: Latest, the newsletter, then a module
+    for each topic. A topic runs in blocks of nine: a story under a wide photo, up to four headlines, then up to four
+    stories in pairs under small photos. The page grows with the number of stories and leaves none out. Each story is in one topic. Only Latest repeats: it lists the newest six after the top stories,
+    which come up again in their topics, as on bloomberg.com."""
+    big, half = "(min-width: 700px) 1px, 100vw", "(min-width: 700px) 1px, 46vw"
+    topics = {}
+    for a in pool:  # newest first, so the topic with the newest story leads
+        topics.setdefault("technology" if TECH.search(a.get("sector", "")) else a["section"], []).append(a)
+    out = (f'<section class="lt" aria-labelledby="m-latest"><h2 class="h" id="m-latest"><a href="{p}news/index.html">Latest</a></h2>'
+           f'<ol class="timed">{"".join(timed(a, p) for a in pool[:6])}</ol>'
+           f'<p class="see"><a href="{p}news/index.html">See all latest</a></p></section>\n')
+    if NEWSLETTER:
+        out += brief_link(p, "m-brief") + "\n"
+
+    def lines(items):
+        rows = "".join(f'<li class="story t"><h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in items)
+        return f'<ul class="hl">{rows}</ul>' if items else ""
+
+    for key, items in topics.items():
+        head = f'<a href="{p}news/{key}.html">{SECTIONS[key]}</a>' if key in SECTIONS else key.capitalize()
+        out += f'<section aria-labelledby="m-{key}"><h2 class="h" id="m-{key}">{head}</h2>'
+        for n in range(0, len(items), 9):
+            heads, pairs = items[n + 1:n + 5], items[n + 5:n + 9]
+            if len(pairs) % 2:  # an odd one joins the headlines
+                heads, pairs = heads + pairs[:1], pairs[1:]
+            out += (tease(items[n], p, "big", pic=big, summary=True, widths=BIG) + lines(heads)
+                    + (f'<div class="pairs">{"".join(tease(a, p, pic=half) for a in pairs)}</div>' if pairs else ""))
+        out += "</section>\n"
+    return out
 
 
 def index_strip(markets):
@@ -405,13 +438,14 @@ def build_home(arts, diary, markets):
     the next five under Latest with their dates, above the newsletter box. Then the week ahead in one line, a
     band of up to eight for each section that still has two or more stories, and the rest under More stories.
     Every story carries its sector as a label, and its date. On a phone, laid out as bloomberg.com is on one: the lead and the second story,
-    each under a wide photo; the next two side by side; Latest; the newsletter; then the bands, each a story
-    under a wide photo with plain headlines below it. The week ahead is left out there."""
+    each under a wide photo; the next two side by side; then phone_modules in place of the right-hand
+    column, the week ahead and the bands."""
     p = ""
     lead = next((a for a in arts if a.get("lead") == "true"), arts[0])
     rest = [a for a in arts if a is not lead]
     shown = rest[:HOME_MAX - 1]
     top, latest, pool = shown[:3], shown[3:8], shown[8:]
+    phone = phone_modules(shown[3:], p)
     # the pictures of the second and third show on phones only
     second = "".join(tease(a, p, pic="(min-width: 700px) 1px, 46vw" if i else "(min-width: 1160px) 290px, (min-width: 700px) 36vw, 100vw",
                            summary=i == 0, widths=(250, 330, 500) if i else BIG) for i, a in enumerate(top))
@@ -443,12 +477,14 @@ def build_home(arts, diary, markets):
 {tease(lead, p, "lead", pic="(min-width: 1160px) 540px, (min-width: 700px) 60vw, 100vw", summary=True, tag="h2", eager=True, widths=(500, 960, 1280), film=True)}
 {f'<section class="fp-top" aria-label="Top stories">{second}</section>' if top else ""}
 <aside class="fp-rail" aria-label="Latest stories and newsletter">
-{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol><p class="see"><a href="news/index.html">See all latest</a></p></section>' if latest else ""}
+{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol></section>' if latest else ""}
 {brief_link(p) if NEWSLETTER else ""}
 </aside>
 </div>
 {f'<section class="diary" aria-labelledby="wa-h"><div class="wrap"><h2 id="wa-h">Week ahead</h2><ul>{days}</ul></div></section>' if days else ""}
 {f'<div class="wrap fp-bands">{chr(10)}{lower}</div>' if lower else ""}
+<div class="wrap fp-m">
+{phone}</div>
 """
     return layout("index.html", "Kaulto: market news, analysis and investing",
                   "Market and company news and analysis from Kaulto.",

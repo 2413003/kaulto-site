@@ -131,7 +131,7 @@ figcaption a,.cap a{color:inherit}
 .timed li:first-child{padding-top:0}
 .timed time{font-size:12.5px;line-height:1.55;color:var(--mut);white-space:nowrap}
 .timed h3{font-size:15px;line-height:1.3;font-weight:600;margin:0}
-.see{display:none}
+.fp-m{display:none}
 @media (min-width:700px){
   .fp{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:24px}
   .fp .lead{padding-bottom:0}
@@ -439,12 +439,14 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .t .sum,.fp .lead .sum,.rows p,.card p{margin-top:5px;font:13.5px/19px var(--sans);letter-spacing:-.012em;color:var(--mut)}
   .kk{margin-bottom:3px;font-size:13px;line-height:17px}
   .kk span{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
-  .fp .kk time,.fp-bands .kk time{display:none}
+  .fp .kk time,.fp-m .kk time{display:none}
   .story>.ph{margin-bottom:9px}
-  .fp .lead h2,.fp-top .t:nth-child(1) h3,.fp-grid .t:nth-child(1) h3,.rows li:nth-child(1) h2{font-size:23px;line-height:27px;font-weight:700;letter-spacing:-.04em}
+  .fp .lead h2,.fp-top .t:nth-child(1) h3,.t.big h3,.rows li:nth-child(1) h2{font-size:23px;line-height:27px;font-weight:700;letter-spacing:-.04em}
 
   /* Modules run to the edges of the screen, a grey line above each */
-  .fp-top,.fp-rail>*,.fp-band{margin-inline:-18px;padding:24px 18px;border-top:1px solid var(--rule)}
+  .fp-rail,.fp-bands,.diary{display:none}
+  .fp-m{display:block}
+  .fp-top,.fp-m>*{margin-inline:-18px;padding:24px 18px;border-top:1px solid var(--rule)}
   .h{margin:0 0 14px;padding:0;border:0;font-size:16px;line-height:20px;font-weight:700;letter-spacing:0}
   .h a::after{content:none}
 
@@ -458,14 +460,13 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .fp-top .t:nth-child(n+2)>.ph{aspect-ratio:3/2}
   .fp-top .t:nth-child(n+2) .kk{display:none}
 
-  .fp-rail{gap:0;padding:0}
-  #lt-h{margin-bottom:4px;font-size:20px;line-height:24px;color:var(--red)}
+  .lt .h{margin-bottom:4px;font-size:20px;line-height:24px;color:var(--red)}
   .timed li{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 0}
   .timed li:first-child{padding-top:12px}
   .timed li:last-child{border-bottom:0}
   .timed time{font-size:12px;font-weight:400;line-height:19px;letter-spacing:-.01em}
   .timed li:first-child time{color:var(--red)}
-  .see{display:block;margin:2px 0 -4px;text-align:right;font-size:13px;line-height:20px}
+  .see{margin:2px 0 -4px;text-align:right;font-size:13px;line-height:20px}
   .see a{color:var(--mut);text-decoration:none}
   .see a::after{content:"\203A";margin-left:7px;font-size:18px;line-height:1}
 
@@ -474,11 +475,14 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .brief p{font-size:13.5px;line-height:19px}
   .brief input{min-height:44px;border-color:var(--rule);border-radius:8px}
   .brief.go .pill{min-height:38px;padding:0 18px;font-size:13.5px}
-  .diary{display:none}
 
-  .fp-bands{gap:0;padding:0 18px}
-  .fp-more{gap:0}
-  .fp-more .kk{display:none}
+  .hl{list-style:none;margin:14px 0 0;padding:0}
+  .hl li{padding:12px 0;border-top:1px solid var(--line)}
+  .fp-m section>.hl:last-child li:last-child{padding-bottom:0}
+  .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:2px;padding:18px 0 4px;border-top:1px solid var(--line)}
+  .pairs .t>.ph{aspect-ratio:3/2}
+  .pairs .kk{display:none}
+  .hl+.big,.pairs+.big{margin:20px -18px 0;padding:24px 18px 0;border-top:1px solid var(--rule)}
 
   /* Section pages: the newest under a wide photo, then rows with a small one to the right */
   .sec{padding-block:22px 0}
@@ -522,12 +526,4 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .cols h2{margin:0;padding:8px 0;font-size:14px;font-weight:600;line-height:20px;color:var(--mut)}
   .cols a{padding:8px 0;font-size:13.5px;line-height:20px}
   .copy{margin:0;padding-top:14px;border-top:1px solid var(--line);color:#fff}
-}
-@media (max-width:559px){
-  .fp-grid .t:nth-child(n){display:block;padding:12px 0;border:0;border-top:1px solid var(--line)}
-  .fp-grid .t:nth-child(1){padding:0 0 14px;border:0}
-  .fp-grid .t:nth-child(1)>.ph{margin-bottom:9px;aspect-ratio:16/9}
-  .fp-grid .t:nth-child(1) .sum{display:block}
-  .fp-grid .t:nth-child(n+2)>.ph,.fp-grid .t:nth-child(n+2) .kk{display:none}
-  .fp-grid .t:last-child{padding-bottom:0}
 }
