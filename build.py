@@ -234,7 +234,8 @@ def load_pages():
 
 # ---------- layout ----------
 def header(active, p):
-    links = []
+    here = ' aria-current="page"' if active == "news/index.html" else ""
+    links = [f'<a class="nav-m" href="{p}news/index.html"{here}>Latest</a>']  # in the phone menu only
     for item in NAV:
         if item is None:
             links.append('<span class="sep" aria-hidden="true"></span>')
@@ -344,18 +345,6 @@ def timed(a, p):
             f'<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>')
 
 
-def tabs(p, current):
-    """The row of section tabs under the header on phones and tablets, where the menu is folded away, as in
-    Bloomberg's phone app. It sits on the front page and the section pages."""
-    items = [("index.html", "Top stories"), ("news/index.html", "Latest"), ("news/companies.html", "Companies"),
-             ("news/markets.html", "Markets"), ("news/economy.html", "Economy")]
-    if NEWSLETTER:
-        items.append(("newsletter.html", "Newsletter"))
-    here = ' aria-current="page"'
-    links = "".join(f'<a href="{p}{h}"{here if h == current else ""}>{t}</a>' for h, t in items)
-    return f'<nav class="tabs" aria-label="Sections"><div class="wrap">{links}</div></nav>'
-
-
 GRID_SIZES = "(min-width: 1000px) 282px, (min-width: 560px) 46vw, "  # then the size on a phone
 
 
@@ -406,7 +395,7 @@ def build_home(arts, diary, markets):
     lay out theirs (Galen's ruling, 22 December 2026). Three columns at the top: the lead; the next three; and
     the next five under Latest with their dates, above the newsletter box. Then the week ahead in one line, a
     band of up to eight for each section that still has two or more stories, and the rest under More stories.
-    Every story carries its sector as a label, and its date. On a phone: section tabs, the lead with its photo
+    Every story carries its sector as a label, and its date. On a phone: the lead with its photo
     edge to edge, a second story with a large photo, then rows with a small photo to the right of the words;
     each band opens with a large photo."""
     p = ""
@@ -440,7 +429,6 @@ def build_home(arts, diary, markets):
     days = "".join(f'<li data-date="{d["date"]}"><time datetime="{d["date"]}">{short_date(dt.date.fromisoformat(d["date"]))}</time><span>{esc(d["what"])}</span></li>'
                    for d in diary if d["date"] >= NOW.date().isoformat())
     body = f"""<h1 class="sr">Kaulto: market and company news, analysis and investing</h1>
-{tabs(p, "index.html")}
 {index_strip(markets)}
 <div class="wrap fp">
 {tease(lead, p, "lead", pic="(min-width: 1160px) 540px, (min-width: 700px) 60vw, 100vw", summary=True, tag="h2", eager=True, widths=(500, 960, 1280), film=True)}
@@ -500,7 +488,7 @@ def build_section(path, title, arts, desc):
     p = "../"
     rows = "".join(f"""<li class="story"><div>{kicker(a)}<h2><a href="{p}{a["path"]}">{esc(a["title"])}</a></h2><p>{esc(a["standfirst"])}</p></div>{photo(a, "std", "(min-width: 700px) 260px, " + (THUMB if i else "100vw"))}</li>"""
                    for i, a in enumerate(arts)) or "<li><p>No stories yet.</p></li>"
-    body = f'{tabs(p, path)}\n<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
+    body = f'<div class="wrap sec"><h1>{esc(title)}</h1><ul class="rows">{rows}</ul></div>'
     return layout(path, f"{title} | Kaulto", desc, body, active=path)
 
 

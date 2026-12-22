@@ -43,7 +43,7 @@ p{text-wrap:pretty}
 .nav a:hover{border-color:var(--line)}
 .nav a[aria-current]{border-color:var(--ink)}
 .nav .sep{flex:none;width:1px;height:18px;background:var(--line);margin-inline:8px}
-.nav .nav-portal,.mob,.subs{display:none}
+.nav .nav-portal,.nav .nav-m,.mob,.subs{display:none}
 .burger{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
 .burger svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .burger .x,.burger[aria-expanded=true] .b{display:none}
@@ -58,6 +58,7 @@ p{text-wrap:pretty}
   .nav a:hover,.nav a[aria-current]{border-bottom-color:var(--line)}
   .nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
   .nav .sep{width:auto;height:14px;background:none;margin:0}
+  .nav .nav-m{display:block}
   .nav .nav-portal{display:block;color:var(--mut)}
 }
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -106,7 +107,7 @@ figcaption,.cap{font-size:13px;color:var(--mut);margin-top:8px}
 figcaption a,.cap a{color:inherit}
 
 /* Front page: three columns at the top and bands below, the way ft.com and bloomberg.com lay theirs out.
-   On a phone: section tabs, the lead, two headlines side by side, then lists with small pictures. */
+   Phones have their own look, at the end of this file. */
 .kk{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 6px;font:12.5px/1.35 var(--sans);color:var(--mut)}
 .kk span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .t h2,.t h3{margin:0;font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-.012em}
@@ -114,13 +115,6 @@ figcaption a,.cap a{color:inherit}
 .t>.ph{margin-bottom:12px}
 .h a{text-decoration:none}.h a:hover{text-decoration:underline}
 .h a::after{content:"\203A";margin-left:6px;font-weight:400}
-.tabs{border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
-.tabs .wrap::-webkit-scrollbar{display:none}
-.tabs a{flex:none;padding:12px 0 9px;font-size:14px;font-weight:600;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current]{color:var(--ink);border-color:var(--ink)}
-@media (min-width:900px){.tabs{display:none}}
 .fp{display:grid;padding-block:20px 4px}
 .fp .lead{padding-bottom:18px}
 .fp .lead h2{font-size:clamp(25px,6.6vw,32px);line-height:1.1;font-weight:700;letter-spacing:-.03em}
@@ -430,7 +424,6 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .kk{font-size:13px;margin-bottom:5px}
   .kk span{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tag)}
   .h,.diary h2{font-size:21px;line-height:1.2;letter-spacing:-.025em;padding-top:12px;border-top:4px solid var(--ink);margin-bottom:14px}
-  .tabs a{padding:11px 0 8px}
   .idx-row{padding-block:8px}
 
   /* a headline with a small photo to its right */
