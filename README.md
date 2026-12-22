@@ -122,7 +122,7 @@ $35.4bn | Revenue in the quarter, up 97%
 
 The week-ahead diary on the front page is `content/diary.json`; past dates hide themselves.
 
-The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`: `change` is the % change from the previous close, `places` how many decimals the source gave (1 or 2), `date` the trading day, and `time` the London time the figure was true, or `close`. A scheduled task updates it every hour on the hour on weekdays, 09:00 to 22:00 (each run starts seven minutes before), from published market reports. Never take the figures from Google Finance, Yahoo Finance or another quote page: their terms don't allow it.
+The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`: `change` is the % change from the previous close, `places` how many decimals the source gave (1 or 2), `date` the trading day, and `time` the London time the figure was true, or `close`. A scheduled task updates it three times each weekday, at about 13:00, 18:00 and 22:00 London time (each run starts seven minutes before), from published market reports. Never take the figures from Google Finance, Yahoo Finance or another quote page: their terms don't allow it.
 
 ## Files
 

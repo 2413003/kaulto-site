@@ -428,7 +428,7 @@ def index_strip(markets):
         items.append(f'<span><b>{esc(m["name"])}</b> <span class="{cls}">{val}</span></span>')
     return (f'<section class="idx" aria-label="FTSE 100 and S&amp;P 500"><div class="wrap idx-row">'
             f'<button class="idx-btn" type="button" aria-expanded="false" aria-controls="idx-note" aria-describedby="idx-note">{"".join(items)}</button>'
-            f'<p class="idx-note" id="idx-note" hidden>Updated hourly while markets are open.</p></div></section>')
+            f'<p class="idx-note" id="idx-note" hidden>Updated three times a weekday.</p></div></section>')
 
 
 # ---------- pages ----------
