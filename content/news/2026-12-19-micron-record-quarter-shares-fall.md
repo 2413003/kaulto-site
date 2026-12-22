@@ -1,7 +1,7 @@
 ---
 title: Micron falls 6% after record quarter as margins stop rising
 standfirst: The memory chipmaker beat forecasts on $63.6bn of revenue but said its gross margin would stay at 87%.
-section: companies
+section: technology
 date: 2026-12-19T08:30:00+00:00
 format: results
 sector: AI and chips

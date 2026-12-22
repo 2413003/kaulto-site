@@ -1,7 +1,7 @@
 ---
 title: Oracle results to test investors' appetite for AI spending
 standfirst: The software group has $664bn of contracted work but is spending faster than it generates cash.
-section: companies
+section: technology
 date: 2026-12-12T19:30:00+00:00
 format: preview
 sector: software and cloud

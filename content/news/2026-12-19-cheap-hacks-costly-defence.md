@@ -1,7 +1,7 @@
 ---
 title: Cyber security groups cash in as AI-powered hacks swamp insurers
 standfirst: Breaking into ten companies now costs a hacker as little as $700, while defenders strike the industry's biggest deals.
-section: companies
+section: technology
 date: 2026-12-19T09:00:00+00:00
 format: theme
 sector: cybersecurity

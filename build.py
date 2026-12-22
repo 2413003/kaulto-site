@@ -21,12 +21,11 @@ import urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE_URL = "https://kaulto.com"
 TAGLINE = "Market and company news, analysis and investing."
-SECTIONS = {"markets": "Markets", "companies": "Companies", "economy": "Economy"}
-NAV = [("news/markets.html", "Markets"), ("news/companies.html", "Companies"),
-       ("news/economy.html", "Economy")]
+# In menu order. A section joins the menu and footer, and gets its page, with its first story.
+SECTIONS = {"politics": "Politics", "companies": "Companies", "technology": "Technology", "markets": "Markets",
+            "economy": "Economy", "climate": "Climate", "life": "Work & Life"}
+LIVE = []  # the sections that have stories; main() fills it
 NEWSLETTER = True  # the sign-up boxes, the Newsletter page and its links; see "Newsletter" in the README
-if NEWSLETTER:
-    NAV += [None, ("newsletter.html", "Newsletter")]
 HOME_MAX = 100  # about as many as ft.com; stories on the front page; older ones stay on the Latest and section pages
 SOCIAL = [("LinkedIn", "https://www.linkedin.com/company/kaulto/"),
           ("YouTube", "https://www.youtube.com/@kaulto-1"),
@@ -236,7 +235,7 @@ def load_pages():
 def header(active, p):
     here = ' aria-current="page"' if active == "news/index.html" else ""
     links = [f'<a class="nav-m" href="{p}news/index.html"{here}>Latest</a>']  # in the phone menu only
-    for item in NAV:
+    for item in [(f"news/{k}.html", esc(SECTIONS[k])) for k in LIVE] + ([None, ("newsletter.html", "Newsletter")] if NEWSLETTER else []):
         if item is None:
             links.append('<span class="sep" aria-hidden="true"></span>')
             continue
@@ -256,7 +255,7 @@ def footer(p):
     return f"""<footer class="foot"><div class="wrap">
 <div class="foot-top"><a class="logo" href="{p}index.html" aria-label="Kaulto home"><span class="wm">Kaulto</span></a></div>
 <div class="cols">
-<div><h2>News</h2><a href="{p}news/index.html">Latest</a><a href="{p}news/markets.html">Markets</a><a href="{p}news/companies.html">Companies</a><a href="{p}news/economy.html">Economy</a></div>
+<div><h2>News</h2><a href="{p}news/index.html">Latest</a>{"".join(f'<a href="{p}news/{k}.html">{esc(SECTIONS[k])}</a>' for k in LIVE)}</div>
 <div><h2>Kaulto</h2>{f'<a href="{p}newsletter.html">Newsletter</a>' if NEWSLETTER else ""}<a href="{p}legal.html">Legal</a><a href="{p}legal.html#privacy">Privacy</a><span data-email hidden></span></div>
 <div><h2>Follow</h2>{social}</div>
 </div>
@@ -383,18 +382,15 @@ def brief_link(p, ident="home"):
 <a class="pill" href="{p}newsletter.html" aria-label="Subscribe to The Kaulto Brief">Subscribe</a></section>"""
 
 
-TECH = re.compile(r"\b(ai|chips?|semiconductors?|software|cloud|cyber\w*|tech\w*|internet|robot\w*|data cent\w*)\b", re.I)
-
-
 def phone_modules(pool, p):
     """What follows the top stories on a phone, in the way of bloomberg.com: Latest, the newsletter, then a module
-    for each topic. A topic runs in blocks of nine: a story under a wide photo, up to four headlines, then up to four
-    stories in pairs under small photos. The page grows with the number of stories and leaves none out. Each story is in one topic. Only Latest repeats: it lists the newest six after the top stories,
-    which come up again in their topics, as on bloomberg.com."""
+    for each section. A section runs in blocks of nine: a story under a wide photo, up to four headlines, then up to four
+    stories in pairs under small photos. The page grows with the number of stories and leaves none out. Each story is in one section. Only Latest repeats: it lists the newest six after the top stories,
+    which come up again in their sections, as on bloomberg.com."""
     big, half = "(min-width: 700px) 1px, 100vw", "(min-width: 700px) 1px, 46vw"
     topics = {}
-    for a in pool:  # newest first, so the topic with the newest story leads
-        topics.setdefault("technology" if TECH.search(a.get("sector", "")) else a["section"], []).append(a)
+    for a in pool:  # newest first, so the section with the newest story leads
+        topics.setdefault(a["section"], []).append(a)
     out = (f'<section class="lt" aria-labelledby="m-latest"><h2 class="h" id="m-latest"><a href="{p}news/index.html">Latest</a></h2>'
            f'<ol class="timed">{"".join(timed(a, p) for a in pool[:6])}</ol>'
            f'<p class="see"><a href="{p}news/index.html">See all latest</a></p></section>\n')
@@ -406,7 +402,7 @@ def phone_modules(pool, p):
         return f'<ul class="hl">{rows}</ul>' if items else ""
 
     for key, items in topics.items():
-        head = f'<a href="{p}news/{key}.html">{SECTIONS[key]}</a>' if key in SECTIONS else key.capitalize()
+        head = f'<a href="{p}news/{key}.html">{esc(SECTIONS[key])}</a>'
         out += f'<section aria-labelledby="m-{key}"><h2 class="h" id="m-{key}">{head}</h2>'
         for n in range(0, len(items), 9):
             heads, pairs = items[n + 1:n + 5], items[n + 5:n + 9]
@@ -450,7 +446,7 @@ def build_home(arts, diary, markets):
     second = "".join(tease(a, p, pic="(min-width: 700px) 1px, 46vw" if i else "(min-width: 1160px) 290px, (min-width: 700px) 36vw, 100vw",
                            summary=i == 0, widths=(250, 330, 500) if i else BIG) for i, a in enumerate(top))
     lower = ""
-    groups = {sec: [a for a in pool if a["section"] == sec] for sec in ("companies", "markets", "economy")}
+    groups = {sec: [a for a in pool if a["section"] == sec] for sec in SECTIONS}
     # A band holds eight. A section keeps its band only while that doesn't set it above newer stories
     # that another section's band had no room for: those go under More stories, in date order.
     spill = max((a["dt"] for items in groups.values() for a in items[8:]), default=None)
@@ -458,7 +454,7 @@ def build_home(arts, diary, markets):
         items = items[:8]
         if len(items) >= 2 and (spill is None or items[0]["dt"] >= spill):
             pool = [a for a in pool if a not in items]
-            lower += band(SECTIONS[sec], f"news/{sec}.html", sec, items, p)
+            lower += band(esc(SECTIONS[sec]), f"news/{sec}.html", sec, items, p)
     if pool:
         # the link shows only once there are more stories than the front page carries
         all_link = '<p class="all"><a href="news/index.html">All stories</a></p>' if len(rest) > len(shown) else ""
@@ -563,7 +559,7 @@ h1{{font-size:44px;letter-spacing:-.03em;margin:24px 0 8px}}a{{color:inherit}}</
 
 
 def build_feed(arts):
-    items = "".join(f"""<item><title>{esc(a["title"])}</title><link>{SITE_URL}/{a["path"]}</link><guid isPermaLink="true">{SITE_URL}/{a["path"]}</guid><pubDate>{email.utils.format_datetime(a["dt"])}</pubDate><category>{SECTIONS[a["section"]]}</category><description>{esc(a["standfirst"])}</description></item>
+    items = "".join(f"""<item><title>{esc(a["title"])}</title><link>{SITE_URL}/{a["path"]}</link><guid isPermaLink="true">{SITE_URL}/{a["path"]}</guid><pubDate>{email.utils.format_datetime(a["dt"])}</pubDate><category>{esc(SECTIONS[a["section"]])}</category><description>{esc(a["standfirst"])}</description></item>
 """ for a in arts[:30])
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
@@ -580,13 +576,15 @@ def build_sitemap(paths):
 
 def main():
     arts = load_articles()
+    LIVE[:] = [k for k in SECTIONS if any(a["section"] == k for a in arts)]
     diary = json.loads((ROOT / "content" / "diary.json").read_text(encoding="utf-8"))
     markets = json.loads((ROOT / "content" / "markets.json").read_text(encoding="utf-8"))
     out = {"index.html": build_home(arts, diary, markets)}
     for a in arts:
         out[a["path"]] = build_article(a, arts)
     out["news/index.html"] = build_section("news/index.html", "Latest", arts, "The latest market and company news and analysis from Kaulto.")
-    for key, name in SECTIONS.items():
+    for key in LIVE:
+        name = SECTIONS[key]
         out[f"news/{key}.html"] = build_section(f"news/{key}.html", name, [a for a in arts if a["section"] == key],
                                                 f"{name} news and analysis from Kaulto.")
     for pg in load_pages():

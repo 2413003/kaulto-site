@@ -48,15 +48,15 @@ The front page shows every story, newest first, up to the newest 100 (`HOME_MAX`
 Phones have their own look, the last part of `assets/site.css`, laid out as bloomberg.com is on one. Galen said the site looked nothing like ft.com or bloomberg.com on a phone and sent screenshots and full-page PDFs of both (22 December 2026). It follows Bloomberg rather than a mix of the two, because Kaulto is black and white with a sans-serif wordmark. From those files:
 
 - A black header with the menu, the wordmark beside it and Subscribe, then the two market figures as dark chips. Nothing sits between the header and the figures (Galen's ruling): the sections are in the menu.
-- The lead, then the second story, each under a 16:9 photo inside the margins; the next two side by side; Latest, the newest six after those four, in red with a date column; a link to the newsletter; then a module for each topic (Technology, Companies, Markets, Economy): one story under a photo, headlines, then pairs under small photos. Only Latest repeats stories shown elsewhere, as Bloomberg's does.
+- The lead, then the second story, each under a 16:9 photo inside the margins; the next two side by side; Latest, the newest six after those four, in red with a date column; a link to the newsletter; then a module for each section: one story under a photo, headlines, then pairs under small photos. Only Latest repeats stories shown elsewhere, as Bloomberg's does.
 - Length: on 22 December 2026 the same screen width showed about 100 headlines over 14,700 points on ft.com and 125 over 28,200 on bloomberg.com; Kaulto had 14 stories. The page lengthens as stories are added. Don't pad it by repeating stories.
 - Everything is in Sora (Galen's ruling, 22 December 2026), never another sans-serif or a serif headline; only article text is in Source Serif 4. Main headlines are 23px, other headlines 15px and summaries 13.5px, a little smaller and tighter than Bloomberg's because Sora is wider. The topic is in plain black type above the bigger headlines. Dates show only in Latest, on the section pages and on the story.
 - A thin grey line the width of the screen between modules, no filled boxes, and a dark footer with two columns of links.
 - No Week ahead: neither site has one.
 
-A scheduled task ("Kaulto daily company story") adds a company story every evening, following these steps.
+A scheduled task ("Kaulto stories") adds two stories a day, one at each run, following these steps.
 
-Stories are about companies and business, not the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
+Stories cover the range of topics ft.com and bloomberg.com do (Galen's ruling, 22 December 2026; until then they were about companies only): politics and policy, companies, technology, markets, the economy, climate and energy, and work and life. No two stories running are in the same section. They are not about the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
 
 Headlines read like FT or Bloomberg headlines: one plain declarative sentence with a subject and an active verb, saying who is doing what and why. No labels, riddles or clever contrasts.
 
@@ -84,10 +84,10 @@ Front matter:
 |---|---|
 | `title` | Fed lifts rates to 4–4.25% and signals… |
 | `standfirst` | One line under the headline: a single sentence of 12 to 20 words |
-| `section` | `markets`, `companies` or `economy` |
+| `section` | `politics` (governments, diplomacy, conflict, law), `companies`, `technology`, `markets`, `economy`, `climate` (energy and the environment) or `life` (work, property, travel, sport, culture; shown as Work & Life). A section joins the menu and the front page with its first story |
 | `date` | `2026-12-12T20:00:00+00:00` |
-| `format` | The kind of story: `theme`, `deal`, `explainer`, `profile`, `numbers`, `sector`, `crisis`, `ruling`, `results` (not shown on the site) |
-| `sector` | The industry, e.g. `retail`, `AI and chips`. It is the label above the headline on the front page, so keep it to three words at most |
+| `format` | The kind of story: `theme`, `deal`, `explainer`, `profile`, `numbers`, `sector`, `crisis`, `ruling`, `results`, `policy`, `data`, `trend`, `finding` (not shown on the site) |
+| `sector` | The industry or topic, e.g. `retail`, `AI and chips`, `UK politics`. It is the label above the headline on the front page, so keep it to three words at most |
 | `theme` | The bigger idea the story is about, in a few words (not shown on the site) |
 | `stocks` | `yes` if the story mentions share prices or the stock market at all, otherwise `no` (not shown on the site) |
 | `image` | A Wikimedia Commons file name, e.g. `Adobe HQ.jpg` (required for every new story) |

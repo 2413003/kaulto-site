@@ -1,7 +1,7 @@
 ---
 title: Adobe beats on the quarter but its 2027 forecast falls $1bn short
 standfirst: New chief executive Anil Chakravarthy's first results showed subscription growth slowing to about 3% next year.
-section: companies
+section: technology
 date: 2026-12-12T19:40:00+00:00
 format: results
 sector: software
