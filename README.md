@@ -49,7 +49,7 @@ Phones have their own look, the last part of `assets/site.css`, laid out as bloo
 
 - A black header with the menu, the wordmark beside it and Subscribe, then the two market figures as dark chips. Nothing sits between the header and the figures (Galen's ruling): the sections are in the menu.
 - The lead, then the second story, each under a 16:9 photo inside the margins; the next two side by side; Latest in red with a date column; the newsletter; then each section as one story under a photo with plain headlines below it.
-- Headlines 25px, other headlines 16px, summaries 14.5px, all in Inter Tight, the closest open font to Bloomberg's; the wordmark stays in Sora and article text in Source Serif 4. The topic is in plain black type above the bigger headlines. Dates show only in Latest, on the section pages and on the story.
+- Everything is in Sora (Galen's ruling, 22 December 2026), never another sans-serif or a serif headline; only article text is in Source Serif 4. Main headlines are 23px, other headlines 15px and summaries 13.5px, a little smaller and tighter than Bloomberg's because Sora is wider. The topic is in plain black type above the bigger headlines. Dates show only in Latest, on the section pages and on the story.
 - A thin grey line the width of the screen between modules, no filled boxes, and a dark footer with two columns of links.
 - No Week ahead: neither site has one.
 
@@ -116,7 +116,7 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 ## Files
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
-- `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4, Inter Tight), icons and animated pictures
+- `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4), icons and animated pictures
 - `build.py` writes `index.html`, `news/`, the Newsletter and Legal pages, `feed.xml`, `sitemap.xml` and `robots.txt`
 - `tools/` how animated pictures are made
 

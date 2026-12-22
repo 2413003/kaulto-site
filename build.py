@@ -268,9 +268,8 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
     p = "../" * path.count("/")
     canon = SITE_URL + "/" + ("" if path == "index.html" else path)
     image = image or SITE_URL + "/assets/og.png"
-    # phones set everything but the article text in Inter Tight
-    serif = (f'<link rel="preload" href="{p}assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" media="(max-width: 699px)" crossorigin>\n'
-             f'<link rel="preload" href="{p}assets/fonts/serif-latin.woff2" as="font" type="font/woff2"{"" if kind == "article" else ' media="(min-width: 700px)"'} crossorigin>\n')
+    # on phones only the article text is in the serif
+    serif = f'<link rel="preload" href="{p}assets/fonts/serif-latin.woff2" as="font" type="font/woff2"{"" if kind == "article" else ' media="(min-width: 700px)"'} crossorigin>\n'
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>

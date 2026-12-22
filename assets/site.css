@@ -1,7 +1,6 @@
 /* Kaulto: one stylesheet for every page. Brand: Sora, black and white, K logo. */
 @font-face{font-family:Sora;src:url(fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Sora;src:url(fonts/sora-latin-ext.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url(fonts/serif-latin.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url(fonts/serif-latin-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 
@@ -409,7 +408,7 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .mast .logo{margin-right:auto;padding:0;color:#fff}
   .wm{font-size:23px}
   .burger{margin:0 0 0 -12px;color:#fff}
-  .subs{position:relative;display:block;padding:7px 11px;border-radius:4px;background:#fff;color:#000;font-size:14px;font-weight:600;line-height:18px;text-decoration:none}
+  .subs{position:relative;display:block;padding:7px 11px;border-radius:4px;background:#fff;color:#000;font-size:13px;font-weight:600;line-height:18px;text-decoration:none}
   .subs::after{content:"";position:absolute;inset:-8px -6px}
   .mast :focus-visible{outline-color:#fff}
   .nav{color:var(--ink)}
@@ -418,29 +417,29 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 @media (max-width:899px) and (prefers-color-scheme:dark){.mast{border-bottom:1px solid var(--line)}}
 
 /* Phones: laid out as bloomberg.com is on one, from the screenshots and PDFs of 22 December 2026. Sizes are theirs:
-   24px headlines, 16px for the rest, 14px summaries, modules divided by a grey line the width of the screen. */
+   24px headlines, 16px for the rest, 14px summaries, modules divided by a grey line the width of the screen.
+   The font is Sora (Galen's ruling, the same day), set a little smaller and tighter than theirs because it is wider. */
 @media (max-width:699px){
-  :root{--sans:"Inter Tight",-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;--rule:light-dark(#b3b3b3,#454545);--line:light-dark(#e5e5e5,#2a2a2a);--mut:light-dark(#4a4a4a,#b0b0b0);--red:light-dark(#d81406,#ff6f61)}
-  .logo{font-family:Sora,sans-serif}
+  :root{--rule:light-dark(#b3b3b3,#454545);--line:light-dark(#e5e5e5,#2a2a2a);--mut:light-dark(#4a4a4a,#b0b0b0);--red:light-dark(#d81406,#ff6f61)}
   .wrap{padding-inline:18px}
   h1,h2,h3{text-wrap:pretty}
 
   /* FTSE 100 and S&P 500 as two dark chips */
   .idx{border-color:var(--rule)}
-  .idx-row{padding-block:10px;font-size:14px;line-height:18px}
+  .idx-row{padding-block:10px;font-size:13px;line-height:18px}
   .idx-btn{flex-wrap:nowrap;gap:12px;font-weight:600}
   .idx-btn>span{padding:7px 11px;border-radius:8px;background:#1c1c1c;color:#fff;white-space:nowrap}
   .idx .up{margin-left:3px;color:#4fc05f}.idx .dn{margin-left:3px;color:#ff6b5e}
   .idx-note{left:18px;max-width:calc(100% - 36px)}
 
   /* Stories: the topic in plain type, no date (Latest and the story itself have it) */
-  .t h2,.t h3,.timed h3,.fp-more h3,.card h3,.rows h2,.list h3{font-size:16px;line-height:19px;font-weight:600;letter-spacing:.008em}
-  .t .sum,.fp .lead .sum,.rows p,.card p{margin-top:5px;font:14.5px/19px var(--sans);letter-spacing:.006em;color:var(--mut)}
-  .kk{margin-bottom:3px;font-size:14px;line-height:17px}
-  .kk span{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
+  .t h2,.t h3,.timed h3,.fp-more h3,.card h3,.rows h2,.list h3{font-size:15px;line-height:19px;font-weight:600;letter-spacing:-.018em}
+  .t .sum,.fp .lead .sum,.rows p,.card p{margin-top:5px;font:13.5px/19px var(--sans);letter-spacing:-.012em;color:var(--mut)}
+  .kk{margin-bottom:3px;font-size:13px;line-height:17px}
+  .kk span{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
   .fp .kk time,.fp-bands .kk time{display:none}
   .story>.ph{margin-bottom:9px}
-  .fp .lead h2,.fp-top .t:nth-child(1) h3,.fp-grid .t:nth-child(1) h3,.rows li:nth-child(1) h2{font-size:25px;line-height:27px;font-weight:650;letter-spacing:-.022em}
+  .fp .lead h2,.fp-top .t:nth-child(1) h3,.fp-grid .t:nth-child(1) h3,.rows li:nth-child(1) h2{font-size:23px;line-height:27px;font-weight:700;letter-spacing:-.04em}
 
   /* Modules run to the edges of the screen, a grey line above each */
   .fp-top,.fp-rail>*,.fp-band{margin-inline:-18px;padding:24px 18px;border-top:1px solid var(--rule)}
@@ -462,15 +461,15 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .timed li{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 0}
   .timed li:first-child{padding-top:12px}
   .timed li:last-child{border-bottom:0}
-  .timed time{font-size:12px;font-weight:500;line-height:19px}
+  .timed time{font-size:12px;font-weight:400;line-height:19px;letter-spacing:-.01em}
   .timed li:first-child time{color:var(--red)}
-  .see{display:block;margin:2px 0 -4px;text-align:right;font-size:14px;line-height:20px}
+  .see{display:block;margin:2px 0 -4px;text-align:right;font-size:13px;line-height:20px}
   .see a{color:var(--mut);text-decoration:none}
   .see a::after{content:"\203A";margin-left:7px;font-size:18px;line-height:1}
 
   .brief{gap:12px;border-radius:0;background:none}
-  .brief h2{font-size:16px;line-height:19px;font-weight:600;letter-spacing:0}
-  .brief p{font-size:14.5px;line-height:19px}
+  .brief h2{font-size:15px;line-height:19px;font-weight:600;letter-spacing:0}
+  .brief p{font-size:13.5px;line-height:19px}
   .brief input{min-height:44px;border-color:var(--rule);border-radius:8px}
   .diary{display:none}
 
@@ -480,12 +479,12 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
 
   /* Section pages: the newest under a wide photo, then rows with a small one to the right */
   .sec{padding-block:22px 0}
-  .sec h1{margin-bottom:16px;font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.025em}
+  .sec h1{margin-bottom:16px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.04em}
   .rows{border-top:0}
   .rows li{gap:0;padding:14px 0}
   .rows li:nth-child(1){padding-top:0}
   .rows li:nth-child(1) .ph{order:-1;margin-bottom:9px;aspect-ratio:16/9}
-  .rows .kk{display:flex;font-size:14px;line-height:17px;margin:0 0 3px;color:var(--mut)}
+  .rows .kk{display:flex;font-size:13px;letter-spacing:0;line-height:17px;margin:0 0 3px;color:var(--mut)}
   .rows li:nth-child(n+2) p:not(.kk){display:none}
   .rows li:nth-child(n+2),.cards .card{display:grid;grid-template-columns:minmax(0,1fr) 110px;column-gap:16px;align-items:start}
   .rows li:nth-child(n+2) .ph,.cards .card>.ph{margin:0;aspect-ratio:3/2}
@@ -493,11 +492,11 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   /* Stories */
   .art{padding-top:20px}
   .art>.kk{display:flex}
-  .art h1{max-width:none;margin-bottom:10px;font-size:30px;line-height:32px;font-weight:650;letter-spacing:-.025em;text-wrap:balance}
-  .art .sf{font:17px/23px var(--sans)}
-  .byline{flex-wrap:nowrap;font-size:14px}
+  .art h1{max-width:none;margin-bottom:10px;font-size:27px;line-height:32px;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
+  .art .sf{font:16px/23px var(--sans);letter-spacing:-.012em}
+  .byline{flex-wrap:nowrap;font-size:13px}
   .share{gap:16px}
-  .share a,.share button{padding:0;border:0;font-size:14px}
+  .share a,.share button{padding:0;border:0;font-size:13px}
   .art>.ph{margin-inline:-18px}
   .after{gap:0;padding-top:12px}
   .after>*{margin-inline:-18px;padding:24px 18px;border-top:1px solid var(--rule)}
@@ -507,8 +506,8 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .cards .card>.ph{order:2}
 
   .hero{gap:28px;padding-block:28px}
-  .hero h1{font-size:32px;line-height:35px;font-weight:650;letter-spacing:-.025em}
-  .lede{font:17px/23px var(--sans)}
+  .hero h1{font-size:29px;line-height:34px;font-weight:700;letter-spacing:-.04em}
+  .lede{font:16px/23px var(--sans);letter-spacing:-.012em}
 
   /* Footer: dark, the wordmark, two columns of links with a line between, then the rest in a row */
   .foot{--ink:#fff;--mut:#8f8f8f;--line:#3a3a3a;margin-top:0;padding:0 0 22px;border-top:0;background:#1c1c1c;color:#fff;font-weight:600}
@@ -518,7 +517,7 @@ legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
   .cols>div:nth-child(2){border-left:1px solid var(--line)}
   .cols>div:nth-child(3){grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--line)}
   .cols h2{margin:0;padding:8px 0;font-size:14px;font-weight:600;line-height:20px;color:var(--mut)}
-  .cols a{padding:8px 0;font-size:14px;line-height:20px}
+  .cols a{padding:8px 0;font-size:13.5px;line-height:20px}
   .copy{margin:0;padding-top:14px;border-top:1px solid var(--line);color:#fff}
 }
 @media (max-width:559px){
