@@ -377,6 +377,14 @@ def brief_box(p, ident):
 </section>"""
 
 
+def brief_link(p):
+    """The newsletter on the front page: a line and a button to its page. No form there, as neither ft.com nor
+    bloomberg.com has one on its front page (Galen's ruling, 22 December 2026)."""
+    return f"""<section class="brief go" aria-labelledby="home-h"><div><h2 id="home-h">The Kaulto Brief</h2>
+<p>Free market analysis, by email.</p></div>
+<a class="pill" href="{p}newsletter.html" aria-label="Subscribe to The Kaulto Brief">Subscribe</a></section>"""
+
+
 def index_strip(markets):
     """FTSE 100 and S&P 500 % change at the last close, from content/markets.json.
     The figures are a button: tapping them shows how often they update."""
@@ -436,7 +444,7 @@ def build_home(arts, diary, markets):
 {f'<section class="fp-top" aria-label="Top stories">{second}</section>' if top else ""}
 <aside class="fp-rail" aria-label="Latest stories and newsletter">
 {f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol><p class="see"><a href="news/index.html">See all latest</a></p></section>' if latest else ""}
-{brief_box(p, "home") if NEWSLETTER else ""}
+{brief_link(p) if NEWSLETTER else ""}
 </aside>
 </div>
 {f'<section class="diary" aria-labelledby="wa-h"><div class="wrap"><h2 id="wa-h">Week ahead</h2><ul>{days}</ul></div></section>' if days else ""}
