@@ -43,9 +43,15 @@ Every newsletter email needs an unsubscribe link: the privacy text promises one,
 
 The newest story leads the front page; add `lead: true` to pin a different one.
 
-The front page shows every story, newest first, up to the newest 60 (`HOME_MAX` in `build.py`), each one once, laid out like the front pages of ft.com and bloomberg.com (Galen's ruling, 22 December 2026). At the top are three columns: the lead; the next three; and the next five under Latest with their dates, above the newsletter box. Below come the week ahead in one line, a band of up to eight stories with small pictures for each section that has two or more left, and the rest under More stories. Every story carries its `sector` as a label, and its date. A section loses its band once that would set it above newer stories that another band had no room for. On a phone the page is one column: the lead with its photo edge to edge, a second story with a large photo, then rows with a small photo to the right of the words; each band opens with a large photo. Galen wants the front page to carry many stories, as ft.com and bloomberg.com do (20 December 2026), so don't cut that number or hide stories from it. Past 60, an "All stories" link leads to the Latest page, which lists everything.
+The front page shows every story, newest first, up to the newest 60 (`HOME_MAX` in `build.py`), each one once, laid out like the front pages of ft.com and bloomberg.com (Galen's ruling, 22 December 2026). At the top are three columns: the lead; the next three; and the next five under Latest with their dates, above the newsletter box. Below come the week ahead in one line, a band of up to eight stories with small pictures for each section that has two or more left, and the rest under More stories. Every story carries its `sector` as a label, and its date. A section loses its band once that would set it above newer stories that another band had no room for. Galen wants the front page to carry many stories, as ft.com and bloomberg.com do (20 December 2026), so don't cut that number or hide stories from it. Past 60, an "All stories" link leads to the Latest page, which lists everything.
 
-Phones have their own look, because Galen said the site looked nothing like ft.com or bloomberg.com on one (22 December 2026): a black bar that stays in view, with the menu, the wordmark and Subscribe; photos on most stories; serif headlines; coloured topic labels; square corners; a black footer. There is no row of section links between the header and the market figures, because neither site has one (Galen, 22 December 2026); the sections are in the menu. It is the last part of `assets/site.css`. Keep long runs of headlines without photos, rounded boxes and small headlines out of it.
+Phones have their own look, the last part of `assets/site.css`, laid out as bloomberg.com is on one. Galen said the site looked nothing like ft.com or bloomberg.com on a phone and sent screenshots and full-page PDFs of both (22 December 2026). It follows Bloomberg rather than a mix of the two, because Kaulto is black and white with a sans-serif wordmark. From those files:
+
+- A black header with the menu, the wordmark beside it and Subscribe, then the two market figures as dark chips. Nothing sits between the header and the figures (Galen's ruling): the sections are in the menu.
+- The lead, then the second story, each under a 16:9 photo inside the margins; the next two side by side; Latest in red with a date column; the newsletter; then each section as one story under a photo with plain headlines below it.
+- Headlines 25px, other headlines 16px, summaries 14.5px, all in Inter Tight, the closest open font to Bloomberg's; the wordmark stays in Sora and article text in Source Serif 4. The topic is in plain black type above the bigger headlines. Dates show only in Latest, on the section pages and on the story.
+- A thin grey line the width of the screen between modules, no filled boxes, and a dark footer with two columns of links.
+- No Week ahead: neither site has one.
 
 A scheduled task ("Kaulto daily company story") adds a company story every evening, following these steps.
 
@@ -110,7 +116,7 @@ The FTSE 100 and S&P 500 moves under the header come from `content/markets.json`
 ## Files
 
 - `content/` stories, page bodies (`content/pages/*.html`) and the diary
-- `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4), icons and animated pictures
+- `assets/` stylesheet, script, `config.js`, fonts (Sora, Source Serif 4, Inter Tight), icons and animated pictures
 - `build.py` writes `index.html`, `news/`, the Newsletter and Legal pages, `feed.xml`, `sitemap.xml` and `robots.txt`
 - `tools/` how animated pictures are made
 

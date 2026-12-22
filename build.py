@@ -268,7 +268,9 @@ def layout(path, title, desc, body, active=None, head="", image=None, kind="webs
     p = "../" * path.count("/")
     canon = SITE_URL + "/" + ("" if path == "index.html" else path)
     image = image or SITE_URL + "/assets/og.png"
-    serif = f'<link rel="preload" href="{p}assets/fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
+    # phones set everything but the article text in Inter Tight
+    serif = (f'<link rel="preload" href="{p}assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" media="(max-width: 699px)" crossorigin>\n'
+             f'<link rel="preload" href="{p}assets/fonts/serif-latin.woff2" as="font" type="font/woff2"{"" if kind == "article" else ' media="(min-width: 700px)"'} crossorigin>\n')
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -352,11 +354,11 @@ def band(title, href, ident, items, p, after=""):
     """A band of the front page: a heading and up to two rows of four stories with small pictures. So that no
     row is left part empty, the first stories of a band whose number would leave a gap are set on their side,
     the words beside the picture and the standfirst shown, and take two places each. On a phone the first
-    story of a band has a picture the width of the screen, and the rest have a small one to their right."""
+    story of a band has a picture the width of the screen and its standfirst, and the rest are headlines."""
     n = len(items)
     wide = n if n < 3 else -n % 4
-    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES + (THUMB if i else "100vw"),
-                          summary=i < wide, widths=(250, 330, 500) if i else BIG)
+    cells = "".join(tease(a, p, ("w solo" if n == 1 else "w") if i < wide else "", pic=GRID_SIZES + ("1px" if i else "100vw"),
+                          summary=i < max(wide, 1), widths=(250, 330, 500) if i else BIG)
                     for i, a in enumerate(items))
     head = f'<a href="{p}{href}">{title}</a>' if href else title
     return (f'<section class="fp-band" aria-labelledby="b-{ident}"><h2 class="h" id="b-{ident}">{head}</h2>'
@@ -395,16 +397,16 @@ def build_home(arts, diary, markets):
     lay out theirs (Galen's ruling, 22 December 2026). Three columns at the top: the lead; the next three; and
     the next five under Latest with their dates, above the newsletter box. Then the week ahead in one line, a
     band of up to eight for each section that still has two or more stories, and the rest under More stories.
-    Every story carries its sector as a label, and its date. On a phone: the lead with its photo
-    edge to edge, a second story with a large photo, then rows with a small photo to the right of the words;
-    each band opens with a large photo."""
+    Every story carries its sector as a label, and its date. On a phone, laid out as bloomberg.com is on one: the lead and the second story,
+    each under a wide photo; the next two side by side; Latest; the newsletter; then the bands, each a story
+    under a wide photo with plain headlines below it. The week ahead is left out there."""
     p = ""
     lead = next((a for a in arts if a.get("lead") == "true"), arts[0])
     rest = [a for a in arts if a is not lead]
     shown = rest[:HOME_MAX - 1]
     top, latest, pool = shown[:3], shown[3:8], shown[8:]
     # the pictures of the second and third show on phones only
-    second = "".join(tease(a, p, pic=f"(min-width: 700px) 1px, {THUMB}" if i else "(min-width: 1160px) 290px, (min-width: 700px) 36vw, 100vw",
+    second = "".join(tease(a, p, pic="(min-width: 700px) 1px, 46vw" if i else "(min-width: 1160px) 290px, (min-width: 700px) 36vw, 100vw",
                            summary=i == 0, widths=(250, 330, 500) if i else BIG) for i, a in enumerate(top))
     lower = ""
     groups = {sec: [a for a in pool if a["section"] == sec] for sec in ("companies", "markets", "economy")}
@@ -422,7 +424,7 @@ def build_home(arts, diary, markets):
         if len(pool) <= 4:
             lower += band("More stories", "", "more", pool, p, all_link)
         else:
-            rows = "".join(f'<li class="story">{photo(a, "std", f"(min-width: 700px) 1px, {THUMB}", widths=(250, 330, 500))}{kicker(a)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in pool)
+            rows = "".join(f'<li class="story">{kicker(a)}<h3><a href="{p}{a["path"]}">{esc(a["title"])}</a></h3></li>' for a in pool)
             lower += (f'<section class="fp-band" aria-labelledby="b-more"><h2 class="h" id="b-more">More stories</h2>'
                       f'<ul class="fp-more">{rows}</ul>{all_link}</section>\n')
     # site.js drops the dates that have passed by the time the page is read, and keeps the next four
@@ -434,7 +436,7 @@ def build_home(arts, diary, markets):
 {tease(lead, p, "lead", pic="(min-width: 1160px) 540px, (min-width: 700px) 60vw, 100vw", summary=True, tag="h2", eager=True, widths=(500, 960, 1280), film=True)}
 {f'<section class="fp-top" aria-label="Top stories">{second}</section>' if top else ""}
 <aside class="fp-rail" aria-label="Latest stories and newsletter">
-{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol></section>' if latest else ""}
+{f'<section aria-labelledby="lt-h"><h2 class="h" id="lt-h"><a href="news/index.html">Latest</a></h2><ol class="timed">{"".join(timed(a, p) for a in latest)}</ol><p class="see"><a href="news/index.html">See all latest</a></p></section>' if latest else ""}
 {brief_box(p, "home") if NEWSLETTER else ""}
 </aside>
 </div>
