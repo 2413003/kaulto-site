@@ -66,7 +66,7 @@ Phones have their own look, the last part of `assets/site.css`, laid out as bloo
 
 A scheduled task ("Kaulto stories") adds two stories a day, one at each run, following these steps.
 
-Stories cover the range of topics ft.com and bloomberg.com do (Galen's ruling, 22 December 2026; until then they were about companies only): politics and policy, companies, technology, markets, the economy, climate and energy, and work and life. No two stories running are in the same section. They are not about the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
+Stories cover the range of topics ft.com and bloomberg.com do (Galen's ruling, 22 December 2026; until then they were about companies only): politics and policy, companies, technology, markets, the economy, and work and life. No two stories running are in the same section. There is no Climate section (Galen removed it on 24 December 2026): don't add it back. An energy, farming or weather story goes in the section it fits best, usually the economy, companies or politics. Stories are not about the stock market. Share prices, market reactions, valuations and analysts' forecasts stay out of all but about one story in seven (`stocks: yes`); the rest don't mention them at all.
 
 Headlines read like FT or Bloomberg headlines: one plain declarative sentence with a subject and an active verb, saying who is doing what and why. No labels, riddles or clever contrasts.
 
@@ -94,7 +94,7 @@ Front matter:
 |---|---|
 | `title` | Fed lifts rates to 4–4.25% and signals… |
 | `standfirst` | One line under the headline: a single sentence of 12 to 20 words |
-| `section` | `politics` (governments, diplomacy, conflict, law), `companies`, `technology`, `markets`, `economy`, `climate` (energy and the environment) or `life` (work, property, travel, sport, culture; shown as Work & Life). A section joins the menu and the front page with its first story |
+| `section` | `politics` (governments, diplomacy, conflict, law), `companies`, `technology`, `markets`, `economy` or `life` (work, property, travel, sport, culture; shown as Work & Life). A section joins the menu and the front page with its first story |
 | `date` | `2026-12-12T20:00:00+00:00` |
 | `format` | The kind of story: `theme`, `deal`, `explainer`, `profile`, `numbers`, `sector`, `crisis`, `ruling`, `results`, `policy`, `data`, `trend`, `finding` (not shown on the site) |
 | `sector` | The industry or topic, e.g. `retail`, `AI and chips`, `UK politics`. It is the label above the headline on the front page, so keep it to three words at most |

@@ -1,7 +1,7 @@
 ---
 title: Record El Niño floods Ecuador and starves Panama Canal of water
 standfirst: The canal can sell scarce crossings to the highest bidder, while Ecuador's flood bill falls on families and the state.
-section: climate
+section: economy
 date: 2026-12-22T23:14:00+00:00
 format: explainer
 sector: El Niño

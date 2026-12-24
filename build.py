@@ -23,7 +23,7 @@ SITE_URL = "https://kaulto.com"
 TAGLINE = "Market and company news, analysis and investing."
 # In menu order. A section joins the menu and footer, and gets its page, with its first story.
 SECTIONS = {"politics": "Politics", "companies": "Companies", "technology": "Technology", "markets": "Markets",
-            "economy": "Economy", "climate": "Climate", "life": "Work & Life"}
+            "economy": "Economy", "life": "Work & Life"}
 LIVE = []  # the sections that have stories; main() fills it
 NEWSLETTER = True  # the sign-up boxes, the Newsletter page and its links; see "Newsletter" in the README
 HOME_MAX = 100  # about as many as ft.com; stories on the front page; older ones stay on the Latest and section pages
