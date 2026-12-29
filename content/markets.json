@@ -9,10 +9,10 @@
     },
     {
       "name": "S&P 500",
-      "change": 0.7,
+      "change": -0.3,
       "places": 1,
-      "date": "2026-12-24",
-      "time": "close"
+      "date": "2026-12-29",
+      "time": "16:35"
     }
   ]
 }
