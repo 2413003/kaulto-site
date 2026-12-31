@@ -34,11 +34,11 @@ Craig Lang, principal analyst at CRU, a commodities consultancy, told the agency
 
 Importers had notice. Mr Trump opened a national-security inquiry into copper in February 2025. His first copper proclamation, that July, spared refined metal but recorded the commerce department's recommendation of 15% from 2027 and 30% from 2028, and asked for an update by 30 June 2026.
 
-The timing still surprised traders. New York copper futures rose as much as 18.6% on Thursday, to about $6.50 a pound, and London's by as much as 9%, Reuters reported. New York copper, less than $100 a tonne dearer than London's on Wednesday, was about 9% dearer by Thursday morning.
+The timing still surprised traders. New York copper futures rose as much as 18.6% on Thursday, to about $6.50 a pound, and London's by as much as 9%, Reuters reported. New York copper, which cost little more than London's on Wednesday, was 8.6% dearer by late morning in London, the agency said.
 
 "In the short term, we expect US copper prices to command a higher premium over London prices," said Ewa Manthey, a commodities strategist at ING, a Dutch bank.
 
-A 9% premium is a little over half the tariff. Copper already in the country pays no duty, and Bloomberg reported that the gap was still below the level likely to draw more metal in.
+That premium is a little over half the tariff. Copper already in the country pays no duty, and Bloomberg reported that the gap was still below the level likely to draw more metal in.
 
 Construction is the largest use. Building accounts for 42% of American copper use, electrical and electronic products for 23% and transport equipment for 18%, the USGS says, citing the Copper Development Association, a trade body. Reuters said the tariff could raise costs for makers of electrical equipment and cars.
 
