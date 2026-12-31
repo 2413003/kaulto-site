@@ -2,17 +2,17 @@
   "indices": [
     {
       "name": "FTSE 100",
-      "change": 0.03,
+      "change": 0.05,
       "places": 2,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "time": "close"
     },
     {
       "name": "S&P 500",
-      "change": -0.84,
+      "change": -1.17,
       "places": 2,
-      "date": "2026-12-30",
-      "time": "close"
+      "date": "2026-12-31",
+      "time": "16:31"
     }
   ]
 }
